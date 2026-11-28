@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-11-28T21:01:26.508780+00:00",
+    "items": [
+      {
+        "title": "AI Labs May Have Cracked Encryption, Experts Warn",
+        "link": "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos",
+        "why": "AI could break global encryption \u2014 existential security threat"
+      },
+      {
+        "title": "College Board Confirms Data Breach After Password Changes",
+        "link": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+        "why": "Confirmed breach affecting millions of students nationwide"
+      },
+      {
+        "title": "Popular Windows Utilities Compromised with Python RAT",
+        "link": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+        "why": "Supply chain attack targets widely used Windows software"
+      },
+      {
+        "title": "Belgian Authorities Order Google to Halt Datacenter",
+        "link": "https://www.theguardian.com/world/2026/nov/27/belgian-authorities-order-google-to-halt-datacentre-construction-over-lack-of-permits",
+        "why": "Google infrastructure halted by regulators over permits"
+      },
+      {
+        "title": "CISA Flags Drupal, GeoServer Flaws as Actively Exploited",
+        "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOTlp1QzdsVF9LMDItdU5Pc0NhenBkbEF3UjJqdWNzSmZaOFNxUkhCMzhGSk9BSVFESXNiV3R2NFpiblptRENiWF91VkZXOTFOYm9DY0o1cU1hRGNpRV9mZkxhV3pWcHV2ZUczUlFqUVRfdmNiRFE5OWJza0VqNHFTUVl4elpvbWFqX3laNEhoUXEwc1M2QmdvOG1BQ0ltdDkxVHJCcFZQZ1N6cThTaDBhWWRBWmFnOEoybDIwZklaV3U1RFlCVWZEczlabk11RHBFZjJwWDZJd9IB3AFBVV95cUxNdjRRak43cEZmWkJnUThXZ2dXTU9XNlg2SkRxZk5yc21xdDJJMWhmckN1bHNVTFFiSXoycGxnS2hxM1lhSW1yNDhDTUdYU0J4UFBCT1loejBHUlplMmY4QjNZci0yUjNkRXl2dG5lbmlsS0x1ajh4cS12azRzek5kRWg3Yjd5X1FWQWctU2cxaWhXT21VUHNfZ3JXYWUtcXh3dndwQnBlNjNOOTl6ZnpYekNXRnFRTmtzU2VzTFdGaFE2V05xSzJYTVY1N2Y4MmpibkQ1RDZZUS1zV295?oc=5",
+        "why": "Actively exploited vulnerabilities added to CISA KEV catalog"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-11-28T11:01:01.275420+00:00",
     "items": [
       {
@@ -155,66 +185,6 @@
         "title": "New York Becomes First State to Ban AI Chatbot Toys for Kids",
         "link": "https://www.engadget.com/2328996/new-york-state-bans-ai-chatbot-toys-for-kids/",
         "why": "First-of-its-kind AI toy ban; sets regulatory precedent"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-11-25T21:01:25.434284+00:00",
-    "items": [
-      {
-        "title": "FCC Authorizes SpaceX to Deploy One Million Satellites",
-        "link": "https://arstechnica.com/space/2026/11/the-fcc-has-authorized-spacex-to-deploy-1-million-satellites/",
-        "why": "50-fold increase in orbiting satellites, massive regulatory shift"
-      },
-      {
-        "title": "1Password Breach Leaks Customer Names and Emails",
-        "link": "https://www.theverge.com/tech/1042409/1password-data-breach-leak",
-        "why": "Major security firm breached, exposing customer data"
-      },
-      {
-        "title": "State AGs Move to Block Character.AI Chat History Sale",
-        "link": "https://www.engadget.com/2328630/state-ags-are-trying-to-stop-characterai-from-auctioning-off-users-chat-histories/",
-        "why": "AI privacy crisis involving children chat data auction"
-      },
-      {
-        "title": "Ladybird Browser Launches First Downloadable Alpha",
-        "link": "https://arstechnica.com/gadgets/2026/11/ladybirds-new-alpha-shows-theres-life-beyond-chromium/",
-        "why": "Independent browser engine challenges Chromium dominance"
-      },
-      {
-        "title": "Italy and Switzerland Warn of AI-Driven Cyberattacks",
-        "link": "https://www.bleepingcomputer.com/news/security/italy-and-switzerland-warn-of-autonomous-ai-driven-cyberattacks/",
-        "why": "Government agencies flag autonomous AI hacking threats"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-11-25T11:01:47.767354+00:00",
-    "items": [
-      {
-        "title": "Hackers Breach CIA Open-Source Intelligence Analysis System",
-        "link": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/",
-        "why": "Foreign hackers breached CIA intelligence analysis system"
-      },
-      {
-        "title": "Tidal Bans All AI-Generated Music, Deleting 27M Tracks",
-        "link": "https://www.theguardian.com/music/2026/nov/25/tidal-streaming-service-bans-ai-generated-music",
-        "why": "Streaming platform purges 27M AI tracks, sets industry precedent"
-      },
-      {
-        "title": "Meta Employees Raise Alarms Over AI Content Moderation Push",
-        "link": "https://www.theguardian.com/technology/2026/nov/25/meta-insiders-concerned-push-to-ai-content-moderation",
-        "why": "Meta staff warn AI moderation errors scale beyond human oversight"
-      },
-      {
-        "title": "FinCEN Discloses Cybersecurity Incident at Treasury Bureau",
-        "link": "https://www.theverge.com/policy/1041957/fincen-treasury-cybersecurity-incident",
-        "why": "US financial crimes bureau discloses active cybersecurity incident"
-      },
-      {
-        "title": "Congress Scrambles to Reauthorize Expiring Warrantless Surveillance Law",
-        "link": "https://www.theverge.com/policy/1041568/fisa-ndaa-blue-wave",
-        "why": "Key FISA warrantless wiretapping authority faces imminent expiration"
       }
     ]
   }
