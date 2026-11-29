@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-11-29T11:01:55.847177+00:00",
+    "items": [
+      {
+        "title": "Hackers Breach US Air Force Cloud Computing System",
+        "link": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
+        "why": "Military cloud compromised, national security incident under investigation"
+      },
+      {
+        "title": "Anthropic IPO Sparks Debate Over AI Economic Winners",
+        "link": "https://www.theguardian.com/technology/2026/nov/29/anthropic-ipo-business-productivity-inequality",
+        "why": "Major AI company going public, massive industry implications"
+      },
+      {
+        "title": "Mathematicians Grapple as AI Solves Major Math Problems",
+        "link": "https://www.theguardian.com/science/2026/nov/29/mathematicians-finding-meaning-amid-ai-solutions",
+        "why": "AI breakthroughs in mathematics signal major capability leap"
+      },
+      {
+        "title": "CISA Flags Drupal Core and GeoServer as Actively Exploited",
+        "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOTlp1QzdsVF9LMDItdU5Pc0NhenBkbEF3UjJqdWNzSmZaOFNxUkhCMzhGSk9BSVFESXNiV3R2NFpiblptRENiWF91VkZXOTFOYm9DY0o1cU1hRGNpRV9mZkxhV3pWcHV2ZUczUlFqUVRfdmNiRFE5OWJza0VqNHFTUVl4elpvbWFqX3laNEhoUXEwc1M2QmdvOG1BQ0ltdDkxVHJCcFZQZ1N6cThTaDBhWWRBWmFnOEoybDIwZklaV3U1RFlCVWZEczlabk11RHBFZjJwWDZJd9IB3AFBVV95cUxNdjRRak43cEZmWkJnUThXZ2dXTU9XNlg2SkRxZk5yc21xdDJJMWhmckN1bHNVTFFiSXoycGxnS2hxM1lhSW1yNDhDTUdYU0J4UFBCT1loejBHUlplMmY4QjNZci0yUjNkRXl2dG5lbmlsS0x1ajh4cS12azRzek5kRWg3Yjd5X1FWQWctU2cxaWhXT21VUHNfZ3JXYWUtcXh3dndwQnBlNjNOOTl6ZnpYekNXRnFRTmtzU2VzTFdGaFE2V05xSzJYTVY1N2Y4MmpibkQ1RDZZUS1zV295?oc=5",
+        "why": "Critical vulnerabilities now actively exploited, patch immediately"
+      },
+      {
+        "title": "Denton Tells Data Centers Its Water and Power Can't Take More",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcklGX0lDZXU1bjFIVGV2MkFVTlZfbUlvWDJkWDNjWi1xNTE3YWlSbzJUVC1JR1NJdkFuUGhRam1wd3E3MEREWjNmUnotQ1c0ZUt1Q3BOZW42U1lnYkpuRlBIOUhuRUU4S2cxYndjRmhHekJVMmY3X250djd5dWNvR0VEM2ZkTVktU1BWM2RxWUdCN0xLXzJj?oc=5",
+        "why": "City infrastructure strain signals broader data center capacity crisis"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-11-28T21:01:26.508780+00:00",
     "items": [
       {
@@ -155,36 +185,6 @@
         "title": "ThreatsDay: 10M NGINX Servers at Risk, 250+ Rogue Extensions Found",
         "link": "https://thehackernews.com/2026/11/threatsday-250-rogue-extensions-10m.html",
         "why": "Critical security threats across web infrastructure and browsers"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-11-26T11:01:36.603146+00:00",
-    "items": [
-      {
-        "title": "1Password Breach Exposes Customer Data and Source Code",
-        "link": "https://www.securityweek.com/1password-breach-exposes-customer-data-internal-source-code/",
-        "why": "Major security company breached; vaults unaffected"
-      },
-      {
-        "title": "FCC Greenlights SpaceX to Deploy 1 Million Space Data Center Satellites",
-        "link": "https://www.npr.org/2026/11/26/g-s1-155940/fcc-spacex-satellites-data-centers-in-space",
-        "why": "Unprecedented regulatory approval for orbital infrastructure"
-      },
-      {
-        "title": "Neuralink Gets FDA Approval for Pivotal ALS Brain Implant Trial",
-        "link": "https://www.engadget.com/2329008/neuralink-receives-fda-approval-for-brain-implant-trial-in-als-patients/",
-        "why": "First pivotal BCI trial; milestone for brain-computer interfaces"
-      },
-      {
-        "title": "42 State AGs Move to Block Character.AI From Selling User Chats",
-        "link": "https://www.theverge.com/policy/1042620/character-ai-sale-state-ags-block-selling-users-chats",
-        "why": "Multi-state coalition targets AI user data in bankruptcy"
-      },
-      {
-        "title": "New York Becomes First State to Ban AI Chatbot Toys for Kids",
-        "link": "https://www.engadget.com/2328996/new-york-state-bans-ai-chatbot-toys-for-kids/",
-        "why": "First-of-its-kind AI toy ban; sets regulatory precedent"
       }
     ]
   }
