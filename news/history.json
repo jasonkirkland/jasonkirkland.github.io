@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-11-30T21:01:00.358317+00:00",
+    "items": [
+      {
+        "title": "Anthropic Finds Theoretical Way to Crack Advanced Encryption",
+        "link": "https://www.npr.org/2026/11/30/nx-s1-6058206/anthropic-ai-lattice-advanced-encryption",
+        "why": "Major AI firm encryption research raises security questions"
+      },
+      {
+        "title": "UK PM Demands Global AI Action as Anthropic Delays Model",
+        "link": "https://www.theguardian.com/politics/2026/nov/30/andy-burnham-global-action-ai-avoid-significant-harm",
+        "why": "Government AI concerns mount, Anthropic pauses model release"
+      },
+      {
+        "title": "Amazon Enters Productivity Software Market with AI Agents",
+        "link": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
+        "why": "Amazon challenges Microsoft Google with AI productivity"
+      },
+      {
+        "title": "College Board SAT Data Breached Using AI Tool",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach",
+        "why": "AI-enabled breach exposes student data security alarm"
+      },
+      {
+        "title": "React2Keys Campaign Steals Credentials via Next.js Flaw",
+        "link": "https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell",
+        "why": "Massive credential theft exploits critical web vulnerability"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-11-30T11:01:19.846073+00:00",
     "items": [
       {
@@ -139,69 +169,6 @@
         "title": "Meta Muse AI Bots Disrupt UK Restaurant Booking Systems",
         "link": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse",
         "why": "Meta AI assistant causing real-world business disruption at scale"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-11-27T21:00:55.334339+00:00",
-    "items": [
-      {
-        "title": "OpenAI Countersues Apple Over Alleged Trade Secret Theft",
-        "link": "https://www.engadget.com/2329747/openai-countersues-apple-and-accuses-it-of-stealing-trade-secrets/",
-        "why": "Two tech giants in escalating legal war over IP"
-      },
-      {
-        "title": "Restricted NVIDIA Chips Found in Chinese Data Center",
-        "link": "https://www.engadget.com/2329748/restricted-nvidia-chips-were-installed-at-a-chinese-data-center-linked-to-alice-huang/",
-        "why": "Export control violation escalates US-China tech tensions"
-      },
-      {
-        "title": "Hackers Infiltrated US Air Force Cloud Systems",
-        "link": "https://www.engadget.com/2329586/hackers-reportedly-infiltrated-the-air-force-cloud-systems/",
-        "why": "Major military cloud breach discovered during upgrades"
-      },
-      {
-        "title": "Unpatched Cacti Zero-Day With Public PoC Enables RCE",
-        "link": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/",
-        "why": "Active exploit publicly available, no patch exists yet"
-      },
-      {
-        "title": "Google Ordered to Halt Belgium Datacenter Construction",
-        "link": "https://www.theguardian.com/world/2026/nov/27/belgian-authorities-order-google-to-halt-datacentre-construction-over-lack-of-permits/",
-        "why": "Regulatory blockade threatens European cloud infrastructure expansion"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-11-27T11:01:23.332965+00:00",
-    "items": [
-      {
-        "title": "SAP Confirms Cyberattack, Source Code Reportedly Compromised",
-        "link": "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/",
-        "why": "Major enterprise software giant breached via GitHub tokens",
-        "sources": [
-          "SecurityWeek"
-        ]
-      },
-      {
-        "title": "Switzerland Confirms AI-Assisted Cyberattacks Hit Critical Infrastructure",
-        "link": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
-        "why": "First confirmed AI-agent cyberattacks on critical infrastructure"
-      },
-      {
-        "title": "Google to Publish Android Developers' Addresses Publicly",
-        "link": "https://www.engadget.com/2329389/google-will-soon-share-android-developers-addresses-publicly/",
-        "why": "Major privacy policy shift affecting all Android developers"
-      },
-      {
-        "title": "Microsoft Issues Emergency Hotpatch for Windows Server Crashes",
-        "link": "https://www.bleepingcomputer.com/news/microsoft/new-out-of-band-oob-emergency-hotpatch-fixes-windows-server-2025-crashes/",
-        "why": "Urgent out-of-band fix for Server 2025 instability"
-      },
-      {
-        "title": "12-Year-Old Linux NFS Flaw Grants Attackers Root Privileges",
-        "link": "https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/",
-        "why": "Critical remote root escalation in Linux kernel NFS"
       }
     ]
   }
