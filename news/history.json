@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-11-30T11:01:19.846073+00:00",
+    "items": [
+      {
+        "title": "Critical RubyGems Flaw Allowed Code Execution on Registry",
+        "link": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html",
+        "why": "Supply chain vulnerability in core Ruby package registry"
+      },
+      {
+        "title": "Android Banking Malware Uses AI to Target 182 Banks",
+        "link": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
+        "why": "AI-powered malware evolution marks new threat level"
+      },
+      {
+        "title": "Critical Erlang/OTP TLS Flaw Enables Server Impersonation",
+        "link": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+        "why": "Major TLS vulnerability in widely-used telecom platform"
+      },
+      {
+        "title": "UK Government Department Taken Offline by Cyberattack",
+        "link": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
+        "why": "Major government systems disrupted by deliberate attack"
+      },
+      {
+        "title": "Google Expands SMS Verification to Reduce Account Suspensions",
+        "link": "https://9to5google.com/2026/11/29/google-account-suspensions-sms/",
+        "why": "Google changes account security process affecting millions"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-11-29T21:01:18.963828+00:00",
     "items": [
       {
