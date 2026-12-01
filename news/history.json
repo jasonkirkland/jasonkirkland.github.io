@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-01T21:00:53.088955+00:00",
+    "items": [
+      {
+        "title": "Google Plans to Fundamentally Reshape Search With AI",
+        "link": "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report",
+        "why": "Google transforming Search into AI agent \u2014 huge shift"
+      },
+      {
+        "title": "Meta Muse Charm AI Gadget Launches at $299",
+        "link": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
+        "why": "Meta enters consumer AI hardware market now"
+      },
+      {
+        "title": "UK Probes AI-Powered Cyberattack on Government Pensions",
+        "link": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+        "why": "First AI-powered government breach \u2014 new threat era"
+      },
+      {
+        "title": "Hackers Breached Canadian Government Military Tech Permits",
+        "link": "https://www.engadget.com/2332757/hackers-breached-a-canadian-government-permit-system/",
+        "why": "Military export permits compromised \u2014 serious security failure"
+      },
+      {
+        "title": "Google Releases Glasses Companion App Ahead of Android XR",
+        "link": "https://9to5google.com/2026/12/01/glasses-app-from-google/",
+        "why": "Google XR glasses ecosystem launch imminent December 10"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-01T11:01:17.705585+00:00",
     "items": [
       {
