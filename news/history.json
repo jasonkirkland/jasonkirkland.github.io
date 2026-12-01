@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-01T11:01:17.705585+00:00",
+    "items": [
+      {
+        "title": "Apple Claims OpenAI Stole 481 Trade Secrets in Court Filing",
+        "link": "https://www.engadget.com/2331910/apple-claims-in-court-filing-that-openai-stole-481-trade-secrets/",
+        "why": "Major legal escalation between two tech giants"
+      },
+      {
+        "title": "Anthropic Delays Latest AI Model Training Over Safety Concerns",
+        "link": "https://www.securityweek.com/anthropic-delays-the-training-of-its-latest-ai-model-over-safety-concerns/",
+        "why": "Top AI lab pauses training for safety review"
+      },
+      {
+        "title": "Nvidia CEO Jensen Huang Faces Closed-Door Congressional Hearings",
+        "link": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings",
+        "why": "Lawmakers launch investigations into Nvidia"
+      },
+      {
+        "title": "CISA Warns Hackers Using AI Tools to Target Federal Agencies",
+        "link": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/",
+        "why": "Government warns AI attacks threaten agencies"
+      },
+      {
+        "title": "USB2Shell Linux Kernel Flaw Grants Root Access Without Login",
+        "link": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html",
+        "why": "Critical Linux flaw enables root via USB"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-11-30T21:01:00.358317+00:00",
     "items": [
       {
@@ -136,39 +166,6 @@
         "title": "CISA Flags Drupal, GeoServer Flaws as Actively Exploited",
         "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOTlp1QzdsVF9LMDItdU5Pc0NhenBkbEF3UjJqdWNzSmZaOFNxUkhCMzhGSk9BSVFESXNiV3R2NFpiblptRENiWF91VkZXOTFOYm9DY0o1cU1hRGNpRV9mZkxhV3pWcHV2ZUczUlFqUVRfdmNiRFE5OWJza0VqNHFTUVl4elpvbWFqX3laNEhoUXEwc1M2QmdvOG1BQ0ltdDkxVHJCcFZQZ1N6cThTaDBhWWRBWmFnOEoybDIwZklaV3U1RFlCVWZEczlabk11RHBFZjJwWDZJd9IB3AFBVV95cUxNdjRRak43cEZmWkJnUThXZ2dXTU9XNlg2SkRxZk5yc21xdDJJMWhmckN1bHNVTFFiSXoycGxnS2hxM1lhSW1yNDhDTUdYU0J4UFBCT1loejBHUlplMmY4QjNZci0yUjNkRXl2dG5lbmlsS0x1ajh4cS12azRzek5kRWg3Yjd5X1FWQWctU2cxaWhXT21VUHNfZ3JXYWUtcXh3dndwQnBlNjNOOTl6ZnpYekNXRnFRTmtzU2VzTFdGaFE2V05xSzJYTVY1N2Y4MmpibkQ1RDZZUS1zV295?oc=5",
         "why": "Actively exploited vulnerabilities added to CISA KEV catalog"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-11-28T11:01:01.275420+00:00",
-    "items": [
-      {
-        "title": "AI Labs Sitting on Bombshell Encryption-Breaking Revelations",
-        "link": "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos",
-        "why": "AI may have cracked encryption maths threatening global security"
-      },
-      {
-        "title": "Hackers Breached 24 Check Point Management Servers",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNU2VlblhQamZ0Vm5WSkN5b044Sk16VlI0dk9IbzJFSWlpRmlGVjV4Q2ZLRDdfNGRUVTE4WlRKWGFQamozVUk0b1Bka1RVd3U4Z0s0bTc5RWZrN2NhTGdPWlVzeWhLbDBqaWlzZFViMEJBanZ5a1lkQkpXdWxyRkw1d2tSbzZYSkNrTFZsWXdZSE81NWVXTTdGM2xmWS1yOVN1?oc=5",
-        "why": "Major security infrastructure breach affecting enterprise firewalls",
-        "sources": [
-          "\"hacker news ai\" - Google News"
-        ]
-      },
-      {
-        "title": "LA School District Blocks Google AI Search Features",
-        "link": "https://www.engadget.com/2329851/la-school-district-blocks-google-ai-search-features/",
-        "why": "Major institution rejects Google mandatory AI search bundle"
-      },
-      {
-        "title": "Switzerland Warns of CyberStrikeAI Open-Source Hacking Tool",
-        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTVpmUy1pNE1yaVVmR2N6OXNJcS1FcUtIc0V6OFBDcU1YRDRGUDJrSVZEQXEyeGZSQXM3eTVqRXp0QU92VDBtME43eFhpaWxfVjZqQnJQUjUySUs1OGl6QWVjZFJjdmxrY0h2MXBKeS12LUNQM1FEelpuVzVYeDhTTFpVWnhlX1Zsb05heGpJakFwb3RqMWZPeEVqTTJ6VTNSWldZY2NTcFQ5eklpNVNfMC1Jd1RpZw?oc=5",
-        "why": "Government warns of AI-powered offensive hacking tool availability"
-      },
-      {
-        "title": "Meta Muse AI Bots Disrupt UK Restaurant Booking Systems",
-        "link": "https://www.theguardian.com/business/2026/nov/28/ai-bots-wreak-havoc-uk-restaurant-bookings-meta-muse",
-        "why": "Meta AI assistant causing real-world business disruption at scale"
       }
     ]
   }
