@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-02T11:01:16.194106+00:00",
+    "items": [
+      {
+        "title": "NVIDIA CEO Admits AI Chips Were Diverted to China",
+        "link": "https://www.engadget.com/2333270/jensen-huang-admits-nvidia-ai-chips-were-shipped-to-china/",
+        "why": "Export control violation testimony before US legislators"
+      },
+      {
+        "title": "GPT-6 Beats UK Hardest AI Cybersecurity Test",
+        "link": "https://www.securityweek.com/uks-hardest-ai-hacking-test-doesnt-survive-its-first-round/",
+        "why": "Frontier AI models now defeat elite government cyber ranges"
+      },
+      {
+        "title": "Anthropic Encryption Privacy Research Quells Rumors",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1048360/anthropic-seemed-poised-to-end-privacy-then-its-research-dropped",
+        "why": "Major AI company addresses internet encryption controversy"
+      },
+      {
+        "title": "Microsoft Discloses AI-Assisted ISP Attack in 13 Minutes",
+        "link": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+        "why": "AI-accelerated hacking compromises critical infrastructure fast"
+      },
+      {
+        "title": "Parents Sue Google to Remove Gemini AI from Schools",
+        "link": "https://www.theguardian.com/us-news/2026/dec/01/parents-sue-google-ai-schools",
+        "why": "Class-action across eight states targets AI in education"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-01T21:00:53.088955+00:00",
     "items": [
       {
@@ -166,36 +196,6 @@
         "title": "Denton Tells Data Centers Its Water and Power Can't Take More",
         "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcklGX0lDZXU1bjFIVGV2MkFVTlZfbUlvWDJkWDNjWi1xNTE3YWlSbzJUVC1JR1NJdkFuUGhRam1wd3E3MEREWjNmUnotQ1c0ZUt1Q3BOZW42U1lnYkpuRlBIOUhuRUU4S2cxYndjRmhHekJVMmY3X250djd5dWNvR0VEM2ZkTVktU1BWM2RxWUdCN0xLXzJj?oc=5",
         "why": "City infrastructure strain signals broader data center capacity crisis"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-11-28T21:01:26.508780+00:00",
-    "items": [
-      {
-        "title": "AI Labs May Have Cracked Encryption, Experts Warn",
-        "link": "https://www.theguardian.com/technology/2026/nov/28/ai-artificial-intelligence-encryption-global-chaos",
-        "why": "AI could break global encryption \u2014 existential security threat"
-      },
-      {
-        "title": "College Board Confirms Data Breach After Password Changes",
-        "link": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
-        "why": "Confirmed breach affecting millions of students nationwide"
-      },
-      {
-        "title": "Popular Windows Utilities Compromised with Python RAT",
-        "link": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
-        "why": "Supply chain attack targets widely used Windows software"
-      },
-      {
-        "title": "Belgian Authorities Order Google to Halt Datacenter",
-        "link": "https://www.theguardian.com/world/2026/nov/27/belgian-authorities-order-google-to-halt-datacentre-construction-over-lack-of-permits",
-        "why": "Google infrastructure halted by regulators over permits"
-      },
-      {
-        "title": "CISA Flags Drupal, GeoServer Flaws as Actively Exploited",
-        "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOTlp1QzdsVF9LMDItdU5Pc0NhenBkbEF3UjJqdWNzSmZaOFNxUkhCMzhGSk9BSVFESXNiV3R2NFpiblptRENiWF91VkZXOTFOYm9DY0o1cU1hRGNpRV9mZkxhV3pWcHV2ZUczUlFqUVRfdmNiRFE5OWJza0VqNHFTUVl4elpvbWFqX3laNEhoUXEwc1M2QmdvOG1BQ0ltdDkxVHJCcFZQZ1N6cThTaDBhWWRBWmFnOEoybDIwZklaV3U1RFlCVWZEczlabk11RHBFZjJwWDZJd9IB3AFBVV95cUxNdjRRak43cEZmWkJnUThXZ2dXTU9XNlg2SkRxZk5yc21xdDJJMWhmckN1bHNVTFFiSXoycGxnS2hxM1lhSW1yNDhDTUdYU0J4UFBCT1loejBHUlplMmY4QjNZci0yUjNkRXl2dG5lbmlsS0x1ajh4cS12azRzek5kRWg3Yjd5X1FWQWctU2cxaWhXT21VUHNfZ3JXYWUtcXh3dndwQnBlNjNOOTl6ZnpYekNXRnFRTmtzU2VzTFdGaFE2V05xSzJYTVY1N2Y4MmpibkQ1RDZZUS1zV295?oc=5",
-        "why": "Actively exploited vulnerabilities added to CISA KEV catalog"
       }
     ]
   }
