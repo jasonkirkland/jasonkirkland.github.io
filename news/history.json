@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-02T21:00:59.526744+00:00",
+    "items": [
+      {
+        "title": "Nvidia Jensen Huang Testifies in Senate Over Spy Affair",
+        "link": "https://www.pbs.org/newshour/politics/watch-live-nvidias-jensen-huang-expected-to-testify-in-senate-hearing-after-alleged-spy-affair",
+        "why": "Nvidia CEO under Senate scrutiny over China chip diversion"
+      },
+      {
+        "title": "Google Launches Gemini 4 Live Voice Model",
+        "link": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
+        "why": "Google AI voice model 3x faster than predecessor"
+      },
+      {
+        "title": "Bernie Sanders Declares AI National Emergency in Senate",
+        "link": "https://www.theguardian.com/us-news/2026/dec/02/ai-national-emergency-bernie-sanders-senate-speech",
+        "why": "Senator urges pause on advanced AI systems development"
+      },
+      {
+        "title": "Foxconn Confirms Breach After $15M Ransom Demand",
+        "link": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
+        "why": "World largest electronics maker hit by data breach"
+      },
+      {
+        "title": "Business Insider Cuts Quarter of Staff as AI Disrupts Traffic",
+        "link": "https://www.theguardian.com/media/2026/dec/02/business-insider-cut-staff-ai",
+        "why": "AI-driven traffic loss forces major media layoffs"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-02T11:01:16.194106+00:00",
     "items": [
       {
@@ -166,36 +196,6 @@
         "title": "Apple CarPlay now supports Google Gemini assistant",
         "link": "https://www.engadget.com/2326731/how-to-use-gemini-app-apple-carplay/",
         "why": "Apple opens ecosystem to third-party AI assistants via iOS 27"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-11-29T11:01:55.847177+00:00",
-    "items": [
-      {
-        "title": "Hackers Breach US Air Force Cloud Computing System",
-        "link": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
-        "why": "Military cloud compromised, national security incident under investigation"
-      },
-      {
-        "title": "Anthropic IPO Sparks Debate Over AI Economic Winners",
-        "link": "https://www.theguardian.com/technology/2026/nov/29/anthropic-ipo-business-productivity-inequality",
-        "why": "Major AI company going public, massive industry implications"
-      },
-      {
-        "title": "Mathematicians Grapple as AI Solves Major Math Problems",
-        "link": "https://www.theguardian.com/science/2026/nov/29/mathematicians-finding-meaning-amid-ai-solutions",
-        "why": "AI breakthroughs in mathematics signal major capability leap"
-      },
-      {
-        "title": "CISA Flags Drupal Core and GeoServer as Actively Exploited",
-        "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOTlp1QzdsVF9LMDItdU5Pc0NhenBkbEF3UjJqdWNzSmZaOFNxUkhCMzhGSk9BSVFESXNiV3R2NFpiblptRENiWF91VkZXOTFOYm9DY0o1cU1hRGNpRV9mZkxhV3pWcHV2ZUczUlFqUVRfdmNiRFE5OWJza0VqNHFTUVl4elpvbWFqX3laNEhoUXEwc1M2QmdvOG1BQ0ltdDkxVHJCcFZQZ1N6cThTaDBhWWRBWmFnOEoybDIwZklaV3U1RFlCVWZEczlabk11RHBFZjJwWDZJd9IB3AFBVV95cUxNdjRRak43cEZmWkJnUThXZ2dXTU9XNlg2SkRxZk5yc21xdDJJMWhmckN1bHNVTFFiSXoycGxnS2hxM1lhSW1yNDhDTUdYU0J4UFBCT1loejBHUlplMmY4QjNZci0yUjNkRXl2dG5lbmlsS0x1ajh4cS12azRzek5kRWg3Yjd5X1FWQWctU2cxaWhXT21VUHNfZ3JXYWUtcXh3dndwQnBlNjNOOTl6ZnpYekNXRnFRTmtzU2VzTFdGaFE2V05xSzJYTVY1N2Y4MmpibkQ1RDZZUS1zV295?oc=5",
-        "why": "Critical vulnerabilities now actively exploited, patch immediately"
-      },
-      {
-        "title": "Denton Tells Data Centers Its Water and Power Can't Take More",
-        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcklGX0lDZXU1bjFIVGV2MkFVTlZfbUlvWDJkWDNjWi1xNTE3YWlSbzJUVC1JR1NJdkFuUGhRam1wd3E3MEREWjNmUnotQ1c0ZUt1Q3BOZW42U1lnYkpuRlBIOUhuRUU4S2cxYndjRmhHekJVMmY3X250djd5dWNvR0VEM2ZkTVktU1BWM2RxWUdCN0xLXzJj?oc=5",
-        "why": "City infrastructure strain signals broader data center capacity crisis"
       }
     ]
   }
