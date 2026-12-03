@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-03T21:01:20.172060+00:00",
+    "items": [
+      {
+        "title": "Jensen Huang Testifies Before Senate on NVIDIA Chip Smuggling",
+        "link": "https://www.engadget.com/2335404/6-key-takeaways-from-jensen-huangs-senate-banking-committee-testimony/",
+        "why": "NVIDIA CEO admits chip smuggling before Senate committee"
+      },
+      {
+        "title": "NSA Urges Immediate Shift to Quantum-Safe Cryptography",
+        "link": "https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/",
+        "why": "NSA warns encryption vulnerable to AI and quantum advances"
+      },
+      {
+        "title": "Critical 21-Year-Old Linux Kernel Flaw Bypasses Firewalls",
+        "link": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
+        "why": "Decades-old IPv6 vulnerability affects countless servers"
+      },
+      {
+        "title": "OpenAI Faces Human Rights Complaint Over Climate Pollution",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
+        "why": "AI data center emissions trigger human rights action"
+      },
+      {
+        "title": "Meta Hints at Phone-Like Device for Muse AI",
+        "link": "https://www.engadget.com/2335192/meta-wont-rule-out-a-phone-like-device-for-muse-ai/",
+        "why": "Meta signals major new AI hardware form factor strategy"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-03T11:01:29.236757+00:00",
     "items": [
       {
@@ -146,36 +176,6 @@
         "title": "USB2Shell Linux Kernel Flaw Grants Root Access Without Login",
         "link": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html",
         "why": "Critical Linux flaw enables root via USB"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-11-30T21:01:00.358317+00:00",
-    "items": [
-      {
-        "title": "Anthropic Finds Theoretical Way to Crack Advanced Encryption",
-        "link": "https://www.npr.org/2026/11/30/nx-s1-6058206/anthropic-ai-lattice-advanced-encryption",
-        "why": "Major AI firm encryption research raises security questions"
-      },
-      {
-        "title": "UK PM Demands Global AI Action as Anthropic Delays Model",
-        "link": "https://www.theguardian.com/politics/2026/nov/30/andy-burnham-global-action-ai-avoid-significant-harm",
-        "why": "Government AI concerns mount, Anthropic pauses model release"
-      },
-      {
-        "title": "Amazon Enters Productivity Software Market with AI Agents",
-        "link": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
-        "why": "Amazon challenges Microsoft Google with AI productivity"
-      },
-      {
-        "title": "College Board SAT Data Breached Using AI Tool",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach",
-        "why": "AI-enabled breach exposes student data security alarm"
-      },
-      {
-        "title": "React2Keys Campaign Steals Credentials via Next.js Flaw",
-        "link": "https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell",
-        "why": "Massive credential theft exploits critical web vulnerability"
       }
     ]
   }
