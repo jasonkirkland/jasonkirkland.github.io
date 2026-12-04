@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-04T11:00:53.375126+00:00",
+    "items": [
+      {
+        "title": "OpenAI Revenue Fears Trigger Broader Tech Stock Sell-Off",
+        "link": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off",
+        "why": "AI market leader stalling revenue shakes investor confidence"
+      },
+      {
+        "title": "Meta Faces Massive EU Fine Over Scam Ads",
+        "link": "https://www.bleepingcomputer.com/news/security/meta-faces-massive-eu-fine-over-facebook-instagram-scam-ads/",
+        "why": "EU threatens 6% turnover fine over platform scams"
+      },
+      {
+        "title": "DoorDash Confirms User Data Lost in AI-Enabled Breach",
+        "link": "https://www.engadget.com/2335781/doordash-confirms-user-data-was-lost-in-ai-enabled-data-breach/",
+        "why": "Major platform breached via AI-driven attack"
+      },
+      {
+        "title": "UK Bans Critical Infrastructure From Paying Ransomware",
+        "link": "https://www.securityweek.com/uk-advances-targeted-ransomware-payment-ban/",
+        "why": "First major economy banning ransom payments broadly"
+      },
+      {
+        "title": "AWS Trainium4 Hits 98% of 4-bit AI Precision Limit",
+        "link": "https://www.amazon.science/blog/aws-trainium4-delivers-the-full-value-of-4-bit-ai-with-almost-nothing-wasted",
+        "why": "Amazon chip nears theoretical efficiency for AI compute"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-03T21:01:20.172060+00:00",
     "items": [
       {
