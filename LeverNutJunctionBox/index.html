@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lever-Nut Junction Box</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a workshop tool — direct, exact, no decoration.
+   IDEA: the spec card stapled to a parts bin: big live model, measured numbers beside it.
+   PICTURE: the box itself, live in 3D, lid lifted, orange levers inside.
+   COLOUR and TYPE: printed-teal PETG + lever orange on charcoal or white; Barlow Condensed for figures, Barlow for text.
+   LAYOUT: model left (wide), parameter card right; stacks as title, model, controls on phones. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#131518);--card:light-dark(#f2f4f6,#1d2025);--line:light-dark(#c9cfd6,#3a3f47);
+  --ink:light-dark(#0d0f12,#f4f8ff);--ink2:light-dark(#2a3038,#e2ebf5);
+  --view:light-dark(#e6eaee,#0c0e11);--accent:#ff7a1a;--accentInk:#1a0d00;--teal:light-dark(#0f7a78,#3cc4bf);
+  --warn:light-dark(#a33a00,#ffb27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fig-n{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:.005em}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;line-height:1.15;margin:0 0 10px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header p{margin:0;color:var(--ink2);max-width:70ch}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;background:var(--view);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig{position:relative;height:clamp(340px,52vw,560px)}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.views{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:600 15px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.status{position:absolute;right:12px;bottom:10px;font-size:14px;font-weight:600;background:var(--bg);padding:4px 10px;border-radius:8px;border:1px solid var(--line)}
+.status:empty{display:none}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--ink2)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.figs div{background:var(--bg);padding:12px 14px}
+.figs b{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
+.fig-n{font-size:clamp(20px,2.2vw,26px);line-height:1.1;white-space:nowrap}
+@media(max-width:600px){.figs{grid-template-columns:minmax(0,1fr)}}
+.warns{margin:0;padding:10px 14px 12px 32px;color:var(--warn);font-weight:600;background:var(--bg);border-top:1px solid var(--line)}
+.warns:empty{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+fieldset{border:0;margin:0 0 14px;padding:0}
+legend{font:700 19px "Barlow Condensed",Barlow,sans-serif;padding:0;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+label{display:block;font-size:14px;font-weight:600;color:var(--ink2)}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--bg);margin-top:3px}
+.in:focus-within{outline:3px solid var(--accent);outline-offset:1px}
+.in input{flex:1;width:100%;min-height:44px;border:0;background:transparent;color:var(--ink);font:500 16px Barlow,sans-serif;padding:0 10px;outline:none}
+.in span{padding:0 10px;font-size:14px;color:var(--ink2);white-space:nowrap}
+input[aria-invalid=true]{color:var(--warn)}
+.step{display:flex;align-items:center;gap:10px;margin-top:3px}
+.step button{width:44px;height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 22px Barlow;cursor:pointer}
+.step output{font:700 30px "Barlow Condensed";min-width:2ch;text-align:center}
+.note{font-size:14px;color:var(--ink2);margin:4px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{min-height:48px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer}
+.btn.go{background:var(--accent);border-color:var(--accent);color:var(--accentInk);flex:1}
+.btn:focus-visible,.chip:focus-visible,.step button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn[disabled]{opacity:.55;cursor:default}
+#dlMsg{margin:8px 0 0;font-size:14px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols ol,.cols ul{margin:0;padding-left:20px}.cols li{margin-bottom:6px}
+.safety{border-left:4px solid var(--accent);padding-left:14px}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+  <h1>Lever-nut junction box</h1>
+  <p>A printable inline box for repairing a cord with 1-in/1-out lever connectors. Change the numbers and the model rebuilds; download base and lid as STLs for your slicer.</p>
+</div></header>
+
+<main class="band" style="padding-top:8px"><div class="wrap main">
+  <section class="stage" aria-label="3D preview">
+    <div class="fig" id="fig"><canvas id="cv"></canvas>
+      <div class="views" role="group" aria-label="View">
+        <button class="chip" data-v="open" aria-pressed="true">Lid lifted</button>
+        <button class="chip" data-v="closed" aria-pressed="false">Closed</button>
+        <button class="chip" data-v="print" aria-pressed="false">Print plate</button>
+      </div>
+      <div class="hint">Drag to turn · scroll or pinch to zoom</div>
+      <div class="status" id="status">Loading geometry engine…</div>
+    </div>
+    <div class="figs">
+      <div><b>Outside size, mm</b><span class="fig-n" id="fSize">–</span></div>
+      <div><b>Screws (M3 socket head)</b><span class="fig-n" id="fScrew">–</span></div>
+      <div><b>Cord grip, mm</b><span class="fig-n" id="fGrip">–</span></div>
+    </div>
+    <ul class="warns" id="warns"></ul>
+  </section>
+
+  <form class="panel" id="form" autocomplete="off" novalidate>
+    <fieldset><legend>Lever connectors</legend>
+      <label for="n">How many (one per conductor)</label>
+      <div class="step"><button type="button" id="nDown" aria-label="Fewer connectors">−</button><output id="nOut">3</output><button type="button" id="nUp" aria-label="More connectors">+</button></div>
+      <div class="grid" id="gConn" style="margin-top:10px"></div>
+      <p class="note">Measure with levers closed. Width is the widest point.</p>
+    </fieldset>
+    <fieldset><legend>Cord</legend><div class="grid" id="gCord"></div>
+      <p class="note">Bite is how far the clamp teeth press into the jacket on each side.</p></fieldset>
+    <fieldset><legend>Fit</legend><div class="grid" id="gFit"></div></fieldset>
+    <fieldset><legend>Box</legend><div class="grid" id="gBox"></div></fieldset>
+    <fieldset><legend>Screws you have</legend><div id="gScrew"></div>
+      <p class="note">M3 lengths in mm. The longest one that fits is picked; its tip ends flush with the bottom.</p></fieldset>
+    <div class="row">
+      <button type="button" class="btn go" id="dl" disabled>Download STLs (.zip)</button>
+      <button type="button" class="btn" id="reset">Reset</button>
+    </div>
+    <p id="dlMsg" role="status"></p>
+  </form>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div><h2>Print</h2><ul>
+    <li>PETG or ASA. PLA softens in a warm spot.</li>
+    <li>0.2 mm layers, 4 walls, 25% infill or more.</li>
+    <li>No supports. Both parts come flat-side down.</li>
+  </ul></div>
+  <div><h2>Assemble</h2><ol>
+    <li>Press the four M3 nuts into the hex pockets under the base.</li>
+    <li>Strip the jacket so it ends about 5 mm inside the box, past the clamp teeth.</li>
+    <li>Wire each conductor through its connector, close every lever, and drop them in the pockets.</li>
+    <li>Fit the lid and tighten the four screws evenly. The lid clamps the cord.</li>
+  </ol></div>
+  <div class="safety"><h2>Know the limits</h2>
+    <p style="margin:0">This is a home-printed enclosure, not a listed one. Use it for light-duty, dry repairs within the connector's rating. Unplug the cord before opening it.</p></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/@jscad/modeling@2.12.5/dist/jscad-modeling.min.js"></script>
+<script src="geom.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const G = window.BoxGeom, J = window.jscadModeling;
+const FIELDS = [
+  ['gConn','connL','Length','mm',10,120,.01], ['gConn','connW','Width','mm',4,40,.01], ['gConn','connH','Height','mm',4,40,.01],
+  ['gCord','cordD','Outside diameter','mm',2,30,.01], ['gCord','bite','Grip bite','mm',0,2,.05],
+  ['gFit','fitW','Side clearance','mm',0,2,.01], ['gFit','fitL','End clearance','mm',0,3,.05], ['gFit','topClr','Lid clearance','mm',0,5,.1],
+  ['gBox','wall','Wall','mm',1.2,8,.1], ['gBox','floorT','Floor','mm',1,6,.1], ['gBox','topT','Lid top','mm',1,6,.1],
+  ['gBox','fanLen','Wire fan-out room','mm',4,40,.5], ['gBox','clampL','Clamp length','mm',8,30,.5]
+];
+for (const [g,id,lab,unit,min,max,step] of FIELDS)
+  $(g).insertAdjacentHTML('beforeend', `<div><label for="${id}">${lab}</label><div class="in"><input id="${id}" type="number" inputmode="decimal" min="${min}" max="${max}" step="${step}"><span>${unit}</span></div></div>`);
+$('gScrew').innerHTML = '<div class="in"><input id="screws" type="text" aria-label="Screw lengths you have"><span>mm</span></div>';
+
+let state = {...G.DEFAULTS};
+try { Object.assign(state, JSON.parse(localStorage.getItem('jbox-params') || '{}')); } catch (e) {}
+const fill = () => { for (const f of FIELDS) $(f[1]).value = state[f[1]]; $('screws').value = state.screws; $('nOut').textContent = state.n; };
+fill();
+
+function read() {
+  let ok = true;
+  for (const [, id,, , min, max] of FIELDS) {
+    const el = $(id), v = parseFloat(el.value), bad = !(v >= min && v <= max);
+    el.setAttribute('aria-invalid', bad); if (bad) ok = false; else state[id] = v;
+  }
+  state.screws = $('screws').value;
+  return ok;
+}
+
+/* ---------- three.js viewer ---------- */
+const cv = $('cv'), fig = $('fig');
+let renderer, scene, cam, group, view = 'open', model = null;
+const orbit = {th: -0.75, ph: 0.95, dist: 260, tgt: new THREE.Vector3()};
+function initView() {
+  renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  scene = new THREE.Scene();
+  cam = new THREE.PerspectiveCamera(32, 1, 1, 5000); cam.up.set(0, 0, 1);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x404850, 0.85));
+  const d = new THREE.DirectionalLight(0xffffff, 0.75); d.position.set(80, -120, 200); scene.add(d);
+  const d2 = new THREE.DirectionalLight(0xffffff, 0.25); d2.position.set(-100, 80, 60); scene.add(d2);
+  group = new THREE.Group(); scene.add(group);
+  const ro = new ResizeObserver(() => { const w = fig.clientWidth, h = fig.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); draw(); });
+  ro.observe(fig);
+  const pts = new Map(); let pinch = 0;
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    const [x, y] = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 1) { orbit.th -= (e.clientX - x) * 0.008; orbit.ph = Math.min(1.55, Math.max(0.05, orbit.ph - (e.clientY - y) * 0.008)); }
+    else if (pts.size === 2) { const [a, b] = [...pts.values()], dd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(pinch / dd); pinch = dd; }
+    draw();
+  });
+  const up = e => { pts.delete(e.pointerId); pinch = 0; cv.style.cursor = 'grab'; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(e.deltaY * 0.0012)); draw(); }, {passive: false});
+}
+const zoom = f => { orbit.dist = Math.min(1500, Math.max(40, orbit.dist * f)); };
+let raf = 0;
+function draw() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0;
+  const {th, ph, dist, tgt} = orbit;
+  cam.position.set(tgt.x + dist * Math.sin(ph) * Math.cos(th), tgt.y + dist * Math.sin(ph) * Math.sin(th), tgt.z + dist * Math.cos(ph));
+  cam.lookAt(tgt); renderer.render(scene, cam); }); }
+
+function mesh(g, color, opacity) {
+  const pos = [];
+  for (const p of J.geometries.geom3.toPolygons(g)) { const v = p.vertices; for (let i = 1; i < v.length - 1; i++) pos.push(...v[0], ...v[i], ...v[i + 1]); }
+  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); bg.computeVertexNormals();
+  const m = new THREE.MeshStandardMaterial({color, roughness: .6, metalness: .05, transparent: opacity < 1, opacity, depthWrite: opacity === 1, side: THREE.DoubleSide});
+  return new THREE.Mesh(bg, m);
+}
+function showModel(first) {
+  if (!model) return;
+  for (const c of [...group.children]) { group.remove(c); c.geometry.dispose(); c.material.dispose(); }
+  const p = model.plan, probe = document.createElement('i');
+  probe.style.color = 'var(--teal)'; document.body.append(probe);
+  const teal = new THREE.Color(getComputedStyle(probe).color || '#2aa9a4'); probe.remove();
+  if (view === 'print') {
+    const b = mesh(model.base, teal, 1), l = mesh(model.lidPrint, teal, 1);
+    b.position.y = -(p.W / 2 + 6); l.position.y = p.W / 2 + 6; group.add(b, l);
+  } else {
+    group.add(mesh(model.base, teal, 1));
+    for (const c of model.conns) group.add(mesh(c, 0xc9ccd1, 1));
+    for (const c of model.levers) group.add(mesh(c, 0xff7a1a, 1));
+    for (const c of model.cords) group.add(mesh(c, 0x23262b, 1));
+    const lid = mesh(model.lid, teal, view === 'closed' ? 0.38 : 0.5);
+    if (view === 'open') lid.position.z = p.H + 18;
+    group.add(lid);
+  }
+  orbit.tgt.set(0, 0, view === 'open' ? p.H * 0.9 : p.H * 0.4);
+  if (first) orbit.dist = Math.max(p.L, view === 'print' ? p.W * 2.4 : p.W) * 2.5;
+  draw();
+}
+
+/* ---------- build ---------- */
+let timer = 0, last = '';
+function rebuild(first) {
+  if (!read()) { $('status').textContent = 'Check the highlighted numbers'; return; }
+  const key = JSON.stringify(state); if (key === last && !first) return; last = key;
+  try { localStorage.setItem('jbox-params', key); } catch (e) {}
+  $('status').textContent = 'Building…';
+  setTimeout(() => {
+    try {
+      model = G.build(state, J);
+      const p = model.plan, f = x => (Math.round(x * 10) / 10).toString();
+      $('fSize').textContent = `${f(p.L)} × ${f(p.W)} × ${f(p.H)}`;
+      $('fScrew').textContent = `4 × M3×${p.screwLen}`;
+      $('fGrip').textContent = `⌀${f(p.cordD)} → ⌀${f(2 * p.toothR)}`;
+      $('warns').innerHTML = ''; for (const w of p.warnings) { const li = document.createElement('li'); li.textContent = w; $('warns').append(li); }
+      showModel(first); $('status').textContent = ''; $('dl').disabled = !downloads;
+    } catch (e) { $('status').textContent = 'Could not build this size'; console.error(e); }
+  }, 20);
+}
+const later = () => { clearTimeout(timer); timer = setTimeout(rebuild, 250); };
+$('form').addEventListener('input', later);
+$('nDown').onclick = () => { state.n = Math.max(1, state.n - 1); $('nOut').textContent = state.n; rebuild(); };
+$('nUp').onclick = () => { state.n = Math.min(8, state.n + 1); $('nOut').textContent = state.n; rebuild(); };
+$('reset').onclick = () => { state = {...G.DEFAULTS}; fill(); rebuild(); };
+for (const b of document.querySelectorAll('.chip')) b.onclick = () => {
+  view = b.dataset.v; for (const c of document.querySelectorAll('.chip')) c.setAttribute('aria-pressed', c === b); showModel(true); };
+
+/* ---------- download ---------- */
+let downloads = null;
+if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { downloads = d;
+  $('dl').disabled = !(d && model);
+  if (!d) $('dlMsg').textContent = 'Downloads aren’t available in this view. Open the page on claude.ai to save the files.';
+}).catch(() => {});
+else downloads = { // plain website (e.g. GitHub Pages): ordinary browser download
+  save: async ({filename, data}) => {
+    const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data]));
+    const a = Object.assign(document.createElement('a'), {href: url, download: filename});
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    return {status: 'saved'};
+  }
+};
+
+$('dl').onclick = async () => {
+  if (!model || !downloads) return;
+  const p = model.plan, tag = `${p.n}x-${p.cordD}mm`;
+  const lines = Object.keys(G.DEFAULTS).map(k => `${k} = ${p[k]}`).join('\n');
+  const readme = `Lever-nut junction box (${tag})\n\nOutside: ${p.L.toFixed(1)} x ${p.W.toFixed(1)} x ${p.H.toFixed(1)} mm\nHardware: 4 x M3x${p.screwLen} socket head screws, 4 x M3 nuts\nPrint: PETG/ASA, 0.2 mm layers, 4 walls, 25%+ infill, no supports.\nBoth files are already oriented flat-side down.\n\nParameters\n${lines}\n`;
+  const zip = G.zip([
+    {name: `junction-box-${tag}-base.stl`, data: G.stl(J, model.base)},
+    {name: `junction-box-${tag}-lid.stl`, data: G.stl(J, model.lidPrint)},
+    {name: 'README.txt', data: new TextEncoder().encode(readme)}]);
+  $('dlMsg').textContent = '';
+  try { await downloads.save({filename: `junction-box-${tag}.zip`, data: zip}); $('dlMsg').textContent = 'Saved. Unzip and open both STLs in your slicer.'; }
+  catch (e) { $('dlMsg').textContent = e && e.code === 'declined' ? 'Download cancelled.' : 'The download didn’t go through. Try again.'; }
+};
+
+if (window.THREE && J && G) { initView(); rebuild(true); }
+else $('status').textContent = 'The 3D libraries didn’t load. Reload the page.';
+}
+</script>
+</body>
+</html>
