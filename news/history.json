@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-04T21:01:40.029299+00:00",
+    "items": [
+      {
+        "title": "Chrome to Distrust HTTPS Certificates Starting March 2027",
+        "link": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/",
+        "why": "Google accelerates post-quantum HTTPS transition for billions"
+      },
+      {
+        "title": "40 New CODESYS Bugs Expose Millions of Industrial PLCs",
+        "link": "https://www.darkreading.com/ics-ot-security/millions-plcs-risk-40-codesys-bugs",
+        "why": "Critical ICS vulnerabilities threaten safety-critical machinery globally"
+      },
+      {
+        "title": "Critical JetBrains TeamCity Flaw Actively Exploited in Attacks",
+        "link": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+        "why": "Active attacks on CI/CD pipelines risk supply chain compromise"
+      },
+      {
+        "title": "Google Rolls Out Android 18 Beta 1 for Pixel",
+        "link": "https://9to5google.com/2026/12/04/android-18-beta-1-pixel/",
+        "why": "Next major Android version enters beta testing phase"
+      },
+      {
+        "title": "Trump Wavers on Nvidia CEO Jensen Huang After Senate Grilling",
+        "link": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
+        "why": "Nvidia CEO faces Senate scrutiny amid shifting political support"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-04T11:00:53.375126+00:00",
     "items": [
       {
@@ -146,66 +176,6 @@
         "title": "Parents Sue Google to Remove Gemini AI from Schools",
         "link": "https://www.theguardian.com/us-news/2026/dec/01/parents-sue-google-ai-schools",
         "why": "Class-action across eight states targets AI in education"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-01T21:00:53.088955+00:00",
-    "items": [
-      {
-        "title": "Google Plans to Fundamentally Reshape Search With AI",
-        "link": "https://www.theverge.com/tech/1048395/google-ai-search-roadmap-report",
-        "why": "Google transforming Search into AI agent \u2014 huge shift"
-      },
-      {
-        "title": "Meta Muse Charm AI Gadget Launches at $299",
-        "link": "https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date",
-        "why": "Meta enters consumer AI hardware market now"
-      },
-      {
-        "title": "UK Probes AI-Powered Cyberattack on Government Pensions",
-        "link": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
-        "why": "First AI-powered government breach \u2014 new threat era"
-      },
-      {
-        "title": "Hackers Breached Canadian Government Military Tech Permits",
-        "link": "https://www.engadget.com/2332757/hackers-breached-a-canadian-government-permit-system/",
-        "why": "Military export permits compromised \u2014 serious security failure"
-      },
-      {
-        "title": "Google Releases Glasses Companion App Ahead of Android XR",
-        "link": "https://9to5google.com/2026/12/01/glasses-app-from-google/",
-        "why": "Google XR glasses ecosystem launch imminent December 10"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-01T11:01:17.705585+00:00",
-    "items": [
-      {
-        "title": "Apple Claims OpenAI Stole 481 Trade Secrets in Court Filing",
-        "link": "https://www.engadget.com/2331910/apple-claims-in-court-filing-that-openai-stole-481-trade-secrets/",
-        "why": "Major legal escalation between two tech giants"
-      },
-      {
-        "title": "Anthropic Delays Latest AI Model Training Over Safety Concerns",
-        "link": "https://www.securityweek.com/anthropic-delays-the-training-of-its-latest-ai-model-over-safety-concerns/",
-        "why": "Top AI lab pauses training for safety review"
-      },
-      {
-        "title": "Nvidia CEO Jensen Huang Faces Closed-Door Congressional Hearings",
-        "link": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings",
-        "why": "Lawmakers launch investigations into Nvidia"
-      },
-      {
-        "title": "CISA Warns Hackers Using AI Tools to Target Federal Agencies",
-        "link": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/",
-        "why": "Government warns AI attacks threaten agencies"
-      },
-      {
-        "title": "USB2Shell Linux Kernel Flaw Grants Root Access Without Login",
-        "link": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html",
-        "why": "Critical Linux flaw enables root via USB"
       }
     ]
   }
