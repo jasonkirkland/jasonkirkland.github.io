@@ -100,7 +100,17 @@ input[aria-invalid=true]{color:var(--warn)}
       <label for="n">How many (one per conductor)</label>
       <div class="step"><button type="button" id="nDown" aria-label="Fewer connectors">−</button><output id="nOut">3</output><button type="button" id="nUp" aria-label="More connectors">+</button></div>
       <div class="grid" id="gConn" style="margin-top:10px"></div>
-      <p class="note">Measure with levers closed. Width is the widest point.</p>
+      <p class="note">Measure with levers closed. Width is one connector's body, not counting the side ribs.</p>
+    </fieldset>
+    <fieldset><legend>Seat</legend>
+      <div class="row" role="group" aria-label="Seat style" style="margin:0 0 10px">
+        <button type="button" class="chip" data-seat="snap" aria-pressed="true">Snap-lock</button>
+        <button type="button" class="chip" data-seat="pockets" aria-pressed="false">Pockets</button>
+      </div>
+      <div id="snapBox"><div class="grid" id="gSnap"></div>
+        <p class="note">The connectors snap together into one block. Slots in one wall take the side ribs; posts in the other wall ride in the grooves. Defaults match the HTCELLE connectors.</p></div>
+      <div id="pockBox" hidden><div class="grid" id="gPock"></div>
+        <p class="note">One pocket per connector, with dividers and end stops.</p></div>
     </fieldset>
     <fieldset><legend>Cord</legend><div class="grid" id="gCord"></div>
       <p class="note">Bite is how far the clamp teeth press into the jacket on each side.</p></fieldset>
@@ -125,7 +135,7 @@ input[aria-invalid=true]{color:var(--warn)}
   <div><h2>Assemble</h2><ol>
     <li>Press the four M3 nuts into the hex pockets under the base.</li>
     <li>Strip the jacket so it ends about 5 mm inside the box, past the clamp teeth.</li>
-    <li>Wire each conductor through its connector, close every lever, and drop them in the pockets.</li>
+    <li>Wire each conductor and close every lever. For snap-lock, snap the connectors into one block and press it down with the ribbed side toward the slotted wall.</li>
     <li>Fit the lid and tighten the four screws evenly. The lid clamps the cord.</li>
   </ol></div>
   <div class="safety"><h2>Know the limits</h2>
@@ -142,7 +152,11 @@ const G = window.BoxGeom, J = window.jscadModeling;
 const FIELDS = [
   ['gConn','connL','Length','mm',10,120,.01], ['gConn','connW','Width','mm',4,40,.01], ['gConn','connH','Height','mm',4,40,.01],
   ['gCord','cordD','Outside diameter','mm',2,30,.01], ['gCord','bite','Grip bite','mm',0,2,.05],
-  ['gFit','fitW','Side clearance','mm',0,2,.01], ['gFit','fitL','End clearance','mm',0,3,.05], ['gFit','topClr','Lid clearance','mm',0,5,.1],
+  ['gSnap','stackClr','Side gap (total)','mm',0,3,.05], ['gSnap','ribPitch','Rib spacing, centres','mm',2,100,.05],
+  ['gSnap','slotW','Slot width','mm',.5,6,.05], ['gSnap','slotD','Slot depth','mm',.3,5,.05],
+  ['gSnap','postW','Post width','mm',.5,6,.05], ['gSnap','postP','Post reach','mm',.2,4,.05], ['gSnap','postH','Post height','mm',1,20,.5],
+  ['gPock','fitW','Side clearance','mm',0,2,.01], ['gPock','ribP','Rib height','mm',0,3,.05],
+  ['gFit','fitL','End clearance','mm',0,3,.05], ['gFit','topClr','Lid clearance','mm',0,5,.1],
   ['gBox','wall','Wall','mm',1.2,8,.1], ['gBox','floorT','Floor','mm',1,6,.1], ['gBox','topT','Lid top','mm',1,6,.1],
   ['gBox','fanLen','Wire fan-out room','mm',4,40,.5], ['gBox','clampL','Clamp length','mm',8,30,.5]
 ];
@@ -151,8 +165,10 @@ for (const [g,id,lab,unit,min,max,step] of FIELDS)
 $('gScrew').innerHTML = '<div class="in"><input id="screws" type="text" aria-label="Screw lengths you have"><span>mm</span></div>';
 
 let state = {...G.DEFAULTS};
-try { Object.assign(state, JSON.parse(localStorage.getItem('jbox-params') || '{}')); } catch (e) {}
-const fill = () => { for (const f of FIELDS) $(f[1]).value = state[f[1]]; $('screws').value = state.screws; $('nOut').textContent = state.n; };
+try { Object.assign(state, JSON.parse(localStorage.getItem('jbox-params-v2') || '{}')); } catch (e) {}
+const setSeat = v => { state.seat = v; for (const c of document.querySelectorAll('.chip[data-seat]')) c.setAttribute('aria-pressed', c.dataset.seat === v);
+  $('snapBox').hidden = v !== 'snap'; $('pockBox').hidden = v === 'snap'; };
+const fill = () => { setSeat(state.seat); for (const f of FIELDS) $(f[1]).value = state[f[1]]; $('screws').value = state.screws; $('nOut').textContent = state.n; };
 fill();
 
 function read() {
@@ -235,7 +251,7 @@ let timer = 0, last = '';
 function rebuild(first) {
   if (!read()) { $('status').textContent = 'Check the highlighted numbers'; return; }
   const key = JSON.stringify(state); if (key === last && !first) return; last = key;
-  try { localStorage.setItem('jbox-params', key); } catch (e) {}
+  try { localStorage.setItem('jbox-params-v2', key); } catch (e) {}
   $('status').textContent = 'Building…';
   setTimeout(() => {
     try {
@@ -254,8 +270,9 @@ $('form').addEventListener('input', later);
 $('nDown').onclick = () => { state.n = Math.max(1, state.n - 1); $('nOut').textContent = state.n; rebuild(); };
 $('nUp').onclick = () => { state.n = Math.min(8, state.n + 1); $('nOut').textContent = state.n; rebuild(); };
 $('reset').onclick = () => { state = {...G.DEFAULTS}; fill(); rebuild(); };
-for (const b of document.querySelectorAll('.chip')) b.onclick = () => {
-  view = b.dataset.v; for (const c of document.querySelectorAll('.chip')) c.setAttribute('aria-pressed', c === b); showModel(true); };
+for (const b of document.querySelectorAll('.chip[data-v]')) b.onclick = () => {
+  view = b.dataset.v; for (const c of document.querySelectorAll('.chip[data-v]')) c.setAttribute('aria-pressed', c === b); showModel(true); };
+for (const b of document.querySelectorAll('.chip[data-seat]')) b.onclick = () => { setSeat(b.dataset.seat); rebuild(); };
 
 /* ---------- download ---------- */
 let downloads = null;

@@ -3,7 +3,11 @@
 // and in Node (module.exports) for testing.
 (function (root) {
   const DEFAULTS = {
-    n: 3, connL: 40.1, connW: 9.84, connH: 14.41,
+    n: 3, connL: 40.1, connW: 8.53, connH: 14.41,
+    // seat: 'snap' = connectors snapped together, held by rib slots + groove posts
+    //       'pockets' = one pocket per connector with dividers and end stops
+    seat: 'snap', stackClr: 0.4, ribPitch: 12.65, ribP: 0.97,
+    slotW: 1.7, slotD: 1.2, postW: 1.25, postP: 0.9, postH: 5,
     cordD: 7.85, bite: 0.6,
     fitW: 0.23, fitL: 0.4, topClr: 0.7,
     wall: 3.0, floorT: 2.0, topT: 2.0, fanLen: 12, clampL: 14,
@@ -12,13 +16,14 @@
 
   function plan(p) {
     const cordR = p.cordD / 2 + 0.025;
+    const snap = p.seat !== 'pockets';
     const pocketL = p.connL + 2 * p.fitL;
-    const pocketW = p.connW + 2 * p.fitW;
+    const pocketW = p.connW + p.ribP + 2 * p.fitW; // pockets: body + rib + clearance
     const divT = 1.6, stopT = 1.6, ribH = Math.min(6, p.connH * 0.45);
-    const innerW = p.n * pocketW + (p.n - 1) * divT;
+    const innerW = snap ? p.n * p.connW + p.stackClr : p.n * pocketW + (p.n - 1) * divT;
     const screwY = cordR + 7.5;
     const W = Math.max(innerW + 2 * p.wall, 2 * (screwY + 4.6));
-    const cavityL = pocketL + 2 * (stopT + 0.4) + 2 * p.fanLen;
+    const cavityL = pocketL + (snap ? 0 : 2 * (stopT + 0.4)) + 2 * p.fanLen;
     const L = cavityL + 2 * p.clampL;
     const splitZ = Math.max(p.floorT + 4.5, cordR + 2.5);
     const innerTop = Math.max(p.floorT + p.connH + p.topClr, splitZ + 3);
@@ -35,7 +40,9 @@
     if (screwY + 4 > W / 2) warnings.push('Screws are close to the outside edge.');
     if (L > 250 || W > 250) warnings.push('Longer than a 256 mm bed (P1S/X1/A1).');
     if (p.bite > 1.2) warnings.push('Grip bite over 1.2 mm may crush the jacket.');
-    return { ...p, cordR, pocketL, pocketW, divT, stopT, ribH, innerW, screwY, W, cavityL, L,
+    if (snap && p.slotD >= p.wall - 0.8) warnings.push('Rib slots are nearly as deep as the wall.');
+    if (snap && p.ribPitch + p.slotW > p.connL) warnings.push('Rib spacing is wider than the connector.');
+    return { ...p, snap, cordR, pocketL, pocketW, divT, stopT, ribH, innerW, screwY, W, cavityL, L,
              splitZ, innerTop, H, toothR, screwX, screwLen, warnings,
              lipT: 1.4, lipH: 2.5, lipClr: 0.2, cornerR: 3,
              screwR: 1.7, headR: 3.1, nutAF: 5.7, nutH: 3.2 };
@@ -75,31 +82,40 @@
     // ---- base
     const lips = [1, -1].map(s => box(-p.cavityL / 2, s > 0 ? p.innerW / 2 : -p.innerW / 2 - p.lipT, p.splitZ - 0.01,
       p.cavityL / 2, s > 0 ? p.innerW / 2 + p.lipT : -p.innerW / 2, p.splitZ + p.lipH));
-    const ribs = [];
-    for (let i = 1; i < p.n; i++) {
+    const ribs = [], slots = [];
+    if (p.snap) {
+      // ribs on the -Y face of the stack drop into slots; posts on +Y ride in the grooves
+      for (const sx of [-1, 1]) {
+        const x = sx * p.ribPitch / 2;
+        slots.push(box(x - p.slotW / 2, -p.innerW / 2 - p.slotD, p.floorT, x + p.slotW / 2, -p.innerW / 2 + 0.01, p.H - p.topT));
+        ribs.push(box(x - p.postW / 2, p.innerW / 2 - p.postP, p.floorT - 0.01, x + p.postW / 2, p.innerW / 2 + 0.01, p.floorT + p.postH));
+      }
+    } else for (let i = 1; i < p.n; i++) {
       const y0 = -p.innerW / 2 + i * p.pocketW + (i - 1) * p.divT;
       ribs.push(box(-p.pocketL / 2, y0, p.floorT - 0.01, p.pocketL / 2, y0 + p.divT, p.floorT + p.ribH));
     }
     const gap = 5, segW = (p.pocketW - gap) / 2;
-    for (let i = 0; i < p.n; i++) for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    if (!p.snap) for (let i = 0; i < p.n; i++) for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
       const x0 = sx > 0 ? p.pocketL / 2 : -p.pocketL / 2 - p.stopT;
       const y0 = pocketY(i) + (sy > 0 ? gap / 2 : -p.pocketW / 2);
       ribs.push(box(x0, y0, p.floorT - 0.01, x0 + p.stopT, y0 + segW, p.floorT + p.ribH));
     }
-    let base = B.subtract(B.union(outline(0, p.splitZ), ...lips), cavity(p.floorT, p.H + 5), channels, ...holes, ...nuts);
+    let base = B.subtract(B.union(outline(0, p.splitZ), ...lips), cavity(p.floorT, p.H + 5), channels, ...holes, ...nuts, ...slots);
     base = B.union(base, ...ribs);
 
     // ---- lid (modelled in place)
     const rebates = [1, -1].map(s => box(-p.cavityL / 2 - p.lipClr,
       s > 0 ? p.innerW / 2 - 0.01 : -p.innerW / 2 - p.lipT - p.lipClr, p.splitZ - 1,
       p.cavityL / 2 + p.lipClr, s > 0 ? p.innerW / 2 + p.lipT + p.lipClr : -p.innerW / 2 + 0.01, p.splitZ + p.lipH + p.lipClr));
-    const lid = B.subtract(outline(p.splitZ, p.H), cavity(p.splitZ - 1, p.innerTop), ...rebates, channels, ...holes, ...heads);
+    const lid = B.subtract(outline(p.splitZ, p.H), cavity(p.splitZ - 1, p.innerTop), ...rebates, channels, ...holes, ...heads, ...slots);
 
     // ---- dummies for the preview
     const conns = [], levers = [];
     for (let i = 0; i < p.n; i++) {
-      const y = pocketY(i), bw = Math.min(p.connW, 8.53 * p.connW / 9.84);
+      const y = p.snap ? -p.innerW / 2 + p.stackClr / 2 + (i + 0.5) * p.connW : pocketY(i), bw = p.connW - 0.05;
       conns.push(box(-p.connL / 2, y - bw / 2, p.floorT, p.connL / 2, y + bw / 2, p.floorT + p.connH - 1.5));
+      if (p.snap && i === 0) for (const sx of [-1, 1])
+        conns.push(box(sx * p.ribPitch / 2 - 0.75, y - bw / 2 - p.ribP, p.floorT + 2, sx * p.ribPitch / 2 + 0.75, y - bw / 2, p.floorT + 12));
       for (const sx of [-1, 1]) {
         const xa = sx > 0 ? 3 : -p.connL / 2 + 1;
         levers.push(box(xa, y - 2.5, p.floorT + p.connH - 3, xa + p.connL / 2 - 4, y + 2.5, p.floorT + p.connH));
