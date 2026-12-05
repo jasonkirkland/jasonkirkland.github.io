@@ -1,5 +1,38 @@
 [
   {
+    "timestamp": "2026-12-05T21:01:30.851509+00:00",
+    "items": [
+      {
+        "title": "OpenAI and Anthropic Accelerate AI Safeguards After Crypto Weaknesses Found",
+        "link": "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards",
+        "why": "Top AI labs jointly flag encryption flaws in models"
+      },
+      {
+        "title": "China Tests First-of-Its-Kind Space Weapon, US Has Not",
+        "link": "https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/",
+        "why": "Novel space weapon test shifts military tech balance"
+      },
+      {
+        "title": "FBI Warns Autonomous AI Used to Attack Critical Infrastructure",
+        "link": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+        "why": "FBI flags AI-powered attacks on government systems"
+      },
+      {
+        "title": "China-Linked Hackers Behind AI-Powered Breaches at US Agencies",
+        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQN2hOY2VaZ2lTelNBeEY2UW9VY2tBUEttVU9Mal9mdmFvTVdJaUdTaS01Z1dmZnhabmluc2JNcDNWQVpWb2VBWkVTS044SGRyeEpheHBFazJEbThvejZfZGxhWG56RDlEeXB2cWo5Ty1XS2x2eDluSXZFOFJ2cVhCazBJalk2a3VLMWFkTERHRFZFbUw2ZHF6TEhvUlZiTnl3SEszRFFPOGZSbGNtdmVibk91NmJKS3h0NUNPUDBR?oc=5",
+        "why": "State-backed AI breaches hit US government agencies",
+        "sources": [
+          "\"hacker news ai\" - Google News"
+        ]
+      },
+      {
+        "title": "Raspberry Pi 5 Hits 3x Launch Price Amid AI Memory Shortage",
+        "link": "https://www.engadget.com/2332116/raspberry-pi-5-price-increase/",
+        "why": "AI demand drives hardware shortage, consumer prices soar"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-05T11:02:47.110402+00:00",
     "items": [
       {
@@ -152,36 +185,6 @@
         "title": "Amazon Signs Record-Breaking Launch Contract With Blue Origin",
         "link": "https://arstechnica.com/space/2026/12/amazon-just-broke-its-own-record-for-the-largest-launch-contract-in-history/",
         "why": "Largest launch deal ever, Blue Origin displaces ULA"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-02T21:00:59.526744+00:00",
-    "items": [
-      {
-        "title": "Nvidia Jensen Huang Testifies in Senate Over Spy Affair",
-        "link": "https://www.pbs.org/newshour/politics/watch-live-nvidias-jensen-huang-expected-to-testify-in-senate-hearing-after-alleged-spy-affair",
-        "why": "Nvidia CEO under Senate scrutiny over China chip diversion"
-      },
-      {
-        "title": "Google Launches Gemini 4 Live Voice Model",
-        "link": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/",
-        "why": "Google AI voice model 3x faster than predecessor"
-      },
-      {
-        "title": "Bernie Sanders Declares AI National Emergency in Senate",
-        "link": "https://www.theguardian.com/us-news/2026/dec/02/ai-national-emergency-bernie-sanders-senate-speech",
-        "why": "Senator urges pause on advanced AI systems development"
-      },
-      {
-        "title": "Foxconn Confirms Breach After $15M Ransom Demand",
-        "link": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
-        "why": "World largest electronics maker hit by data breach"
-      },
-      {
-        "title": "Business Insider Cuts Quarter of Staff as AI Disrupts Traffic",
-        "link": "https://www.theguardian.com/media/2026/dec/02/business-insider-cut-staff-ai",
-        "why": "AI-driven traffic loss forces major media layoffs"
       }
     ]
   }
