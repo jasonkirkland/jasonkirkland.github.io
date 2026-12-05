@@ -192,6 +192,9 @@
       <div><label>Smoothness (° per segment)</label><input id="angStep" type="number" value="2" min="0.25" max="15" step="0.25"></div>
     </div>
     <div class="hint">Gap ≥ 1 mm keeps the turns from fusing. Smaller ° = smoother curve, bigger file.</div>
+    <label class="chk"><input id="tailOn" type="checkbox">Straight outer end</label>
+    <div class="row"><div><label>Straight length (mm, blank = longest that fits)</label><input id="tailLen" type="number" placeholder="auto" min="0" step="1"></div></div>
+    <div class="hint">The last part of the belt runs straight off the spiral into a bed corner, so that end comes off the plate already straight. Only the outer end can do this: a straight inner end would run into the next turn.</div>
     <div class="row">
       <div><label>Material (for flattening)</label>
         <select id="mat">
@@ -571,16 +574,39 @@ function thetaAt(sp, s){
   while (hi-lo>1){ const m=(lo+hi)>>1; if (S[m] <= s) lo=m; else hi=m; }
   return TH[lo] + (TH[hi]-TH[lo]) * (s-S[lo]) / (S[hi]-S[lo]);
 }
-function bend(a, sp){
-  const out = new Float32Array(a.length), {r0,b} = sp;
+// Point, unit tangent and inward normal of the spiral centre line at arc length s.
+function spiralFrame(sp, s){
+  const th = thetaAt(sp, s), r = sp.r0 + sp.b*th, c=Math.cos(th), si=Math.sin(th);
+  const dx = sp.b*c - r*si, dy = sp.b*si + r*c, l = Math.hypot(dx,dy);
+  return { x:r*c, y:r*si, tx:dx/l, ty:dy/l, nx:-dy/l, ny:dx/l, r };   // frame T, N, Z is right-handed
+}
+// tail (optional): past arc length tail.Ls the belt runs straight along the spiral's end tangent,
+// and the whole result is turned by tail.psi so that straight heads into a bed corner.
+function bend(a, sp, tail){
+  const out = new Float32Array(a.length);
+  const E = tail ? spiralFrame(sp, tail.Ls) : null;
+  const cp = tail ? Math.cos(tail.psi) : 1, sp2 = tail ? Math.sin(tail.psi) : 0;
   for (let i=0;i<a.length;i+=3){
-    const th = thetaAt(sp, a[i]), r = r0 + b*th, c=Math.cos(th), s=Math.sin(th);
-    const dx = b*c - r*s, dy = b*s + r*c, l = Math.hypot(dx,dy);
-    const nx = -dy/l, ny = dx/l;                 // inward normal (frame T, N, Z is right-handed)
-    const n = a[i+1];
-    out[i] = r*c + n*nx; out[i+1] = r*s + n*ny; out[i+2] = a[i+2];
+    const u = a[i], n = a[i+1];
+    let x, y;
+    if (E && u > tail.Ls){ const t = u - tail.Ls; x = E.x + t*E.tx + n*E.nx; y = E.y + t*E.ty + n*E.ny; }
+    else { const f = spiralFrame(sp, u); x = f.x + n*f.nx; y = f.y + n*f.ny; }
+    out[i] = x*cp - y*sp2; out[i+1] = x*sp2 + y*cp; out[i+2] = a[i+2];
   }
   return out;
+}
+// Straight outer end of length S: best rotation (psi) and how far its far corners reach (max |x|,|y|).
+function tailReach(sp, L, S, vmin, vmax){
+  const E = spiralFrame(sp, L - S);
+  const pts = [vmin, vmax].map(v => [E.x + S*E.tx + v*E.nx, E.y + S*E.ty + v*E.ny]);
+  let best = { psi:0, reach:Infinity };
+  for (let k=0;k<720;k++){
+    const psi = k*Math.PI/360, c=Math.cos(psi), s=Math.sin(psi);
+    let m = 0;
+    for (const [x,y] of pts) m = Math.max(m, Math.abs(x*c - y*s), Math.abs(x*s + y*c));
+    if (m < best.reach) best = { psi, reach:m };
+  }
+  return { ...best, spiralR: E.r - vmin };   // spiralR: outer face radius where the straight begins
 }
 function signedVolume(a){
   let v=0;
@@ -1030,7 +1056,24 @@ function build(){
   }
   const b = (T + gap + (hinge ? hinge.sag : 0)) / (2*Math.PI);
   const sp = makeSpiral(r0, b, L);
-  const radiusAt = u => r0 + b*thetaAt(sp, u);     // spiral radius at the belt's centre line (v = 0)
+
+  // ---- straight outer end: the last part of the belt leaves the spiral on its tangent, aimed at a bed corner
+  let tail = null;
+  if ($('tailOn').checked && hinge) warnExtra.push('The straight outer end is ignored in hinge mode.');
+  else if ($('tailOn').checked){
+    const bed = getBed(), half = Math.min(bed.x, bed.y)/2 - (+$('margin').value || 0);
+    const want = $('tailLen').value === '' ? null : Math.max(0, +$('tailLen').value);
+    let S;
+    if (want !== null) S = Math.min(want, L - 1);
+    else {   // longest straight whose far end still lands on the bed
+      const ok = S2 => { const t = tailReach(sp, L, S2, vmin, vmax); return t.reach <= half && t.spiralR <= half; };
+      S = 0;
+      for (let step = 64; step >= 0.5; step /= 2) while (S + step < L - 1 && ok(S + step)) S += step;
+    }
+    if (S >= 1){ const t = tailReach(sp, L, S, vmin, vmax); tail = { Ls: L - S, S, psi: t.psi }; }
+  }
+  const Lsp = tail ? tail.Ls : L;                  // where the spiral part ends
+  const radiusAt = u => (tail && u > tail.Ls) ? Infinity : r0 + b*thetaAt(sp, u);   // centre-line radius (v = 0)
 
   // ---- relief notches
   let notchInfo = null, notchList = [];
@@ -1050,6 +1093,7 @@ function build(){
         const notches = []; let wMin = Infinity, wMax = 0;
         for (let uc = p/2; uc < L - p/2 + 1e-6; uc += p){
           let w;
+          if (!isFinite(radiusAt(uc))) continue;   // the straight outer end never bends, so it needs no relief
           if (!auto) w = fixedW;
           else if (outer) w = p * (kSec.vc - vmin) / (radiusAt(uc) - vmin) + extra;   // outer face shortens by this much when flat
           else w = Math.max(0.6, extra);                                              // inside gaps only open up
@@ -1078,7 +1122,7 @@ function build(){
   if (section && !hinge){
     const d = Math.max(section.vc - section.vmin, section.vmax - section.vc);
     const limit = Math.max(0.05, +$('matStrain').value || 3) / 100;
-    const rnIn = r0 - section.vc, rnOut = radiusAt(L) - section.vc;
+    const rnIn = r0 - section.vc, rnOut = radiusAt(Lsp) - section.vc;
     const rInMin = Math.max(rIn, d/limit - (vmax - section.vc));
     const fits = Object.values(PRINTERS).map(pr => ({ name:pr.name,
       ok: maxFitLength(rInMin + vmax, b, -vmin, Math.min(pr.x,pr.y)/2 - (+$('margin').value||0)) >= L }));
@@ -1116,9 +1160,10 @@ function build(){
   while (true){
     const r = r0 + b*thetaAt(sp, s);
     s += Math.min(6, Math.max(0.15, r*ang));
-    if (s >= L - 0.05) break;
+    if (s >= Lsp - 0.05) break;
     planes.push(s);
   }
+  if (tail) planes.push(tail.Ls);   // the straight end needs no slices, just a cut where it leaves the spiral
   if (notchList.length){
     // slice exactly on the notch walls, and keep other planes clear of them (avoids sliver faces)
     const walls = notchList.flat();
@@ -1128,7 +1173,7 @@ function build(){
   }
 
   outParts = straights.map(p => {
-    const bent = bend(slabCut(p.tris, planes), sp);
+    const bent = bend(slabCut(p.tris, planes), sp, tail);
     if (signedVolume(bent) < 0) flipWinding(bent);
     return { name:p.name, color:p.color, gen:!!p.gen, tris:bent };
   });
@@ -1140,12 +1185,12 @@ function build(){
   for (const p of outParts) for (let i=0;i<p.tris.length;i+=3){ p.tris[i]-=cx; p.tris[i+1]-=cy; p.tris[i+2]-=cz; }
   const fx = bb.mx[0]-bb.mn[0], fy = bb.mx[1]-bb.mn[1], fz = bb.mx[2]-bb.mn[2];
 
-  const thEnd = chainThEnd ?? thetaAt(sp, L);
+  const thEnd = chainThEnd ?? thetaAt(sp, Lsp);
   const tris = outParts.reduce((n,p)=>n+p.tris.length/9, 0);
   result = {
     parts: outParts, L, T, H, vmin, gap, rIn, r0, b, fx, fy, fz, tiles, period, lenMode, axisInfo, tris,
     turns: thEnd/(2*Math.PI), outerR: r0 + b*thEnd - vmin, ms: performance.now()-t0,
-    strain, notchInfo, warnExtra, hingeInfo,
+    strain, notchInfo, warnExtra, hingeInfo, tail,
   };
   refreshView();
 }
@@ -1222,6 +1267,7 @@ function renderStats(){
     ['Thickness', `${r.T.toFixed(2)} mm · gap ${r.gap} mm`],
     r.lenMode==='tile' ? ['Pattern', `${r.tiles} × ${r.period.toFixed(2)} mm repeats`] : ['Pattern', 'stretched to length'],
     ['Turns', r.turns.toFixed(2)],
+    ...(r.tail ? [['Straight outer end', fmtLen(r.tail.S)]] : []),
     ['Footprint', `${r.fx.toFixed(1)} × ${r.fy.toFixed(1)} × ${r.fz.toFixed(1)} mm`],
     [bed.name, fitTxt(bed)],
     ...Object.values(PRINTERS).filter(p=>p.name!==bed.name).map(p=>[p.name, fitTxt(p)]),
