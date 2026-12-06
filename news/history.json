@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-06T21:01:24.625199+00:00",
+    "items": [
+      {
+        "title": "Apple Eyes App Store for AI Agents",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+        "why": "Apple AI agent marketplace could reshape app economy"
+      },
+      {
+        "title": "YouTube Demonetizes AI-Generated Music",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
+        "why": "Major platform policy shift against AI music content"
+      },
+      {
+        "title": "FBI Warns of Autonomous AI-Powered Cyberattacks",
+        "link": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
+        "why": "Federal agency warns hackers now automate attacks with AI"
+      },
+      {
+        "title": "UK Rejects New AI Regulation Law",
+        "link": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
+        "why": "UK government declines to pass binding AI legislation"
+      },
+      {
+        "title": "Google Gemini 4 Neon Impresses Amid Security Concerns",
+        "link": "https://9to5google.com/2026/12/06/gemini-4-neon-is-a-hit-as-the-ai-era-spawns-harrowing-new-security-threats/",
+        "why": "Google latest AI model gains traction amid security fears"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-06T11:01:45.825285+00:00",
     "items": [
       {
@@ -155,36 +185,6 @@
         "title": "AWS Trainium4 Hits 98% of 4-bit AI Precision Limit",
         "link": "https://www.amazon.science/blog/aws-trainium4-delivers-the-full-value-of-4-bit-ai-with-almost-nothing-wasted",
         "why": "Amazon chip nears theoretical efficiency for AI compute"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-03T21:01:20.172060+00:00",
-    "items": [
-      {
-        "title": "Jensen Huang Testifies Before Senate on NVIDIA Chip Smuggling",
-        "link": "https://www.engadget.com/2335404/6-key-takeaways-from-jensen-huangs-senate-banking-committee-testimony/",
-        "why": "NVIDIA CEO admits chip smuggling before Senate committee"
-      },
-      {
-        "title": "NSA Urges Immediate Shift to Quantum-Safe Cryptography",
-        "link": "https://arstechnica.com/security/2026/12/nsa-advises-immediate-transition-to-quantum-safe-crypto-what-you-should-know/",
-        "why": "NSA warns encryption vulnerable to AI and quantum advances"
-      },
-      {
-        "title": "Critical 21-Year-Old Linux Kernel Flaw Bypasses Firewalls",
-        "link": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
-        "why": "Decades-old IPv6 vulnerability affects countless servers"
-      },
-      {
-        "title": "OpenAI Faces Human Rights Complaint Over Climate Pollution",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
-        "why": "AI data center emissions trigger human rights action"
-      },
-      {
-        "title": "Meta Hints at Phone-Like Device for Muse AI",
-        "link": "https://www.engadget.com/2335192/meta-wont-rule-out-a-phone-like-device-for-muse-ai/",
-        "why": "Meta signals major new AI hardware form factor strategy"
       }
     ]
   }
