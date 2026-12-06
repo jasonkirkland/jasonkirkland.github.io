@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts Drawer Labels</title>
+<style>
+  :root {
+    --bg: #0e141b; --panel: #17212c; --panel2: #1e2a37; --line: #34475b;
+    --text: #ffffff; --text2: #eaf4ff; --accent: #ffcf3f; --accent2: #5cc8ff; --bad: #ff7a7a; --good: #7dff9a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  #app { display: grid; grid-template-columns: 400px 1fr; height: 100%; }
+  aside { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 16px 16px 40px; }
+  h1 { font-size: 20px; margin: 0 0 4px; color: var(--accent); }
+  .sub { color: var(--text2); font-size: 13px; margin-bottom: 14px; }
+  details { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; margin: 10px 0; padding: 8px 12px; }
+  details[open] { padding-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 700; color: var(--text); font-size: 15px; }
+  label.row { display: grid; grid-template-columns: 1fr 96px; align-items: center; gap: 8px; margin-top: 8px; color: var(--text2); font-size: 14px; }
+  label.row.wide { grid-template-columns: 1fr; }
+  input, select, textarea, button { font: inherit; color: var(--text); }
+  input[type=text], input[type=number], select, textarea {
+    background: #0b1117; border: 1px solid #4a6178; border-radius: 6px; padding: 6px 8px; width: 100%;
+  }
+  input[type=text].big { font-size: 18px; font-weight: 600; padding: 8px 10px; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent2); border-color: var(--accent2); }
+  input[type=color] { width: 100%; height: 32px; border: 1px solid #4a6178; border-radius: 6px; background: #0b1117; padding: 2px; }
+  textarea { min-height: 110px; resize: vertical; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+  .hint { color: var(--text2); font-size: 12.5px; margin-top: 6px; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  button { background: #2b3d50; border: 1px solid #5a7690; border-radius: 7px; padding: 9px 10px; cursor: pointer; font-weight: 600; }
+  button:hover { background: #36506a; }
+  button.primary { background: var(--accent); color: #111; border-color: var(--accent); grid-column: 1 / -1; font-size: 16px; }
+  button.primary:hover { background: #ffe07a; }
+  .status { margin-top: 10px; font-size: 13.5px; color: var(--text2); min-height: 20px; }
+  .status.bad { color: var(--bad); } .status.good { color: var(--good); }
+  main { position: relative; }
+  #view { position: absolute; inset: 0; }
+  .toolbar { position: absolute; top: 12px; left: 12px; display: flex; gap: 8px; z-index: 2; }
+  .toolbar button.on { background: var(--accent2); color: #08131c; border-color: var(--accent2); }
+  #info { position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 2; color: var(--text); background: rgba(14,20,27,.85); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13.5px; }
+  #loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 18px; color: var(--text); z-index: 3; background: var(--bg); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "manifold-3d": "https://cdn.jsdelivr.net/npm/manifold-3d@3.5.5/manifold.js",
+  "opentype": "https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.module.js",
+  "fflate": "https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js"
+} }
+</script>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <h1>Parts Drawer Labels</h1>
+    <div class="sub">Type a label, download a 2-color 3MF. Clip-on hanger + slide-in label.</div>
+
+    <details open>
+      <summary>Label text</summary>
+      <label class="row wide">Line 1<input id="line1" class="big" type="text" value="M3 SCREWS"></label>
+      <label class="row wide">Line 2 (optional)<input id="line2" class="big" type="text" value="6 – 12 mm"></label>
+      <label class="row">Font<select id="font"></select></label>
+      <label class="row">Custom font (.ttf/.otf)<input id="fontFile" type="file" accept=".ttf,.otf,.woff"></label>
+      <label class="row">Size<select data-k="sizeMode"><option value="auto">Auto-fit</option><option value="fixed">Fixed cap height</option></select></label>
+      <label class="row">Cap height (mm)<input data-k="capHeight" type="number" step="0.1" min="1"></label>
+      <label class="row">Line 2 size (×)<input data-k="line2Scale" type="number" step="0.05" min="0.4" max="1.5"></label>
+      <label class="row">Line spacing (× cap)<input data-k="lineSpacing" type="number" step="0.05" min="1"></label>
+      <label class="row">Text style<select data-k="textMode"><option value="inlay">Inlaid (flush)</option><option value="raised">Raised</option></select></label>
+      <label class="row">Text depth / height (mm)<input data-k="textDepth" type="number" step="0.1" min="0.2"></label>
+    </details>
+
+    <details open>
+      <summary>Download</summary>
+      <div class="btns">
+        <button class="primary" id="dlLabel">Label 3MF (2-color)</button>
+        <button id="dlHanger">Hanger 3MF</button>
+        <button id="dlBoth">Label + hanger 3MF</button>
+        <button id="dlStl">STLs (.zip)</button>
+        <button id="dlTest">Fit-test set 3MF</button>
+      </div>
+      <div class="hint">3MF opens in Bambu Studio / Snapmaker Orca as one object with a <b>body</b> part (filament 1) and a <b>text</b> part (filament 2) – just pick your two colors.</div>
+      <div id="status" class="status"></div>
+    </details>
+
+    <details>
+      <summary>Batch (many labels at once)</summary>
+      <div class="hint">One label per row. Use <b>|</b> to split into two lines, e.g. <code>M3 SCREWS | 6-12 mm</code></div>
+      <textarea id="batch" placeholder="M2 SCREWS | 4-10 mm&#10;M3 NUTS&#10;RESISTORS | 1k – 10k"></textarea>
+      <label class="row">Also add hangers<input id="batchHangers" type="number" min="0" value="0"></label>
+      <div class="btns"><button class="primary" id="dlBatch">Download batch 3MF</button></div>
+      <div class="hint">Big batches spill past one plate – Bambu/Orca will ask to arrange; use multiple plates if needed.</div>
+    </details>
+
+    <details>
+      <summary>Label plate</summary>
+      <div class="two">
+        <label class="row wide">Width (mm)<input data-k="labelW" type="number" step="0.5"></label>
+        <label class="row wide">Height (mm)<input data-k="labelH" type="number" step="0.5"></label>
+      </div>
+      <label class="row">Thickness (mm)<input data-k="labelT" type="number" step="0.1"></label>
+      <label class="row">Text margin (mm)<input data-k="textMargin" type="number" step="0.1"></label>
+      <div class="hint">Width can be wider than the hanger – the label overhangs both sides. Keep it under your drawer's front width (~50 mm on these).</div>
+      <label class="row">Preview: body color<input id="colBody" type="color" value="#f4f4f0"></label>
+      <label class="row">Preview: text color<input id="colText" type="color" value="#1a1a1a"></label>
+    </details>
+
+    <details>
+      <summary>Hanger / drawer fit</summary>
+      <label class="row">Drawer lip wall (mm)<input data-k="wallT" type="number" step="0.01"></label>
+      <label class="row">Slot extra clearance<input data-k="slotClear" type="number" step="0.05"></label>
+      <label class="row">Hanger width (mm)<input data-k="hangerW" type="number" step="0.5"></label>
+      <label class="row">Inner hook depth (mm)<input data-k="tabDepth" type="number" step="0.5"></label>
+      <label class="row">Inner hook thickness<input data-k="tabT" type="number" step="0.1"></label>
+      <label class="row">Top bridge thickness<input data-k="bridgeT" type="number" step="0.1"></label>
+      <label class="row">Backer thickness<input data-k="backT" type="number" step="0.1"></label>
+      <div class="hint">Slot = wall + clearance. The front of the pull lip bows slightly, so a narrower hanger fits more snugly. If it's loose, lower the clearance; if it won't go on, raise it.</div>
+    </details>
+
+    <details>
+      <summary>Label channel / detent</summary>
+      <label class="row">Rail land (mm)<input data-k="railH" type="number" step="0.1"></label>
+      <label class="row">Lip overlap (mm)<input data-k="lipO" type="number" step="0.1"></label>
+      <label class="row">Lip thickness (mm)<input data-k="lipT" type="number" step="0.1"></label>
+      <label class="row">Clearance – thickness<input data-k="chanClearT" type="number" step="0.05"></label>
+      <label class="row">Clearance – height<input data-k="chanClearH" type="number" step="0.05"></label>
+      <label class="row">Center click detent<select data-k="detent"><option value="true">On</option><option value="false">Off</option></select></label>
+      <label class="row">Rib height (mm)<input data-k="ribH" type="number" step="0.05"></label>
+      <label class="row">Groove depth (mm)<input data-k="grooveD" type="number" step="0.05"></label>
+      <div class="btns"><button id="reset">Reset all to defaults</button></div>
+    </details>
+  </aside>
+  <main>
+    <div class="toolbar">
+      <button id="vAsm" class="on">Assembled on drawer</button>
+      <button id="vPrint">As printed</button>
+    </div>
+    <div id="view"></div>
+    <div id="info"></div>
+    <div id="loading">Loading geometry engine…</div>
+  </main>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import Module from 'manifold-3d';
+import opentype from 'opentype';
+import { zipSync, strToU8 } from 'fflate';
+import { DEFAULTS, derive, buildHanger, buildLabel } from './geometry.js';
+import { make3MF, makeSTL } from './export.js';
+
+const FONTS = [
+  ['Oswald SemiBold (condensed)', 'oswald', 600],
+  ['Roboto Condensed Bold', 'roboto-condensed', 700],
+  ['Barlow Condensed SemiBold', 'barlow-condensed', 600],
+  ['Roboto Bold', 'roboto', 700],
+  ['Inter Bold', 'inter', 700],
+  ['Atkinson Hyperlegible Bold', 'atkinson-hyperlegible', 700],
+  ['Roboto Mono Bold', 'roboto-mono', 700],
+  ['Archivo Black', 'archivo-black', 400],
+];
+const fontUrl = (id, w) => `https://cdn.jsdelivr.net/fontsource/fonts/${id}@latest/latin-${w}-normal.ttf`;
+
+// ---------- state ----------
+const LS = 'pdl-settings-v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (_) {}
+const P = { ...DEFAULTS, ...(saved.p || {}) };
+const $ = (id) => document.getElementById(id);
+if (saved.line1 !== undefined) $('line1').value = saved.line1;
+if (saved.line2 !== undefined) $('line2').value = saved.line2;
+if (saved.batch) $('batch').value = saved.batch;
+if (saved.colBody) $('colBody').value = saved.colBody;
+if (saved.colText) $('colText').value = saved.colText;
+
+const fontSel = $('font');
+FONTS.forEach(([n], i) => fontSel.add(new Option(n, i)));
+fontSel.value = saved.font ?? 0;
+
+function save() {
+  localStorage.setItem(LS, JSON.stringify({
+    p: P, line1: $('line1').value, line2: $('line2').value, batch: $('batch').value,
+    font: fontSel.value, colBody: $('colBody').value, colText: $('colText').value,
+  }));
+}
+
+function syncInputs() {
+  document.querySelectorAll('[data-k]').forEach((el) => { el.value = String(P[el.dataset.k]); });
+}
+syncInputs();
+document.querySelectorAll('[data-k]').forEach((el) => {
+  el.addEventListener('input', () => {
+    const k = el.dataset.k;
+    let v = el.value;
+    if (typeof DEFAULTS[k] === 'number') { v = parseFloat(v); if (!isFinite(v)) return; }
+    if (typeof DEFAULTS[k] === 'boolean') v = v === 'true';
+    P[k] = v; schedule();
+  });
+});
+['line1', 'line2', 'batch'].forEach((id) => $(id).addEventListener('input', schedule));
+['colBody', 'colText'].forEach((id) => $(id).addEventListener('input', () => { applyColors(); save(); }));
+$('reset').onclick = () => { Object.assign(P, DEFAULTS); syncInputs(); schedule(); };
+
+// ---------- engines ----------
+let wasm, font;
+const fontCache = new Map();
+async function loadFont(idx) {
+  if (fontCache.has(idx)) return fontCache.get(idx);
+  const [, id, w] = FONTS[idx];
+  const buf = await (await fetch(fontUrl(id, w))).arrayBuffer();
+  const f = opentype.parse(buf);
+  fontCache.set(idx, f);
+  return f;
+}
+fontSel.addEventListener('change', async () => {
+  setStatus('Loading font…');
+  font = await loadFont(+fontSel.value); schedule();
+});
+$('fontFile').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    font = opentype.parse(await file.arrayBuffer());
+    const name = file.name.replace(/\.[^.]+$/, '');
+    const idx = 'custom';
+    let opt = [...fontSel.options].find((o) => o.value === idx);
+    if (!opt) { opt = new Option('', idx); fontSel.add(opt); }
+    opt.text = 'Custom: ' + name; fontSel.value = idx;
+    fontCache.set(idx, font); schedule();
+  } catch (err) { setStatus('Could not read that font: ' + err.message, 'bad'); }
+});
+
+// ---------- three.js ----------
+const host = $('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio);
+host.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1b2633);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 2000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(40, 80, 100); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.8); fill.position.set(-60, 20, -40); scene.add(fill);
+
+const mats = {
+  body: new THREE.MeshStandardMaterial({ color: 0xf4f4f0, roughness: 0.55, flatShading: true }),
+  text: new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.5, flatShading: true }),
+  hanger: new THREE.MeshStandardMaterial({ color: 0x9fb4c8, roughness: 0.5, flatShading: true }),
+  drawer: new THREE.MeshStandardMaterial({ color: 0xdfe8f0, roughness: 0.2, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false }),
+};
+function applyColors() { mats.body.color.set($('colBody').value); mats.text.color.set($('colText').value); }
+applyColors();
+
+const root = new THREE.Group(); scene.add(root);
+function geom(mesh) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(mesh.positions, 3));
+  g.setIndex(new THREE.BufferAttribute(mesh.indices, 1));
+  g.computeVertexNormals();
+  return g;
+}
+function resize() {
+  const r = host.getBoundingClientRect();
+  renderer.setSize(r.width, r.height); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+
+let view = 'asm';
+let firstFrame = true;
+$('vAsm').onclick = () => { view = 'asm'; $('vAsm').classList.add('on'); $('vPrint').classList.remove('on'); firstFrame = true; draw(); };
+$('vPrint').onclick = () => { view = 'print'; $('vPrint').classList.add('on'); $('vAsm').classList.remove('on'); firstFrame = true; draw(); };
+
+// ---------- build ----------
+let last = null;
+function lines() { return [$('line1').value, $('line2').value]; }
+function build() {
+  const hanger = buildHanger(wasm, P);
+  const label = buildLabel(wasm, font, lines(), P);
+  return { hanger, label };
+}
+
+function draw() {
+  if (!last) return;
+  root.clear();
+  const { hanger, label } = last;
+  const d = derive(P);
+  if (view === 'asm') {
+    // Hanger mesh is in print coords (u-umin, v-vmin, w). Convert: three (x,y,z) = (w, v, -u)
+    const uMin = d.lipFront, vMin = Math.min(d.vBot, -P.tabDepth);
+    const hg = geom(hanger);
+    const hm = new THREE.Mesh(hg, mats.hanger);
+    // matrix: x' = z, y' = y + vMin, z' = -(x + uMin)
+    hm.matrixAutoUpdate = false;
+    hm.matrix.set(0, 0, 1, -P.hangerW / 2,  0, 1, 0, vMin,  -1, 0, 0, -uMin,  0, 0, 0, 1);
+    root.add(hm);
+    // label: print coords (x along W, y along H, z thickness up = front). back sits at u = -backT -> z = backT
+    const lg = new THREE.Group();
+    lg.add(new THREE.Mesh(geom(label.body), mats.body));
+    if (label.text) lg.add(new THREE.Mesh(geom(label.text), mats.text));
+    lg.position.set(-P.labelW / 2, d.vBot + P.railH + P.chanClearH / 2, P.backT + P.chanClearT / 2);
+    root.add(lg);
+    // ghost of the drawer pull lip wall
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(38, 22, P.wallT), mats.drawer);
+    wall.position.set(0, -11, -P.wallT / 2 - 0.2);
+    root.add(wall);
+    if (firstFrame) { camera.position.set(28, 22, 70); controls.target.set(0, -6, 0); }
+  } else {
+    const lgp = new THREE.Group();
+    lgp.add(new THREE.Mesh(geom(label.body), mats.body));
+    if (label.text) lgp.add(new THREE.Mesh(geom(label.text), mats.text));
+    lgp.rotation.x = -Math.PI / 2; // slicer Z-up -> three Y-up
+    lgp.position.set(-P.labelW / 2, 0, P.labelH / 2);
+    root.add(lgp);
+    const hm = new THREE.Mesh(geom(hanger), mats.hanger);
+    hm.rotation.x = -Math.PI / 2;
+    hm.position.set(P.labelW / 2 + 8, 0, 4);
+    root.add(hm);
+    const grid = new THREE.GridHelper(120, 24, 0x5a7690, 0x2c3c4c); grid.position.y = -0.01; root.add(grid);
+    if (firstFrame) { camera.position.set(0, 75, 95); controls.target.set(8, 4, 0); }
+  }
+  firstFrame = false;
+}
+
+function setStatus(msg, cls = '') { const s = $('status'); s.textContent = msg; s.className = 'status ' + cls; }
+
+let timer = null;
+function schedule() { clearTimeout(timer); timer = setTimeout(regen, 120); save(); }
+function regen() {
+  if (!wasm || !font) return;
+  try {
+    const t0 = performance.now();
+    last = build();
+    draw();
+    const d = derive(P);
+    const L = last.label;
+    const hangerH = d.Htot + P.tabDepth;
+    $('info').innerHTML =
+      `Label ${P.labelW} × ${P.labelH} × ${P.labelT} mm &nbsp;·&nbsp; text cap height <b>${L.cap.toFixed(2)} mm</b>` +
+      (L.fits ? '' : ' <span style="color:var(--bad)">— text overflows the window, reduce size</span>') +
+      (L.cap && L.cap < 2.2 ? ' <span style="color:var(--accent)">— small text: consider 1 line or a condensed font</span>' : '') +
+      ` &nbsp;·&nbsp; hanger ${P.hangerW} mm wide, slot ${d.gap.toFixed(2)} mm, face ${(d.Htot).toFixed(1)} mm tall` +
+      ` &nbsp;·&nbsp; ${(performance.now() - t0).toFixed(0)} ms`;
+    if ($('status').textContent.startsWith('Error')) setStatus('');
+  } catch (err) { console.error(err); setStatus('Error: ' + err.message, 'bad'); }
+}
+
+// ---------- downloads ----------
+function download(bytes, name, type = 'application/octet-stream') {
+  const url = URL.createObjectURL(new Blob([bytes], { type }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: name });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+const slug = (s) => (s || 'label').replace(/[^\w\-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'label';
+const labelName = (ls) => ls.filter((s) => s.trim()).join(' / ') || 'Label';
+
+function labelObj(ls, label) {
+  const parts = [{ name: 'body', mesh: label.body, extruder: 1 }];
+  if (label.text) parts.push({ name: 'text', mesh: label.text, extruder: 2 });
+  return { name: 'Label - ' + labelName(ls), parts };
+}
+const hangerObj = (h, i = '') => ({ name: 'Hanger' + i, parts: [{ name: 'hanger', mesh: h, extruder: 1 }] });
+const z3 = (objs) => make3MF(objs, { zipSync, strToU8 });
+
+$('dlLabel').onclick = () => {
+  if (!last) return;
+  download(z3([labelObj(lines(), last.label)]), `label_${slug(lines()[0])}.3mf`);
+  setStatus('Downloaded label 3MF.', 'good');
+};
+$('dlHanger').onclick = () => { if (last) { download(z3([hangerObj(last.hanger)]), 'hanger.3mf'); setStatus('Downloaded hanger 3MF.', 'good'); } };
+$('dlBoth').onclick = () => {
+  if (!last) return;
+  download(z3([labelObj(lines(), last.label), hangerObj(last.hanger)]), `label_${slug(lines()[0])}_with_hanger.3mf`);
+  setStatus('Downloaded label + hanger 3MF.', 'good');
+};
+$('dlStl').onclick = () => {
+  if (!last) return;
+  const base = slug(lines()[0]);
+  const files = { [`${base}_body.stl`]: makeSTL(last.label.body, 'body'), 'hanger.stl': makeSTL(last.hanger, 'hanger') };
+  if (last.label.text) files[`${base}_text.stl`] = makeSTL(last.label.text, 'text');
+  download(zipSync(files), `label_${base}_stl.zip`, 'application/zip');
+  setStatus('Downloaded STL zip. Load body + text together and choose "single object with multiple parts".', 'good');
+};
+$('dlTest').onclick = () => {
+  // three hangers with different slot clearances + one label, for dialing in the fit
+  if (!last) return;
+  const objs = [labelObj(lines(), last.label)];
+  for (const c of [-0.15, 0, 0.15]) {
+    const q = { ...P, slotClear: Math.max(0, P.slotClear + c) };
+    objs.push(hangerObj(buildHanger(wasm, q), ` slot ${(q.wallT + q.slotClear).toFixed(2)}`));
+  }
+  download(z3(objs), 'fit_test.3mf');
+  setStatus('Fit test: 3 hangers with slot gaps ' + [-0.15, 0, 0.15].map((c) => (P.wallT + Math.max(0, P.slotClear + c)).toFixed(2)).join(' / ') + ' mm (named in the object list).', 'good');
+};
+$('dlBatch').onclick = async () => {
+  const rows = $('batch').value.split('\n').map((r) => r.trim()).filter(Boolean);
+  const nh = Math.max(0, parseInt($('batchHangers').value) || 0);
+  if (!rows.length && !nh) { setStatus('Batch is empty.', 'bad'); return; }
+  setStatus(`Building ${rows.length} labels…`);
+  await new Promise((r) => setTimeout(r, 30));
+  const objs = [];
+  const warn = [];
+  for (const r of rows) {
+    const ls = r.split('|').map((s) => s.trim()).slice(0, 2);
+    const L = buildLabel(wasm, font, ls, P);
+    if (!L.fits) warn.push(r);
+    objs.push(labelObj(ls, L));
+  }
+  const h = last?.hanger || buildHanger(wasm, P);
+  for (let i = 0; i < nh; i++) objs.push(hangerObj(h, ' ' + (i + 1)));
+  download(z3(objs), `labels_batch_${rows.length}.3mf`);
+  setStatus(`Downloaded ${rows.length} labels` + (nh ? ` + ${nh} hangers` : '') + '.' + (warn.length ? ' Overflowing: ' + warn.join(', ') : ''), warn.length ? 'bad' : 'good');
+};
+
+// ---------- boot ----------
+(async () => {
+  try {
+    resize();
+    wasm = await Module(); wasm.setup();
+    $('loading').textContent = 'Loading font…';
+    font = await loadFont(+fontSel.value || 0);
+    $('loading').remove();
+    regen();
+  } catch (err) {
+    console.error(err);
+    $('loading').textContent = 'Failed to load: ' + err.message + ' (needs internet for the CDN libraries)';
+  }
+})();
+</script>
+</body>
+</html>
