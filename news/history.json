@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-06T11:01:45.825285+00:00",
+    "items": [
+      {
+        "title": "OpenAI and Anthropic Find Weaknesses in Internet Cryptography",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+        "why": "Two top AI labs found critical internet security flaws"
+      },
+      {
+        "title": "UK Rejects New Legislation to Regulate AI",
+        "link": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
+        "why": "Major government declines AI regulation, cites access risk"
+      },
+      {
+        "title": "FBI Warns Autonomous AI Attacks Target Government Networks",
+        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1wRHg4d0R6bHloVGdCR05HZDBVQzh2TGxHYjQtYVVkM0kxYkVxbGFMbk50V183cXlqcUNRcEh5OEFnOFFMNXhIVEd2Ri1vcEpCWHVNRlFiS0xGZVJwN2thMnlNVHo5MzA?oc=5",
+        "why": "FBI flags AI-driven cyberattacks on US government"
+      },
+      {
+        "title": "China Tests New Class of Space Weapon, US Says",
+        "link": "https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/",
+        "why": "First-ever test of novel space weapon, unprecedented"
+      },
+      {
+        "title": "Google Antigravity Hits 5M Users, Upgrades Remote Agents",
+        "link": "https://9to5google.com/2026/12/05/google-antigravity-5-million-users/",
+        "why": "Google AI dev platform reaches major user milestone"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-05T21:01:30.851509+00:00",
     "items": [
       {
@@ -155,36 +185,6 @@
         "title": "Meta Hints at Phone-Like Device for Muse AI",
         "link": "https://www.engadget.com/2335192/meta-wont-rule-out-a-phone-like-device-for-muse-ai/",
         "why": "Meta signals major new AI hardware form factor strategy"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-03T11:01:29.236757+00:00",
-    "items": [
-      {
-        "title": "NVIDIA CEO Jensen Huang Faces Senate Over AI Chip Exports",
-        "link": "https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing",
-        "why": "Top AI CEO grilled by Senate on China chip leaks"
-      },
-      {
-        "title": "NSA Urges Immediate Post-Quantum Encryption Migration",
-        "link": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
-        "why": "NSA accelerating crypto migration due to AI breakthroughs"
-      },
-      {
-        "title": "Autonomous AI Hacker Breaches Companies, Targets Perplexity",
-        "link": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
-        "why": "First known autonomous AI hacking campaign emerges"
-      },
-      {
-        "title": "Arm CEO Rejects Nvidia Approach, Negotiates Massive Pay",
-        "link": "https://www.theguardian.com/business/2026/dec/03/arm-ceo-rene-haas-pay-rise-nvidia-approach-jensen-huang",
-        "why": "Arm rebuffs Nvidia acquisition, CEO secures huge pay"
-      },
-      {
-        "title": "Amazon Signs Record-Breaking Launch Contract With Blue Origin",
-        "link": "https://arstechnica.com/space/2026/12/amazon-just-broke-its-own-record-for-the-largest-launch-contract-in-history/",
-        "why": "Largest launch deal ever, Blue Origin displaces ULA"
       }
     ]
   }
