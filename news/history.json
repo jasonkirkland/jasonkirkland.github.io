@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-07T21:01:35.014187+00:00",
+    "items": [
+      {
+        "title": "Nvidia, Microsoft, OpenAI Back Cross-Platform AI Agent Initiative",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+        "why": "Major AI players collaborate on agent interoperability standards"
+      },
+      {
+        "title": "DoorDash Data Breach Hits Over 273 Million People",
+        "link": "https://www.engadget.com/2338477/last-weeks-doordash-data-breach-reportedly-impacted-more-than-273-million-people/",
+        "why": "One of largest breaches ever \u2014 massive consumer impact"
+      },
+      {
+        "title": "LG Energy Solution Cyberattack Halts All Global Production",
+        "link": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/",
+        "why": "Cyberattack causes worldwide manufacturing shutdown"
+      },
+      {
+        "title": "HashiCorp GitHub Breach Exposes Software Publishing Keys",
+        "link": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+        "why": "Supply chain risk across Vault, Terraform ecosystems"
+      },
+      {
+        "title": "AI-Assisted Hacker Steals 9,000 MFA Secrets From CAS Servers",
+        "link": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+        "why": "First-known LLM-driven breach signals new threat era"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-07T11:01:42.366211+00:00",
     "items": [
       {
