@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-08T11:01:54.239425+00:00",
+    "items": [
+      {
+        "title": "OpenAI Claims Breakthrough on Century-Old Math Conjecture",
+        "link": "https://www.theguardian.com/technology/2026/dec/08/openai-claims-century-old-mathematics-question-breakthrough",
+        "why": "Major AI firm claims math breakthrough with broad implications"
+      },
+      {
+        "title": "NYT Sues Musk's xAI for Copyright Infringement, Seeks Billions",
+        "link": "https://www.theguardian.com/science/2026/dec/08/new-york-times-sues-elon-musks-ai-company-for-copyright-infringement",
+        "why": "Landmark AI copyright lawsuit could reshape training data"
+      },
+      {
+        "title": "CISA Warns of Critical Microsoft Exchange Flaw Actively Exploited",
+        "link": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html",
+        "why": "Actively exploited zero-day threatens enterprise email globally"
+      },
+      {
+        "title": "HashiCorp Halts Releases After CI Pipeline Cyberattack",
+        "link": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html",
+        "why": "Supply chain attack on Terraform and Vault infrastructure"
+      },
+      {
+        "title": "DoorDash Data Breach Exposes 274 Million Email Records",
+        "link": "https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/",
+        "why": "Massive consumer data breach involving AI-assisted attack"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-07T21:01:35.014187+00:00",
     "items": [
       {
@@ -188,36 +218,6 @@
         "title": "California Law Guarantees Right to Human Agent by 2027",
         "link": "https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/",
         "why": "First major US law regulating AI chatbot customer service"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-04T21:01:40.029299+00:00",
-    "items": [
-      {
-        "title": "Chrome to Distrust HTTPS Certificates Starting March 2027",
-        "link": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/",
-        "why": "Google accelerates post-quantum HTTPS transition for billions"
-      },
-      {
-        "title": "40 New CODESYS Bugs Expose Millions of Industrial PLCs",
-        "link": "https://www.darkreading.com/ics-ot-security/millions-plcs-risk-40-codesys-bugs",
-        "why": "Critical ICS vulnerabilities threaten safety-critical machinery globally"
-      },
-      {
-        "title": "Critical JetBrains TeamCity Flaw Actively Exploited in Attacks",
-        "link": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
-        "why": "Active attacks on CI/CD pipelines risk supply chain compromise"
-      },
-      {
-        "title": "Google Rolls Out Android 18 Beta 1 for Pixel",
-        "link": "https://9to5google.com/2026/12/04/android-18-beta-1-pixel/",
-        "why": "Next major Android version enters beta testing phase"
-      },
-      {
-        "title": "Trump Wavers on Nvidia CEO Jensen Huang After Senate Grilling",
-        "link": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
-        "why": "Nvidia CEO faces Senate scrutiny amid shifting political support"
       }
     ]
   }
