@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-08T21:01:45.300942+00:00",
+    "items": [
+      {
+        "title": "DOJ Charges Chinese Executive in Nvidia AI Chip Smuggling Scheme",
+        "link": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
+        "why": "Export control enforcement escalates US-China AI chip war"
+      },
+      {
+        "title": "NYT Sues SpaceX to Stop Grok From Scraping Breaking News",
+        "link": "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/",
+        "why": "Major IP lawsuit threatens AI training data practices"
+      },
+      {
+        "title": "Microsoft President Warns AI Models Use Unintelligible Language",
+        "link": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
+        "why": "Top tech exec floats pre-release safety testing for AI"
+      },
+      {
+        "title": "Anthropic Bans Claude From Cracking Cryptography",
+        "link": "https://www.howtogeek.com/anthropic-blocking-claude-from-helping-crack-cryptography/",
+        "why": "New usage policy limits AI assistance breaking encryption"
+      },
+      {
+        "title": "UK Sets May 2027 Deadline for Under-16 Social Media Ban",
+        "link": "https://www.engadget.com/2339842/uk-to-implement-under-16-social-media-ban-in-may-2027/",
+        "why": "Major regulatory move with \u00a318M fines for violations"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-08T11:01:54.239425+00:00",
     "items": [
       {
@@ -149,75 +179,6 @@
         "title": "Google Antigravity Hits 5M Users, Upgrades Remote Agents",
         "link": "https://9to5google.com/2026/12/05/google-antigravity-5-million-users/",
         "why": "Google AI dev platform reaches major user milestone"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-05T21:01:30.851509+00:00",
-    "items": [
-      {
-        "title": "OpenAI and Anthropic Accelerate AI Safeguards After Crypto Weaknesses Found",
-        "link": "https://www.theguardian.com/us-news/2026/dec/05/anthropic-openai-encryption-safeguards",
-        "why": "Top AI labs jointly flag encryption flaws in models"
-      },
-      {
-        "title": "China Tests First-of-Its-Kind Space Weapon, US Has Not",
-        "link": "https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/",
-        "why": "Novel space weapon test shifts military tech balance"
-      },
-      {
-        "title": "FBI Warns Autonomous AI Used to Attack Critical Infrastructure",
-        "link": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
-        "why": "FBI flags AI-powered attacks on government systems"
-      },
-      {
-        "title": "China-Linked Hackers Behind AI-Powered Breaches at US Agencies",
-        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQN2hOY2VaZ2lTelNBeEY2UW9VY2tBUEttVU9Mal9mdmFvTVdJaUdTaS01Z1dmZnhabmluc2JNcDNWQVpWb2VBWkVTS044SGRyeEpheHBFazJEbThvejZfZGxhWG56RDlEeXB2cWo5Ty1XS2x2eDluSXZFOFJ2cVhCazBJalk2a3VLMWFkTERHRFZFbUw2ZHF6TEhvUlZiTnl3SEszRFFPOGZSbGNtdmVibk91NmJKS3h0NUNPUDBR?oc=5",
-        "why": "State-backed AI breaches hit US government agencies",
-        "sources": [
-          "\"hacker news ai\" - Google News"
-        ]
-      },
-      {
-        "title": "Raspberry Pi 5 Hits 3x Launch Price Amid AI Memory Shortage",
-        "link": "https://www.engadget.com/2332116/raspberry-pi-5-price-increase/",
-        "why": "AI demand drives hardware shortage, consumer prices soar"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-05T11:02:47.110402+00:00",
-    "items": [
-      {
-        "title": "Nvidia Misses SEC Filing Deadline Amid CEO Huang Investigation",
-        "link": "https://www.pbs.org/newshour/economy/nvidia-misses-sec-deadline-for-quarterly-report-as-it-investigates-ceo-jensen-huangs-affairs",
-        "why": "SEC delay signals corporate governance crisis at Nvidia"
-      },
-      {
-        "title": "China-Linked Hackers Used AI to Breach US Government Agencies",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOYTh5WW1SU1FmTGpxckFTX1piUkgyUU1jQmhUVEd6akItVWgxeU01SW5rdkladVpZVGlsRGJfU2dOaC1icHlVdU1hY0hNR2doWDYzR0tIQ2lyeWdKbnZUUW95andqTGUyalY1QVNtbUZhSVY4M0twczFyRU5USEl3QjBOaVFPNmRNZi11RlAtMzU2RFFwVjBBeFRkb1gyY2h3bG9lb3ZzeUtTb21NS1psbmVFUU0waWJ20gHLAUFVX3lxTE9zbF9lVTNxZXFLOU9KYXdncnctaXRlcnYxWkREY0JmbVY3QXNOdmhnckRkMXg0Q3JhVEo0Sk1wZDN1LWdWUHhMNEJSM3NValRMalRDTWRHVjY1SV8tQzlPMGVyek9MUTFSYV9ibnc2Ukdwd1otQXVUc2l4alRESlJWa1ZQYjg1TDh3QUkxOTNQcnE5eWhTdkMxdkFvSVBnV0dUc1hzZ1U0YmFwcnVsVlQ5aDZXWVlUZ3FpTDkzS1ltanFLVUZlZVdmNEJN?oc=5",
-        "why": "AI-powered espionage against US government is escalating",
-        "sources": [
-          "\"hacker news ai\" - Google News"
-        ]
-      },
-      {
-        "title": "iPhone Spyware UltraMob Hid Undetected on Apple App Store",
-        "link": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
-        "why": "Commercial spyware evaded Apple app review for months"
-      },
-      {
-        "title": "TSMC Breaks Ground on Fifth Arizona Chipmaking Plant",
-        "link": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm",
-        "why": "Major expansion of US semiconductor manufacturing capacity",
-        "sources": [
-          "The Verge"
-        ]
-      },
-      {
-        "title": "California Law Guarantees Right to Human Agent by 2027",
-        "link": "https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent/",
-        "why": "First major US law regulating AI chatbot customer service"
       }
     ]
   }
