@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-09T21:01:45.371672+00:00",
+    "items": [
+      {
+        "title": "Anthropic Restricts Claude Cryptography Capabilities Over Safety",
+        "link": "https://www.pbs.org/newshour/nation/anthropic-restricts-claudes-cryptography-work-as-concerns-mount-over-ais-rapid-development",
+        "why": "Major AI safety policy shift from leading lab"
+      },
+      {
+        "title": "Google Building Quantum Computer at MIT by 2028",
+        "link": "https://arstechnica.com/gadgets/2026/12/google-will-spin-up-quantum-computer-at-mit-in-2028/",
+        "why": "Google expands quantum computing into academia"
+      },
+      {
+        "title": "Supreme Court 9-0 Ruling Broadens Video Privacy Law",
+        "link": "https://arstechnica.com/tech-policy/2026/12/scotus-adopts-broad-definition-of-consumer-making-it-easier-to-sue-video-firms/",
+        "why": "Unanimous SCOTUS expands consumer privacy rights"
+      },
+      {
+        "title": "Neuralink Users Control Robotic Arms With Brain Implants",
+        "link": "https://www.therobotreport.com/inside-neuralinks-brain-controlled-robot-arm/",
+        "why": "Brain-computer interface milestone for Neuralink"
+      },
+      {
+        "title": "Rivian Launches Assisted Driving, Unveils Uber Robotaxi",
+        "link": "https://www.engadget.com/2341192/rivian-owners-can-start-using-the-point-to-point-assisted-driving-system-as-soon-as-next-week/",
+        "why": "Autonomous driving milestone with Uber partnership"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-09T11:01:06.436999+00:00",
     "items": [
       {
@@ -149,66 +179,6 @@
         "sources": [
           "\"hacker news ai\" - Google News"
         ]
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-06T21:01:24.625199+00:00",
-    "items": [
-      {
-        "title": "Apple Eyes App Store for AI Agents",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
-        "why": "Apple AI agent marketplace could reshape app economy"
-      },
-      {
-        "title": "YouTube Demonetizes AI-Generated Music",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
-        "why": "Major platform policy shift against AI music content"
-      },
-      {
-        "title": "FBI Warns of Autonomous AI-Powered Cyberattacks",
-        "link": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
-        "why": "Federal agency warns hackers now automate attacks with AI"
-      },
-      {
-        "title": "UK Rejects New AI Regulation Law",
-        "link": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
-        "why": "UK government declines to pass binding AI legislation"
-      },
-      {
-        "title": "Google Gemini 4 Neon Impresses Amid Security Concerns",
-        "link": "https://9to5google.com/2026/12/06/gemini-4-neon-is-a-hit-as-the-ai-era-spawns-harrowing-new-security-threats/",
-        "why": "Google latest AI model gains traction amid security fears"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-06T11:01:45.825285+00:00",
-    "items": [
-      {
-        "title": "OpenAI and Anthropic Find Weaknesses in Internet Cryptography",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
-        "why": "Two top AI labs found critical internet security flaws"
-      },
-      {
-        "title": "UK Rejects New Legislation to Regulate AI",
-        "link": "https://www.theguardian.com/technology/2026/dec/06/business-secretary-jonathan-reynolds-rejects-calls-new-uk-law-regulate-ai",
-        "why": "Major government declines AI regulation, cites access risk"
-      },
-      {
-        "title": "FBI Warns Autonomous AI Attacks Target Government Networks",
-        "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1wRHg4d0R6bHloVGdCR05HZDBVQzh2TGxHYjQtYVVkM0kxYkVxbGFMbk50V183cXlqcUNRcEh5OEFnOFFMNXhIVEd2Ri1vcEpCWHVNRlFiS0xGZVJwN2thMnlNVHo5MzA?oc=5",
-        "why": "FBI flags AI-driven cyberattacks on US government"
-      },
-      {
-        "title": "China Tests New Class of Space Weapon, US Says",
-        "link": "https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/",
-        "why": "First-ever test of novel space weapon, unprecedented"
-      },
-      {
-        "title": "Google Antigravity Hits 5M Users, Upgrades Remote Agents",
-        "link": "https://9to5google.com/2026/12/05/google-antigravity-5-million-users/",
-        "why": "Google AI dev platform reaches major user milestone"
       }
     ]
   }
