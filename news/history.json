@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-10T21:02:12.768005+00:00",
+    "items": [
+      {
+        "title": "Microsoft Issues Emergency Patch for Actively Exploited IIS Zero-Day",
+        "link": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
+        "why": "Critical zero-day actively exploited; emergency out-of-band patch"
+      },
+      {
+        "title": "ShinyHunters FBI Breach Exposed Data of 100,000+ People",
+        "link": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
+        "why": "Major breach of FBI systems affecting 100,000+ individuals"
+      },
+      {
+        "title": "Critical Fortinet Flaw Enables Unauthenticated Code Execution",
+        "link": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+        "why": "Actively exploited critical vulnerability in FortiManager and FortiAnalyzer"
+      },
+      {
+        "title": "Amazon Plans Mobile AI Gadgets for 2027, Panay Confirms",
+        "link": "https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says/",
+        "why": "Amazon entering mobile AI hardware market with smart glasses"
+      },
+      {
+        "title": "Google Launches Gemini Transcription Models in App",
+        "link": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
+        "why": "New AI audio transcription models built directly into Gemini app"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-10T11:01:08.561089+00:00",
     "items": [
       {
@@ -146,69 +176,6 @@
         "title": "DoorDash Data Breach Exposes 274 Million Email Records",
         "link": "https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/",
         "why": "Massive consumer data breach involving AI-assisted attack"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-07T21:01:35.014187+00:00",
-    "items": [
-      {
-        "title": "Nvidia, Microsoft, OpenAI Back Cross-Platform AI Agent Initiative",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
-        "why": "Major AI players collaborate on agent interoperability standards"
-      },
-      {
-        "title": "DoorDash Data Breach Hits Over 273 Million People",
-        "link": "https://www.engadget.com/2338477/last-weeks-doordash-data-breach-reportedly-impacted-more-than-273-million-people/",
-        "why": "One of largest breaches ever \u2014 massive consumer impact"
-      },
-      {
-        "title": "LG Energy Solution Cyberattack Halts All Global Production",
-        "link": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/",
-        "why": "Cyberattack causes worldwide manufacturing shutdown"
-      },
-      {
-        "title": "HashiCorp GitHub Breach Exposes Software Publishing Keys",
-        "link": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
-        "why": "Supply chain risk across Vault, Terraform ecosystems"
-      },
-      {
-        "title": "AI-Assisted Hacker Steals 9,000 MFA Secrets From CAS Servers",
-        "link": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
-        "why": "First-known LLM-driven breach signals new threat era"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-07T11:01:42.366211+00:00",
-    "items": [
-      {
-        "title": "Microsoft Exchange Zero-Day Under Active Attack With No Patch",
-        "link": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
-        "why": "Critical unpatched Microsoft flaw actively exploited in attacks"
-      },
-      {
-        "title": "OpenAI and Anthropic Confirm Cryptographic Flaws as Browsers Drop P-256",
-        "link": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/",
-        "why": "AI models discovered real crypto flaws, browsers dropping P-256"
-      },
-      {
-        "title": "China-Linked Hackers Breached CIA, FBI, USDA Using AI Tool",
-        "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOcmRsSjJlVGJRTHIwanhucWY1TWU1UFoyTnJOZDdFSDd0TFk1TEdkQXdOYTNNdlhXM01RM1lod0Q3M1dzcHEzbjdiZFVWTjFDUW16ZHkwdi02STVKalFGS1JHMk9MX0VmV0FGWmJmdVhlZkcyb19SMXhQRE84QnVqdGFFTVNEWnhGUzRqX01hQV81NEFjOXEtaHBIWk4xOExwVWQxSmVTQWRUUUlud0pldmJZX3VmUXIxanp6dkFPbUptd04tZHVYdGtoZFVqVlp6WFhzR1RvRQ?oc=5",
-        "why": "China-linked hackers hit US intelligence agencies using AI"
-      },
-      {
-        "title": "CISA Orders Mitigation of Actively Exploited Microsoft Azure Vulnerability",
-        "link": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
-        "why": "CISA mandates fix for exploited Azure cloud vulnerability"
-      },
-      {
-        "title": "NSA Weighing Restrictions on AI-Powered Cryptography Work",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZWRrOGV2X2RUNzJ2LWFQbXljNHVKak9WUnBrWUhvdWFjT1gtbk9GZ2FSNDFSc3ZSY0JsU2hldktnQVQtczFxWkd0MDliYW8xdHJBVFlCRDREZkU2OW9oeFlmbWZqM2MyTHFPUU5DaWtER05iMzNhWUJQU0xJRUVsSDhsYndUVkt5UGhUOHVDV0QyUVloS1FWODVfZ2liMVpQ?oc=5",
-        "why": "NSA considers restricting AI use in cryptography work",
-        "sources": [
-          "\"hacker news ai\" - Google News"
-        ]
       }
     ]
   }
