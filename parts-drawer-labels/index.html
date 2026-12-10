@@ -111,6 +111,14 @@
         </div>
         <label class="row">Spacing between parts (mm)<input id="gap" type="number" step="0.5" min="1"></label>
         <label class="row">Edge margin (mm)<input id="margin" type="number" step="1" min="0"></label>
+        <label class="row">Prime tower area<select id="tower">
+          <option value="bl">Back-left (Bambu default)</option><option value="br">Back-right</option>
+          <option value="fr">Front-right</option><option value="none">None (1 color)</option></select></label>
+        <div class="two" id="towerSize">
+          <label class="row wide">Tower area width (mm)<input id="towerW" type="number" step="1" min="10"></label>
+          <label class="row wide">Tower area depth (mm)<input id="towerD" type="number" step="1" min="10"></label>
+        </div>
+        <div class="hint">Bambu Studio / Orca put the 2-color prime tower at x 15, y 220 (back-left) by default. The sheet leaves that corner empty. If you move the tower in the slicer, pick the matching corner here.</div>
         <label class="row">Hangers<select id="hpl"><option value="0">Labels only</option><option value="1">1 hanger per label</option></select></label>
         <div class="btns"><button class="primary" id="addSheet">+ Add current label to sheet</button></div>
         <div id="cap" class="cap"></div>
@@ -438,24 +446,36 @@ $('dlTest').onclick = () => {
 };
 // ---------- multi-label sheet ----------
 const BEDS = [
-  ['Snapmaker U1', 270, 270],
-  ['Bambu Lab A1 / P1S / P1P / X1C', 256, 256],
-  ['Bambu Lab A1 mini', 180, 180],
-  ['Bambu Lab H2D (both nozzles)', 325, 320],
-  ['Snapmaker J1 / J1s', 300, 200],
-  ['Snapmaker Artisan', 400, 400],
-  ['Custom…', 0, 0],
+  // id, name, width, depth, no-print zones from the slicer's printer profile
+  ['p1s', 'Bambu Lab P1S / P1P / X1C', 256, 256, [{ x1: 0, y1: 0, x2: 18, y2: 28 }]],
+  ['a1', 'Bambu Lab A1', 256, 256, []],
+  ['a1mini', 'Bambu Lab A1 mini', 180, 180, []],
+  ['h2d', 'Bambu Lab H2D (both nozzles)', 325, 320, []],
+  ['u1', 'Snapmaker U1', 270, 270, []],
+  ['j1', 'Snapmaker J1 / J1s', 300, 200, []],
+  ['artisan', 'Snapmaker Artisan', 400, 400, []],
+  ['custom', 'Custom…', 0, 0, []],
 ];
-BEDS.forEach(([n], i) => $('bed').add(new Option(n, i)));
-const S = Object.assign({ on: false, bed: 0, bedW: 270, bedH: 270, gap: 3, margin: 8, hpl: 0, items: [] }, saved.sheet || {});
+const bedById = (id) => BEDS.find((b) => b[0] === id) || BEDS[0];
+BEDS.forEach(([id, n]) => $('bed').add(new Option(n, id)));
+const S = Object.assign({ on: false, bedW: 256, bedH: 256, gap: 3, margin: 8, hpl: 0, items: [], tower: 'bl', towerW: 60, towerD: 50 }, saved.sheet || {});
+if (!S.bedId) S.bedId = 'p1s';   // v1 stored a numeric index; start everyone on the P1S
+delete S.bed;
 let editing = -1;
-$('sheetOn').checked = S.on; $('bed').value = S.bed; $('bedW').value = S.bedW; $('bedH').value = S.bedH;
+$('sheetOn').checked = S.on; $('bed').value = S.bedId; $('bedW').value = S.bedW; $('bedH').value = S.bedH;
 $('gap').value = S.gap; $('margin').value = S.margin; $('hpl').value = S.hpl;
+$('tower').value = S.tower; $('towerW').value = S.towerW; $('towerD').value = S.towerD;
 
 function bedOpts() {
-  const b = BEDS[S.bed] || BEDS[0];
-  const custom = !b[1];
-  return { bedW: custom ? S.bedW : b[1], bedH: custom ? S.bedH : b[2], gap: S.gap, margin: S.margin, name: custom ? 'custom bed' : b[0] };
+  const b = bedById(S.bedId);
+  const custom = b[0] === 'custom';
+  const bedW = custom ? S.bedW : b[2], bedH = custom ? S.bedH : b[3];
+  const keepouts = b[4].map((k) => ({ ...k, kind: 'no-print' }));
+  const tw = S.towerW, td = S.towerD;
+  const tower = { bl: { x1: 0, y1: bedH - td, x2: tw, y2: bedH }, br: { x1: bedW - tw, y1: bedH - td, x2: bedW, y2: bedH },
+    fr: { x1: bedW - tw, y1: 0, x2: bedW, y2: td } }[S.tower];
+  if (tower) keepouts.push({ ...tower, kind: 'prime tower' });
+  return { bedW, bedH, gap: S.gap, margin: S.margin, keepouts, name: custom ? 'custom bed' : b[1] };
 }
 function hangerSize() {
   const b = meshBounds([last?.hanger || buildHanger(wasm, P)]);
@@ -481,6 +501,16 @@ function drawBed(cap) {
   ctx.strokeStyle = '#5a7690'; ctx.lineWidth = 1; ctx.strokeRect(ox + .5, oy + .5, bed.bedW * k - 1, bed.bedH * k - 1);
   ctx.setLineDash([4, 3]); ctx.strokeStyle = '#46607a';
   ctx.strokeRect(ox + bed.margin * k, oy + bed.margin * k, (bed.bedW - 2 * bed.margin) * k, (bed.bedH - 2 * bed.margin) * k);
+  const Yk = (y1, y2) => oy + (bed.bedH - y2) * k;
+  ctx.setLineDash([]);
+  for (const z of bed.keepouts) {
+    const zx = ox + z.x1 * k, zy = Yk(z.y1, z.y2), zw = (z.x2 - z.x1) * k, zh = (z.y2 - z.y1) * k;
+    ctx.fillStyle = z.kind === 'prime tower' ? 'rgba(255,122,122,.28)' : 'rgba(255,207,63,.22)';
+    ctx.fillRect(zx, zy, zw, zh);
+    ctx.strokeStyle = z.kind === 'prime tower' ? '#ff7a7a' : '#ffcf3f'; ctx.strokeRect(zx + .5, zy + .5, zw - 1, zh - 1);
+    ctx.fillStyle = '#ffffff'; ctx.font = '600 10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (zw > 30 && zh > 12) ctx.fillText(z.kind === 'prime tower' ? 'prime tower' : 'no-print', zx + zw / 2, zy + zh / 2, zw - 4);
+  }
   // ghost slots for the full capacity, then the real items on top (same packer = same spots)
   const n = S.items.length;
   const full = Math.max(n, cap);
@@ -513,7 +543,8 @@ function drawBed(cap) {
 
 function renderSheet() {
   $('sheetUI').hidden = !S.on;
-  $('customBed').hidden = !!(BEDS[S.bed] || BEDS[0])[1];
+  $('customBed').hidden = S.bedId !== 'custom';
+  $('towerSize').hidden = S.tower === 'none';
   if (!S.on || !wasm || !last) { save(); return; }
   const cap = sheetCapacity();
   const n = S.items.length;
@@ -553,8 +584,9 @@ function renderSheet() {
 function sheetStatus(msg, cls = '') { const e = $('sheetStatus'); e.textContent = msg; e.className = 'status ' + cls; }
 
 $('sheetOn').onchange = () => { S.on = $('sheetOn').checked; editing = -1; renderSheet(); };
-$('bed').onchange = () => { S.bed = +$('bed').value; renderSheet(); };
-for (const id of ['bedW', 'bedH', 'gap', 'margin']) $(id).addEventListener('input', () => { const v = parseFloat($(id).value); if (isFinite(v)) { S[id] = v; renderSheet(); } });
+$('bed').onchange = () => { S.bedId = $('bed').value; renderSheet(); };
+$('tower').onchange = () => { S.tower = $('tower').value; renderSheet(); };
+for (const id of ['bedW', 'bedH', 'gap', 'margin', 'towerW', 'towerD']) $(id).addEventListener('input', () => { const v = parseFloat($(id).value); if (isFinite(v)) { S[id] = v; renderSheet(); } });
 $('hpl').onchange = () => { S.hpl = +$('hpl').value; renderSheet(); };
 $('addSheet').onclick = () => {
   const ls = lines().map((s) => s.trim());

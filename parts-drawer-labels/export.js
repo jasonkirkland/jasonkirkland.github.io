@@ -29,23 +29,35 @@ export const meshBounds = (meshes) => bounds(meshes.map((mesh) => ({ mesh })));
 
 // Shelf packer shared by the capacity check, the bed preview and the 3MF export, so all
 // three always agree. sizes: [{w, h}] footprints in mm, in placement order.
-// Returns { placed: [{x, y, w, h}] (bed coords, front-left origin, layout centered),
-//           fits: boolean, used: {w, h} }.
-export function packSheet(sizes, { bedW = 256, bedH = 256, gap = 3, margin = 8 } = {}) {
-  const usableW = bedW - 2 * margin, usableH = bedH - 2 * margin;
-  const raw = [];
-  let x = 0, y = 0, rowH = 0, maxX = 0, fits = true;
+// keepouts: [{x1, y1, x2, y2}] bed areas to leave empty (prime tower, no-print corners).
+// Bed coords: origin front-left, Y toward the back (same as the slicer). Rows fill from the
+// back edge forward, left to right, skipping past any keep-out an item would touch.
+// Returns { placed: [{x, y, w, h}], fits: boolean }.
+export function packSheet(sizes, { bedW = 256, bedH = 256, gap = 3, margin = 8, keepouts = [] } = {}) {
+  const xMin = margin, xMax = bedW - margin, yMin = margin;
+  const hits = (x, y, w, h) => keepouts.find((k) =>
+    x < k.x2 + gap && x + w > k.x1 - gap && y < k.y2 + gap && y + h > k.y1 - gap);
+  const placed = [];
+  let fits = true;
+  let top = bedH - margin, x = xMin, rowH = 0;
   for (const s of sizes) {
-    if (x > 0 && x + s.w > usableW) { x = 0; y += rowH + gap; rowH = 0; }
-    if (s.w > usableW || y + s.h > usableH) fits = false;
-    raw.push({ x, y, w: s.w, h: s.h });
-    x += s.w + gap; rowH = Math.max(rowH, s.h); maxX = Math.max(maxX, x - gap);
+    let spot = null;
+    for (let guard = 0; guard < 500 && !spot; guard++) {
+      if (x + s.w > xMax) {                         // next row
+        if (rowH === 0 && x === xMin) break;        // item wider than the bed
+        top -= (rowH || s.h) + gap; x = xMin; rowH = 0;
+      }
+      const y = top - s.h;
+      if (y < yMin) break;                          // ran off the front of the bed
+      const k = hits(x, y, s.w, s.h);
+      if (k) { x = Math.max(x + 0.5, k.x2 + gap); continue; }
+      spot = { x, y, w: s.w, h: s.h };
+    }
+    if (!spot) { fits = false; placed.push({ x: -1e4, y: -1e4, w: s.w, h: s.h }); continue; }
+    placed.push(spot);
+    x = spot.x + s.w + gap; rowH = Math.max(rowH, s.h);
   }
-  const usedH = y + rowH;
-  const ox = (bedW - maxX) / 2, oy = (bedH - usedH) / 2;
-  // 3MF/slicer Y grows toward the back; put row 0 at the back so the preview reads top-down
-  const placed = raw.map((r) => ({ ...r, x: ox + r.x, y: oy + (usedH - r.y - r.h) }));
-  return { placed, fits, used: { w: maxX, h: usedH } };
+  return { placed, fits };
 }
 
 // How many of `size` fit, given `fixed` items that come after them (e.g. hangers).
