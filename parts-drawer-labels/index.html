@@ -42,6 +42,19 @@
   .toolbar button.on { background: var(--accent2); color: #08131c; border-color: var(--accent2); }
   #info { position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 2; color: var(--text); background: rgba(14,20,27,.85); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13.5px; }
   #loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 18px; color: var(--text); z-index: 3; background: var(--bg); }
+  .toggle { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 600; color: var(--text); cursor: pointer; }
+  .toggle input { width: 20px; height: 20px; accent-color: var(--accent); }
+  details.inner { background: #131c26; margin-top: 10px; }
+  .cap { margin-top: 10px; font-size: 14px; color: var(--text); }
+  .cap.full { color: var(--accent); } .cap.over { color: var(--bad); font-weight: 600; }
+  #bedCanvas { width: 100%; aspect-ratio: 1; margin-top: 8px; background: #0b1117; border: 1px solid var(--line); border-radius: 6px; display: block; }
+  #sheetList { margin: 8px 0 0; padding-left: 26px; color: var(--text); font-size: 14px; }
+  #sheetList li { padding: 4px 6px; border-radius: 5px; cursor: pointer; }
+  #sheetList li:hover { background: #2b3d50; }
+  #sheetList li.editing { background: #3a4a20; outline: 1px solid var(--accent); }
+  #sheetList li.bad .t { color: var(--bad); }
+  #sheetList .x { float: right; background: none; border: none; color: var(--text); padding: 0 4px; font-size: 16px; }
+  #sheetList .x:hover { color: var(--bad); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 </style>
 <script type="importmap">
@@ -87,13 +100,35 @@
       <div id="status" class="status"></div>
     </details>
 
-    <details>
-      <summary>Batch (many labels at once)</summary>
-      <div class="hint">One label per row. Use <b>|</b> to split into two lines, e.g. <code>M3 SCREWS | 6-12 mm</code></div>
-      <textarea id="batch" placeholder="M2 SCREWS | 4-10 mm&#10;M3 NUTS&#10;RESISTORS | 1k – 10k"></textarea>
-      <label class="row">Also add hangers<input id="batchHangers" type="number" min="0" value="0"></label>
-      <div class="btns"><button class="primary" id="dlBatch">Download batch 3MF</button></div>
-      <div class="hint">Big batches spill past one plate – Bambu/Orca will ask to arrange; use multiple plates if needed.</div>
+    <details open>
+      <summary>Multi-label sheet</summary>
+      <label class="toggle"><input id="sheetOn" type="checkbox"> Print several labels on one plate</label>
+      <div id="sheetUI" hidden>
+        <label class="row">Printer bed<select id="bed"></select></label>
+        <div class="two" id="customBed" hidden>
+          <label class="row wide">Bed width (mm)<input id="bedW" type="number" step="1" min="50"></label>
+          <label class="row wide">Bed depth (mm)<input id="bedH" type="number" step="1" min="50"></label>
+        </div>
+        <label class="row">Spacing between parts (mm)<input id="gap" type="number" step="0.5" min="1"></label>
+        <label class="row">Edge margin (mm)<input id="margin" type="number" step="1" min="0"></label>
+        <label class="row">Hangers<select id="hpl"><option value="0">Labels only</option><option value="1">1 hanger per label</option></select></label>
+        <div class="btns"><button class="primary" id="addSheet">+ Add current label to sheet</button></div>
+        <div id="cap" class="cap"></div>
+        <canvas id="bedCanvas" width="360" height="360"></canvas>
+        <ol id="sheetList"></ol>
+        <details class="inner">
+          <summary>Paste a list</summary>
+          <div class="hint">One label per row. Use <b>|</b> to split into two lines, e.g. <code>M3 SCREWS | 6-12 mm</code>. Rows past what fits on the bed are left out.</div>
+          <textarea id="batch" placeholder="M2 SCREWS | 4-10 mm&#10;M3 NUTS&#10;RESISTORS | 1k – 10k"></textarea>
+          <div class="btns"><button id="addList">Add rows to sheet</button></div>
+        </details>
+        <div class="btns">
+          <button class="primary" id="dlSheet">Download sheet 3MF</button>
+          <button id="clearSheet">Clear sheet</button>
+        </div>
+        <div id="sheetStatus" class="status"></div>
+        <div class="hint">All labels on the sheet use the current font, size and label settings. Click a row to edit it.</div>
+      </div>
     </details>
 
     <details>
@@ -152,7 +187,7 @@ import Module from 'manifold-3d';
 import opentype from 'opentype';
 import { zipSync, strToU8 } from 'fflate';
 import { DEFAULTS, derive, buildHanger, buildLabel } from './geometry.js';
-import { make3MF, makeSTL } from './export.js';
+import { make3MF, makeSTL, packSheet, capacity, meshBounds } from './export.js';
 
 const FONTS = [
   ['Oswald SemiBold (condensed)', 'oswald', 600],
@@ -184,7 +219,7 @@ fontSel.value = saved.font ?? 0;
 
 function save() {
   localStorage.setItem(LS, JSON.stringify({
-    p: P, line1: $('line1').value, line2: $('line2').value, batch: $('batch').value,
+    p: P, line1: $('line1').value, line2: $('line2').value, batch: $('batch').value, sheet: S,
     font: fontSel.value, colBody: $('colBody').value, colText: $('colText').value,
   }));
 }
@@ -202,8 +237,9 @@ document.querySelectorAll('[data-k]').forEach((el) => {
     P[k] = v; schedule();
   });
 });
-['line1', 'line2', 'batch'].forEach((id) => $(id).addEventListener('input', schedule));
-['colBody', 'colText'].forEach((id) => $(id).addEventListener('input', () => { applyColors(); save(); }));
+['line1', 'line2'].forEach((id) => $(id).addEventListener('input', schedule));
+$('batch').addEventListener('input', () => save());
+['colBody', 'colText'].forEach((id) => $(id).addEventListener('input', () => { applyColors(); renderSheet(); }));
 $('reset').onclick = () => { Object.assign(P, DEFAULTS); syncInputs(); schedule(); };
 
 // ---------- engines ----------
@@ -348,6 +384,7 @@ function regen() {
       ` &nbsp;·&nbsp; hanger ${P.hangerW} mm wide, slot ${d.gap.toFixed(2)} mm, face ${(d.Htot).toFixed(1)} mm tall` +
       ` &nbsp;·&nbsp; ${(performance.now() - t0).toFixed(0)} ms`;
     if ($('status').textContent.startsWith('Error')) setStatus('');
+    renderSheet();
   } catch (err) { console.error(err); setStatus('Error: ' + err.message, 'bad'); }
 }
 
@@ -367,7 +404,7 @@ function labelObj(ls, label) {
   return { name: 'Label - ' + labelName(ls), parts };
 }
 const hangerObj = (h, i = '') => ({ name: 'Hanger' + i, parts: [{ name: 'hanger', mesh: h, extruder: 1 }] });
-const z3 = (objs) => make3MF(objs, { zipSync, strToU8 });
+const z3 = (objs) => make3MF(objs, { zipSync, strToU8 }, bedOpts());
 
 $('dlLabel').onclick = () => {
   if (!last) return;
@@ -399,25 +436,163 @@ $('dlTest').onclick = () => {
   download(z3(objs), 'fit_test.3mf');
   setStatus('Fit test: 3 hangers with slot gaps ' + [-0.15, 0, 0.15].map((c) => (P.wallT + Math.max(0, P.slotClear + c)).toFixed(2)).join(' / ') + ' mm (named in the object list).', 'good');
 };
-$('dlBatch').onclick = async () => {
-  const rows = $('batch').value.split('\n').map((r) => r.trim()).filter(Boolean);
-  const nh = Math.max(0, parseInt($('batchHangers').value) || 0);
-  if (!rows.length && !nh) { setStatus('Batch is empty.', 'bad'); return; }
-  setStatus(`Building ${rows.length} labels…`);
-  await new Promise((r) => setTimeout(r, 30));
-  const objs = [];
-  const warn = [];
-  for (const r of rows) {
-    const ls = r.split('|').map((s) => s.trim()).slice(0, 2);
-    const L = buildLabel(wasm, font, ls, P);
-    if (!L.fits) warn.push(r);
-    objs.push(labelObj(ls, L));
+// ---------- multi-label sheet ----------
+const BEDS = [
+  ['Snapmaker U1', 270, 270],
+  ['Bambu Lab A1 / P1S / P1P / X1C', 256, 256],
+  ['Bambu Lab A1 mini', 180, 180],
+  ['Bambu Lab H2D (both nozzles)', 325, 320],
+  ['Snapmaker J1 / J1s', 300, 200],
+  ['Snapmaker Artisan', 400, 400],
+  ['Custom…', 0, 0],
+];
+BEDS.forEach(([n], i) => $('bed').add(new Option(n, i)));
+const S = Object.assign({ on: false, bed: 0, bedW: 270, bedH: 270, gap: 3, margin: 8, hpl: 0, items: [] }, saved.sheet || {});
+let editing = -1;
+$('sheetOn').checked = S.on; $('bed').value = S.bed; $('bedW').value = S.bedW; $('bedH').value = S.bedH;
+$('gap').value = S.gap; $('margin').value = S.margin; $('hpl').value = S.hpl;
+
+function bedOpts() {
+  const b = BEDS[S.bed] || BEDS[0];
+  const custom = !b[1];
+  return { bedW: custom ? S.bedW : b[1], bedH: custom ? S.bedH : b[2], gap: S.gap, margin: S.margin, name: custom ? 'custom bed' : b[0] };
+}
+function hangerSize() {
+  const b = meshBounds([last?.hanger || buildHanger(wasm, P)]);
+  return { w: b.w, h: b.h };
+}
+function sheetSizes(n) {
+  const ls = { w: P.labelW, h: P.labelH }, hs = hangerSize();
+  return Array(n).fill(ls).concat(Array(n * S.hpl).fill(hs));
+}
+function sheetCapacity() {
+  return capacity({ w: P.labelW, h: P.labelH }, { count: S.hpl, size: hangerSize() }, bedOpts());
+}
+
+function drawBed(cap) {
+  const cv = $('bedCanvas'), ctx = cv.getContext('2d');
+  const dpr = devicePixelRatio || 1, px = cv.clientWidth || 360;
+  cv.width = px * dpr; cv.height = px * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const bed = bedOpts();
+  const k = (px - 12) / Math.max(bed.bedW, bed.bedH);
+  const ox = (px - bed.bedW * k) / 2, oy = (px - bed.bedH * k) / 2;
+  ctx.clearRect(0, 0, px, px);
+  ctx.fillStyle = '#26323f'; ctx.fillRect(ox, oy, bed.bedW * k, bed.bedH * k);
+  ctx.strokeStyle = '#5a7690'; ctx.lineWidth = 1; ctx.strokeRect(ox + .5, oy + .5, bed.bedW * k - 1, bed.bedH * k - 1);
+  ctx.setLineDash([4, 3]); ctx.strokeStyle = '#46607a';
+  ctx.strokeRect(ox + bed.margin * k, oy + bed.margin * k, (bed.bedW - 2 * bed.margin) * k, (bed.bedH - 2 * bed.margin) * k);
+  // ghost slots for the full capacity, then the real items on top (same packer = same spots)
+  const n = S.items.length;
+  const full = Math.max(n, cap);
+  const ghost = packSheet(sheetSizes(full), bed);
+  const real = packSheet(sheetSizes(n), bed);
+  const Y = (y, h) => oy + (bed.bedH - y - h) * k; // bed y grows toward the back = up on screen
+  ctx.setLineDash([3, 3]); ctx.strokeStyle = '#4a6178';
+  ghost.placed.slice(0, cap).forEach((r, i) => { if (i >= n) ctx.strokeRect(ox + r.x * k, Y(r.y, r.h), r.w * k, r.h * k); });
+  ctx.setLineDash([]);
+  real.placed.forEach((r, i) => {
+    const isLabel = i < n;
+    const bad = !real.fits;
+    ctx.fillStyle = isLabel ? $('colBody').value : '#9fb4c8';
+    ctx.fillRect(ox + r.x * k, Y(r.y, r.h), r.w * k, r.h * k);
+    ctx.strokeStyle = bad ? '#ff7a7a' : (i === editing ? '#ffcf3f' : '#000');
+    ctx.lineWidth = i === editing || bad ? 2 : 0.5;
+    ctx.strokeRect(ox + r.x * k, Y(r.y, r.h), r.w * k, r.h * k);
+    if (isLabel) {
+      const it = S.items[i];
+      const fs = Math.max(6, Math.min(r.h * k * 0.38, 12));
+      ctx.fillStyle = $('colText').value; ctx.font = `700 ${fs}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const cx = ox + (r.x + r.w / 2) * k, cy = Y(r.y, r.h) + r.h * k / 2;
+      const ls = it.filter((s) => s.trim());
+      if (ls.length === 2) { ctx.fillText(ls[0], cx, cy - fs * 0.55, r.w * k - 4); ctx.fillText(ls[1], cx, cy + fs * 0.55, r.w * k - 4); }
+      else ctx.fillText(ls[0] || '', cx, cy, r.w * k - 4);
+    }
+  });
+  ctx.lineWidth = 1;
+}
+
+function renderSheet() {
+  $('sheetUI').hidden = !S.on;
+  $('customBed').hidden = !!(BEDS[S.bed] || BEDS[0])[1];
+  if (!S.on || !wasm || !last) { save(); return; }
+  const cap = sheetCapacity();
+  const n = S.items.length;
+  const bed = bedOpts();
+  const capEl = $('cap');
+  const what = S.hpl ? 'labels (each with a hanger)' : 'labels';
+  if (n > cap) {
+    capEl.className = 'cap over';
+    capEl.textContent = `${n} labels — only ${cap} fit on the ${bed.name} (${bed.bedW}×${bed.bedH}) with these settings. Remove ${n - cap} or pick a bigger bed.`;
+  } else {
+    capEl.className = 'cap' + (n === cap ? ' full' : '');
+    capEl.textContent = `${n} of ${cap} ${what} on the ${bed.name} (${bed.bedW}×${bed.bedH})` + (n === cap ? ' — plate is full' : ` — ${cap - n} more fit`);
   }
-  const h = last?.hanger || buildHanger(wasm, P);
-  for (let i = 0; i < nh; i++) objs.push(hangerObj(h, ' ' + (i + 1)));
-  download(z3(objs), `labels_batch_${rows.length}.3mf`);
-  setStatus(`Downloaded ${rows.length} labels` + (nh ? ` + ${nh} hangers` : '') + '.' + (warn.length ? ' Overflowing: ' + warn.join(', ') : ''), warn.length ? 'bad' : 'good');
+  const addBtn = $('addSheet');
+  addBtn.textContent = editing >= 0 ? `Update label #${editing + 1}` : '+ Add current label to sheet';
+  addBtn.disabled = editing < 0 && n >= cap;
+  addBtn.style.opacity = addBtn.disabled ? .45 : 1;
+  $('dlSheet').disabled = !n || n > cap;
+  $('dlSheet').style.opacity = $('dlSheet').disabled ? .45 : 1;
+  const ol = $('sheetList'); ol.innerHTML = '';
+  S.items.forEach((it, i) => {
+    const li = document.createElement('li');
+    if (i === editing) li.className = 'editing';
+    const t = document.createElement('span'); t.className = 't'; t.textContent = labelName(it);
+    const x = document.createElement('button'); x.className = 'x'; x.textContent = '✕'; x.title = 'Remove';
+    x.onclick = (e) => { e.stopPropagation(); S.items.splice(i, 1); if (editing === i) editing = -1; else if (editing > i) editing--; renderSheet(); };
+    li.onclick = () => {
+      if (editing === i) { editing = -1; renderSheet(); return; }
+      editing = i; $('line1').value = it[0] || ''; $('line2').value = it[1] || ''; renderSheet(); schedule();
+    };
+    li.append(t, x); ol.append(li);
+  });
+  drawBed(cap);
+  save();
+}
+
+function sheetStatus(msg, cls = '') { const e = $('sheetStatus'); e.textContent = msg; e.className = 'status ' + cls; }
+
+$('sheetOn').onchange = () => { S.on = $('sheetOn').checked; editing = -1; renderSheet(); };
+$('bed').onchange = () => { S.bed = +$('bed').value; renderSheet(); };
+for (const id of ['bedW', 'bedH', 'gap', 'margin']) $(id).addEventListener('input', () => { const v = parseFloat($(id).value); if (isFinite(v)) { S[id] = v; renderSheet(); } });
+$('hpl').onchange = () => { S.hpl = +$('hpl').value; renderSheet(); };
+$('addSheet').onclick = () => {
+  const ls = lines().map((s) => s.trim());
+  if (!ls.some(Boolean)) return;
+  if (editing >= 0) { S.items[editing] = ls; editing = -1; }
+  else if (S.items.length < sheetCapacity()) S.items.push(ls);
+  renderSheet();
 };
+$('clearSheet').onclick = () => {
+  if (S.items.length && !confirm(`Remove all ${S.items.length} labels from the sheet?`)) return;
+  S.items = []; editing = -1; renderSheet();
+};
+$('addList').onclick = () => {
+  const rows = $('batch').value.split('\n').map((r) => r.trim()).filter(Boolean);
+  const room = Math.max(0, sheetCapacity() - S.items.length);
+  const take = rows.slice(0, room);
+  take.forEach((r) => S.items.push(r.split('|').map((s) => s.trim()).slice(0, 2)));
+  const left = rows.slice(room);
+  $('batch').value = left.join('\n');
+  renderSheet();
+  sheetStatus(left.length ? `Added ${take.length}. ${left.length} rows didn't fit on this bed and are still in the box.` : `Added ${take.length} labels to the sheet.`, left.length ? 'bad' : 'good');
+};
+$('dlSheet').onclick = async () => {
+  const n = S.items.length, cap = sheetCapacity();
+  if (!n || n > cap) return;
+  sheetStatus(`Building ${n} labels…`);
+  await new Promise((r) => setTimeout(r, 30));
+  const objs = [], warn = [];
+  for (const it of S.items) {
+    const L = buildLabel(wasm, font, it, P);
+    if (!L.fits) warn.push(labelName(it));
+    objs.push(labelObj(it, L));
+  }
+  for (let i = 0; i < n * S.hpl; i++) objs.push(hangerObj(last.hanger, ' ' + (i + 1)));
+  download(make3MF(objs, { zipSync, strToU8 }, bedOpts()), `label_sheet_${n}.3mf`);
+  sheetStatus(`Downloaded ${n} labels` + (S.hpl ? ` + ${n} hangers` : '') + ` laid out for the ${bedOpts().name}.` + (warn.length ? ' Text overflows on: ' + warn.join(', ') : ''), warn.length ? 'bad' : 'good');
+};
+addEventListener('resize', () => S.on && renderSheet());
 
 // ---------- boot ----------
 (async () => {

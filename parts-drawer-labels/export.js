@@ -25,26 +25,52 @@ function bounds(parts) {
   return { x1, y1, x2, y2, w: x2 - x1, h: y2 - y1 };
 }
 
+export const meshBounds = (meshes) => bounds(meshes.map((mesh) => ({ mesh })));
+
+// Shelf packer shared by the capacity check, the bed preview and the 3MF export, so all
+// three always agree. sizes: [{w, h}] footprints in mm, in placement order.
+// Returns { placed: [{x, y, w, h}] (bed coords, front-left origin, layout centered),
+//           fits: boolean, used: {w, h} }.
+export function packSheet(sizes, { bedW = 256, bedH = 256, gap = 3, margin = 8 } = {}) {
+  const usableW = bedW - 2 * margin, usableH = bedH - 2 * margin;
+  const raw = [];
+  let x = 0, y = 0, rowH = 0, maxX = 0, fits = true;
+  for (const s of sizes) {
+    if (x > 0 && x + s.w > usableW) { x = 0; y += rowH + gap; rowH = 0; }
+    if (s.w > usableW || y + s.h > usableH) fits = false;
+    raw.push({ x, y, w: s.w, h: s.h });
+    x += s.w + gap; rowH = Math.max(rowH, s.h); maxX = Math.max(maxX, x - gap);
+  }
+  const usedH = y + rowH;
+  const ox = (bedW - maxX) / 2, oy = (bedH - usedH) / 2;
+  // 3MF/slicer Y grows toward the back; put row 0 at the back so the preview reads top-down
+  const placed = raw.map((r) => ({ ...r, x: ox + r.x, y: oy + (usedH - r.y - r.h) }));
+  return { placed, fits, used: { w: maxX, h: usedH } };
+}
+
+// How many of `size` fit, given `fixed` items that come after them (e.g. hangers).
+export function capacity(labelSize, extraPerLabel, bed, limit = 1000) {
+  let n = 0;
+  for (let k = 1; k <= limit; k++) {
+    const sizes = Array(k).fill(labelSize).concat(Array(k * extraPerLabel.count).fill(extraPerLabel.size));
+    if (!packSheet(sizes, bed).fits) break;
+    n = k;
+  }
+  return n;
+}
+
 // objects: [{ name, parts: [{ name, mesh, extruder }] }]
 // Each object becomes one slicer object; each part a separate volume with its own filament.
-export function make3MF(objects, { zipSync, strToU8 }, { bedW = 256, bedH = 256, gap = 4 } = {}) {
+export function make3MF(objects, { zipSync, strToU8 }, bed = {}) {
   let id = 1;
   const resources = [];
   const items = [];
   const cfg = ['<?xml version="1.0" encoding="UTF-8"?>\n<config>'];
 
-  // simple shelf packing, centered on the bed
-  const placed = [];
-  let x = 0, y = 0, rowH = 0, maxX = 0;
-  const rowLimit = bedW - 20;
-  for (const obj of objects) {
-    const b = bounds(obj.parts);
-    if (x > 0 && x + b.w > rowLimit) { x = 0; y += rowH + gap; rowH = 0; }
-    placed.push({ obj, b, x, y });
-    x += b.w + gap; rowH = Math.max(rowH, b.h); maxX = Math.max(maxX, x - gap);
-  }
-  const totalH = y + rowH;
-  const ox = (bedW - maxX) / 2, oy = (bedH - totalH) / 2;
+  const bs = objects.map((o) => bounds(o.parts));
+  const pack = packSheet(bs.map((b) => ({ w: b.w, h: b.h })), bed);
+  const placed = objects.map((obj, i) => ({ obj, b: bs[i], x: pack.placed[i].x, y: pack.placed[i].y }));
+  const ox = 0, oy = 0;
 
   for (const { obj, b, x: px, y: py } of placed) {
     const partIds = [];
