@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-10T11:01:08.561089+00:00",
+    "items": [
+      {
+        "title": "AI Attacks Hit 17 US States Unemployment Systems",
+        "link": "https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems",
+        "why": "AI-driven attacks force government systems offline nationwide"
+      },
+      {
+        "title": "Cisco Zero-Day Exploited Root Access on Email Gateways",
+        "link": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
+        "why": "Actively exploited zero-day grants root on email gateways"
+      },
+      {
+        "title": "Critical Microsoft ASP NET Flaw Widely Exploited in Attacks",
+        "link": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
+        "why": "Widely exploited ASP.NET vulnerability poses critical server risk"
+      },
+      {
+        "title": "Apache Patches Critical HTTP 2 RCE Vulnerability",
+        "link": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+        "why": "Critical RCE flaw in widely deployed Apache HTTP Server"
+      },
+      {
+        "title": "Hackers Weaponize OpenCode AI Agent via Fake CAPTCHAs",
+        "link": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent-into-attack-tool-using-fake-captchas.html",
+        "why": "AI coding agents turned into attack tools via CAPTCHAs"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-09T21:01:45.371672+00:00",
     "items": [
       {
