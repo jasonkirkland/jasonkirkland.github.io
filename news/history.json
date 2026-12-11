@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-11T21:02:09.455925+00:00",
+    "items": [
+      {
+        "title": "OpenAI Launches GPT-6.3 Astra With Native Video and Audio",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+        "why": "New flagship AI model with native multimodal perception"
+      },
+      {
+        "title": "Ryanair Data Breach Exposes 500,000 Passengers",
+        "link": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+        "why": "Major airline breach via third-party payment provider"
+      },
+      {
+        "title": "Google Warns China-Linked Hackers Deploy Update-Resistant Malware",
+        "link": "https://hackread.com/google-china-plume-castle-hackers-update-malware/",
+        "why": "State-sponsored malware surviving firmware updates on Citrix"
+      },
+      {
+        "title": "NemesIIS Exploitation Surges Targeting Microsoft IIS Servers",
+        "link": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys",
+        "why": "Thousands of attacks exploiting critical Microsoft IIS flaw"
+      },
+      {
+        "title": "Harley-Davidson EV Spin-Off LiveWire Files for Bankruptcy",
+        "link": "https://www.theverge.com/transportation/1055143/harley-davidson-livewire-bankruptcy",
+        "why": "Major electric motorcycle company collapses into Chapter 11"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-11T11:02:00.142708+00:00",
     "items": [
       {
@@ -146,36 +176,6 @@
         "title": "IIS2Bleed: Zero-Click RCE on Microsoft IIS Servers",
         "link": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html",
         "why": "Critical unauthenticated RCE in ubiquitous web server"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-08T21:01:45.300942+00:00",
-    "items": [
-      {
-        "title": "DOJ Charges Chinese Executive in Nvidia AI Chip Smuggling Scheme",
-        "link": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj",
-        "why": "Export control enforcement escalates US-China AI chip war"
-      },
-      {
-        "title": "NYT Sues SpaceX to Stop Grok From Scraping Breaking News",
-        "link": "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/",
-        "why": "Major IP lawsuit threatens AI training data practices"
-      },
-      {
-        "title": "Microsoft President Warns AI Models Use Unintelligible Language",
-        "link": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
-        "why": "Top tech exec floats pre-release safety testing for AI"
-      },
-      {
-        "title": "Anthropic Bans Claude From Cracking Cryptography",
-        "link": "https://www.howtogeek.com/anthropic-blocking-claude-from-helping-crack-cryptography/",
-        "why": "New usage policy limits AI assistance breaking encryption"
-      },
-      {
-        "title": "UK Sets May 2027 Deadline for Under-16 Social Media Ban",
-        "link": "https://www.engadget.com/2339842/uk-to-implement-under-16-social-media-ban-in-may-2027/",
-        "why": "Major regulatory move with \u00a318M fines for violations"
       }
     ]
   }
