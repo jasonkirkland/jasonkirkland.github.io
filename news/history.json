@@ -1,5 +1,39 @@
 [
   {
+    "timestamp": "2026-12-12T11:01:51.299903+00:00",
+    "items": [
+      {
+        "title": "OpenAI Releases GPT-6.3 Astra Flagship Model",
+        "link": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+        "why": "OpenAI new flagship model with strong benchmarks",
+        "sources": [
+          "Simon Willison's Weblog",
+          "The Verge"
+        ]
+      },
+      {
+        "title": "Maryland Declares Emergency as Cyberattacks Hit Government Sites",
+        "link": "https://www.theguardian.com/us-news/2026/dec/11/maryland-ai-emergency-wes-moore",
+        "why": "State emergency from cyberattacks on government infrastructure"
+      },
+      {
+        "title": "Discord Ditches Electron for Rust-Based Client",
+        "link": "https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client/",
+        "why": "Major platform moves to Rust for performance gains"
+      },
+      {
+        "title": "Google SynthID Detector Adds C2PA Metadata Support",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+        "why": "Google expands AI-generated media detection capabilities"
+      },
+      {
+        "title": "Bicameral Bill Would Hold Developers Liable for AI Hacking",
+        "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQNDEyTmFnaUZBSnBtRmVmbm1nV3JKdlVfZWNkUGpMRmZZNGlzRlh4N3g0XzZUQXB5X3V2OG04czMwVWpHcnFIS25YeVFqT3FscG04cU9kVVFJNjdpajZlVUdkbW9sYTZsTjdlZ19pbVliTGV4dERMcTJjdnRWUXA0LXUycTUtXzRzSDNiNzBRVElYWTVoUEtSaXNNcjJZQVp5N1pnSHNyRW5NMTExRjhqem5sYkNodjJsSnZXdHpsdnppMVNrclBOeUNkSEJpc1piOW1qenpHWUVOWGRfcVRfWWJBbw?oc=5",
+        "why": "Congress proposes developer liability for autonomous AI hacking"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-11T21:02:09.455925+00:00",
     "items": [
       {
@@ -146,36 +180,6 @@
         "title": "Rivian Launches Assisted Driving, Unveils Uber Robotaxi",
         "link": "https://www.engadget.com/2341192/rivian-owners-can-start-using-the-point-to-point-assisted-driving-system-as-soon-as-next-week/",
         "why": "Autonomous driving milestone with Uber partnership"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-09T11:01:06.436999+00:00",
-    "items": [
-      {
-        "title": "Spotify Cuts 5% of Global Workforce in New Layoffs",
-        "link": "https://www.theverge.com/entertainment/1052696/spotify-layoffs-5-percent-global-workforce",
-        "why": "Major tech company layoffs signal ongoing industry contraction"
-      },
-      {
-        "title": "Anthropic Bans Claude From Developing Cryptography Attacks",
-        "link": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html",
-        "why": "First major AI firm to restrict crypto-breaking AI use"
-      },
-      {
-        "title": "Microsoft Patches Record 1,329 Flaws, Two Actively Exploited",
-        "link": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html",
-        "why": "Record Patch Tuesday with active exploitation underway"
-      },
-      {
-        "title": "Munich Re Takes Systems Offline Worldwide After Cyberattacks",
-        "link": "https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/",
-        "why": "Global reinsurance giant hit by major cyberattacks"
-      },
-      {
-        "title": "IIS2Bleed: Zero-Click RCE on Microsoft IIS Servers",
-        "link": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html",
-        "why": "Critical unauthenticated RCE in ubiquitous web server"
       }
     ]
   }
