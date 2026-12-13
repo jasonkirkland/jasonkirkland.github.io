@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-13T11:01:47.075735+00:00",
+    "items": [
+      {
+        "title": "US State Declares Emergency Over AI Cyber Attacks",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaFl1UnBmSGlEOEJGSzJLd3R4UWJoSEdIZXFaeFJ0dWl0MVBDU180SXFRYzdmNHF0NkI4akVOSFVwNWZqMzBYYXI0R25uVGtpMkxmTTN6MExNTHAybmN2S0FnNFJGNngwVnkzTVdpazZlVWZCaXBXbExtY29LMEFWdXNHTGZtaTR6T2pqUS1lUHBCeFQzTzV2dVRXY182RW5fb0NCQ1R5Uld1aEk?oc=5",
+        "why": "Unprecedented government emergency declaration over AI-driven cyberattacks"
+      },
+      {
+        "title": "OpenAI Claims Proofs of Major Math Conjectures",
+        "link": "https://www.johndcook.com/blog/2026/12/12/erh-and-abc/",
+        "why": "OpenAI claims ERH and abc conjecture proofs, major AI milestone"
+      },
+      {
+        "title": "Meta Launches Muse Charm Pocket AI Assistant",
+        "link": "https://www.cnx-software.com/2026/12/13/meta-muse-charm-a-snapdragon-wear-elite-powered-pocket-ai-assistant-with-5g-redcap-cellular-connectivity/",
+        "why": "Meta enters portable AI hardware with 5G-connected keychain device"
+      },
+      {
+        "title": "Google Rolls Out Gemini Live Redesign",
+        "link": "https://9to5google.com/2026/12/12/gemini-live-redesign-type-talk/",
+        "why": "Google ships new Gemini model with real-time multimodal chat"
+      },
+      {
+        "title": "SSA Cuts State Connections Amid Cyberattacks",
+        "link": "https://www.pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks",
+        "why": "Cyberattacks force SSA to sever state systems, disrupting benefits"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-12T21:01:59.903004+00:00",
     "items": [
       {
@@ -150,36 +180,6 @@
         "title": "Google Launches Gemini Transcription Models in App",
         "link": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
         "why": "New AI audio transcription models built directly into Gemini app"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-10T11:01:08.561089+00:00",
-    "items": [
-      {
-        "title": "AI Attacks Hit 17 US States Unemployment Systems",
-        "link": "https://www.theguardian.com/us-news/2026/dec/09/ai-attacks-unemployment-systems",
-        "why": "AI-driven attacks force government systems offline nationwide"
-      },
-      {
-        "title": "Cisco Zero-Day Exploited Root Access on Email Gateways",
-        "link": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/",
-        "why": "Actively exploited zero-day grants root on email gateways"
-      },
-      {
-        "title": "Critical Microsoft ASP NET Flaw Widely Exploited in Attacks",
-        "link": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
-        "why": "Widely exploited ASP.NET vulnerability poses critical server risk"
-      },
-      {
-        "title": "Apache Patches Critical HTTP 2 RCE Vulnerability",
-        "link": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
-        "why": "Critical RCE flaw in widely deployed Apache HTTP Server"
-      },
-      {
-        "title": "Hackers Weaponize OpenCode AI Agent via Fake CAPTCHAs",
-        "link": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent-into-attack-tool-using-fake-captchas.html",
-        "why": "AI coding agents turned into attack tools via CAPTCHAs"
       }
     ]
   }
