@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-13T21:01:52.576665+00:00",
+    "items": [
+      {
+        "title": "Hackers Breach 81 US Government Servers Using AI",
+        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMUJYU21CYkI3Vk5wcUkwbjZGNU94cGNuU1U2Y3hYeWtoZVNBUkJSeEFHYVZFSmp2dEwxNkxKUjc2cjJxZnp2MGNvNWRYMlhVbnREQXZsSFpXV0g4TVBVWWpsSlJkTThqRUtia3hzN1A1RFdId2lGSERQR1R6NENKUzZNdzc0bE1BU1FWQVBxYTFUZw?oc=5",
+        "why": "AI-powered cyberattack on US government infrastructure"
+      },
+      {
+        "title": "SpaceX and Blue Origin Tap Supercooled LNG for Rocket Fuel",
+        "link": "https://gcaptain.com/spacex-blue-origin-are-tapping-supercooled-lng-for-rocket-fuel/",
+        "why": "Major shift in aerospace fuel supply chain"
+      },
+      {
+        "title": "Cloudflare Withdraws 1.1.1.1 DNS From Belgium Over Court Order",
+        "link": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
+        "why": "Regulatory pressure forces DNS infrastructure withdrawal"
+      },
+      {
+        "title": "Meta Launches Muse Charm Pocket AI Assistant With 5G",
+        "link": "https://www.cnx-software.com/2026/12/13/meta-muse-charm-a-snapdragon-wear-elite-powered-pocket-ai-assistant-with-5g-redcap-cellular-connectivity/",
+        "why": "New Meta hardware entering wearable AI market"
+      },
+      {
+        "title": "Lockheed Martin Demonstrates Voice-Controlled 30-Drone Swarm",
+        "link": "https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/",
+        "why": "Single operator controlling massive drone swarm via voice"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-13T11:01:47.075735+00:00",
     "items": [
       {
