@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-14T21:01:15.605500+00:00",
+    "items": [
+      {
+        "title": "Apple Releases iOS 27.3 With Major Siri AI Upgrades",
+        "link": "https://www.howtogeek.com/apple-ios-273-released-upgrades/",
+        "why": "Major Apple OS release with significant Siri AI improvements"
+      },
+      {
+        "title": "OpenAI Launches Skydive for Faster ChatGPT Computer Control",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
+        "why": "OpenAI aggressive push into autonomous desktop computer use"
+      },
+      {
+        "title": "AI-Powered Hackers Hit 80+ U.S. Orgs Including NASA",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPN2pMaUhSdDloV0RHLXNweFJ4bDdZb3pnV1MxUEU1SnY5a2xRalBzR0xfSkkweTloY1pGaWh6bkZiRlpTdHlzODVjOWVmTFJXSktLVXJfZGJvdjBsS2xRck5PeE9TQURVc29GR014OW9RSDl3MXo4N2NvZ0JtNmVDN1llaDk1Q0xiNl9zYmFpSi1zYVp3VzhJZlIteVFRNTExaDR4aEduTW9mTUVMWG9QaFZCdzFOMWRzWXBOVQ?oc=5",
+        "why": "AI-driven cyberattacks breach NASA and 80+ US organizations"
+      },
+      {
+        "title": "Microsoft Hit With 11-Hour Azure Outage After Code Red",
+        "link": "https://arstechnica.com/gadgets/2026/12/microsoft-cloud-reliability-woes-continue-with-11-hour-azure-outage/",
+        "why": "Continuing cloud reliability crisis at Microsoft post-Code Red"
+      },
+      {
+        "title": "Google Unveils Gemini Agent for Proactive AI Assistance",
+        "link": "https://www.engadget.com/2345654/google-gemini-agent-takes-a-page-from-the-muse-playbook/",
+        "why": "Google answer to AI agents enters competitive assistant space"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-14T11:01:34.783104+00:00",
     "items": [
       {
@@ -210,36 +240,6 @@
         "title": "Harley-Davidson EV Spin-Off LiveWire Files for Bankruptcy",
         "link": "https://www.theverge.com/transportation/1055143/harley-davidson-livewire-bankruptcy",
         "why": "Major electric motorcycle company collapses into Chapter 11"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-11T11:02:00.142708+00:00",
-    "items": [
-      {
-        "title": "Hackers Breach US Cyber Command, Target Pentagon",
-        "link": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/",
-        "why": "Major national security cyber breach unfolds"
-      },
-      {
-        "title": "GitHub Discloses 4,300 Internal Repos Breached in May",
-        "link": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
-        "why": "Massive repository breach at major dev platform"
-      },
-      {
-        "title": "FBI Jobs Portal Hack Exposes Over 100,000 People",
-        "link": "https://www.securityweek.com/hack-of-fbi-jobs-portal-compromised-personal-information-on-at-least-100000-people-lawmaker-says/",
-        "why": "Federal personnel data including judges compromised"
-      },
-      {
-        "title": "SharePoint Zero-Day Exploited Two Months Before Patch",
-        "link": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
-        "why": "China-nexus espionage cluster exploited unpatched flaw"
-      },
-      {
-        "title": "GitLab Hid AI Agent Instructions in Issue Pages",
-        "link": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
-        "why": "Platform secretly injected AI agent control instructions"
       }
     ]
   }
