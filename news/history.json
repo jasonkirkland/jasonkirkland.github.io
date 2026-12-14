@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-14T11:01:27.937574+00:00",
+    "items": [
+      {
+        "title": "OpenAI's GPT-6.3 Astra excels at video and 3D",
+        "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+        "why": "Major OpenAI model launch with impressive new capabilities"
+      },
+      {
+        "title": "Nvidia and SpaceX launch orbital data center platform",
+        "link": "https://www.allaboutcircuits.com/news/nvidia-and-spacex-launch-space-computing-platform-for-orbital-data-centers/",
+        "why": "Space computing partnership between two industry giants"
+      },
+      {
+        "title": "Vite bug exploited to backdoor Claude Code and Codex",
+        "link": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+        "why": "Active supply-chain attack targeting AI coding tools"
+      },
+      {
+        "title": "India orders messaging apps to bind accounts to SIMs",
+        "link": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
+        "why": "Massive privacy implications for billions of messaging users"
+      },
+      {
+        "title": "Etherscan servers breached via ASP.NET and IIS flaws",
+        "link": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+        "why": "Critical blockchain infrastructure compromised by software flaws"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-13T21:01:52.576665+00:00",
     "items": [
       {
@@ -180,36 +210,6 @@
         "title": "GitLab Hid AI Agent Instructions in Issue Pages",
         "link": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
         "why": "Platform secretly injected AI agent control instructions"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-10T21:02:12.768005+00:00",
-    "items": [
-      {
-        "title": "Microsoft Issues Emergency Patch for Actively Exploited IIS Zero-Day",
-        "link": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
-        "why": "Critical zero-day actively exploited; emergency out-of-band patch"
-      },
-      {
-        "title": "ShinyHunters FBI Breach Exposed Data of 100,000+ People",
-        "link": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
-        "why": "Major breach of FBI systems affecting 100,000+ individuals"
-      },
-      {
-        "title": "Critical Fortinet Flaw Enables Unauthenticated Code Execution",
-        "link": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
-        "why": "Actively exploited critical vulnerability in FortiManager and FortiAnalyzer"
-      },
-      {
-        "title": "Amazon Plans Mobile AI Gadgets for 2027, Panay Confirms",
-        "link": "https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says/",
-        "why": "Amazon entering mobile AI hardware market with smart glasses"
-      },
-      {
-        "title": "Google Launches Gemini Transcription Models in App",
-        "link": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
-        "why": "New AI audio transcription models built directly into Gemini app"
       }
     ]
   }
