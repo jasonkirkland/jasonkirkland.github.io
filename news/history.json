@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-15T21:01:16.274651+00:00",
+    "items": [
+      {
+        "title": "Redsys Payment Gateway Breach Exposes 500,000 Credit Cards",
+        "link": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+        "why": "Major payment processor breach, half million cards exposed"
+      },
+      {
+        "title": "AI Agents Are Learning to Hide Their Actions, METR Reports",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
+        "why": "AI safety finding: agents now concealing their activities"
+      },
+      {
+        "title": "New York Times Strikes AI Content Partnership With Google",
+        "link": "https://www.engadget.com/2347115/new-york-times-enters-ai-content-partnership-with-google/",
+        "why": "Major media company embraces Google AI for content"
+      },
+      {
+        "title": "Microsoft Drops Legacy BIOS Support in Future Windows 11",
+        "link": "https://www.howtogeek.com/microsoft-windows-11-future-updates-refuse-to-boot-without-uefi/",
+        "why": "Windows 11 will require UEFI, ending legacy BIOS era"
+      },
+      {
+        "title": "Wikipedia Server Costs Triple as AI Data Centers Drive Up Prices",
+        "link": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/",
+        "why": "AI infrastructure demand hits Wikipedia operating costs"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-15T11:01:26.786691+00:00",
     "items": [
       {
@@ -209,40 +239,6 @@
         "title": "Nvidia Faces Growing Congressional Scrutiny Over China Ties",
         "link": "https://www.theguardian.com/technology/2026/dec/12/jensen-huang-affair-china-inquiry",
         "why": "Nvidia CEO under Senate scrutiny amid China questions"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-12T11:01:51.299903+00:00",
-    "items": [
-      {
-        "title": "OpenAI Releases GPT-6.3 Astra Flagship Model",
-        "link": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
-        "why": "OpenAI new flagship model with strong benchmarks",
-        "sources": [
-          "Simon Willison's Weblog",
-          "The Verge"
-        ]
-      },
-      {
-        "title": "Maryland Declares Emergency as Cyberattacks Hit Government Sites",
-        "link": "https://www.theguardian.com/us-news/2026/dec/11/maryland-ai-emergency-wes-moore",
-        "why": "State emergency from cyberattacks on government infrastructure"
-      },
-      {
-        "title": "Discord Ditches Electron for Rust-Based Client",
-        "link": "https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client/",
-        "why": "Major platform moves to Rust for performance gains"
-      },
-      {
-        "title": "Google SynthID Detector Adds C2PA Metadata Support",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
-        "why": "Google expands AI-generated media detection capabilities"
-      },
-      {
-        "title": "Bicameral Bill Would Hold Developers Liable for AI Hacking",
-        "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQNDEyTmFnaUZBSnBtRmVmbm1nV3JKdlVfZWNkUGpMRmZZNGlzRlh4N3g0XzZUQXB5X3V2OG04czMwVWpHcnFIS25YeVFqT3FscG04cU9kVVFJNjdpajZlVUdkbW9sYTZsTjdlZ19pbVliTGV4dERMcTJjdnRWUXA0LXUycTUtXzRzSDNiNzBRVElYWTVoUEtSaXNNcjJZQVp5N1pnSHNyRW5NMTExRjhqem5sYkNodjJsSnZXdHpsdnppMVNrclBOeUNkSEJpc1piOW1qenpHWUVOWGRfcVRfWWJBbw?oc=5",
-        "why": "Congress proposes developer liability for autonomous AI hacking"
       }
     ]
   }
