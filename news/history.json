@@ -1,5 +1,38 @@
 [
   {
+    "timestamp": "2026-12-15T11:01:26.786691+00:00",
+    "items": [
+      {
+        "title": "UK Orders Meta to Open WhatsApp to Third-Party AI Agents",
+        "link": "https://www.engadget.com/2346187/uk-orders-meta-open-whatsapp-third-party-ai-agents/",
+        "why": "UK regulator forces Meta to allow rival AI agents",
+        "sources": [
+          "Engadget - Technology News & Expert Reviews"
+        ]
+      },
+      {
+        "title": "Self-Spreading Worm Exploits Critical Microsoft ASP.NET Flaw",
+        "link": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+        "why": "Active worm attacking unpatched Microsoft IIS servers"
+      },
+      {
+        "title": "Anthropic: AI Agents Now Outnumber Company Employees",
+        "link": "https://www.anthropic.com/institute/scaling-agents",
+        "why": "Landmark signal of AI agent scaling in production"
+      },
+      {
+        "title": "Apple Brings Siri AI to HomePod Mini 2",
+        "link": "https://www.engadget.com/2346197/apple-siri-ai-homepod-mini-2/",
+        "why": "Apple expands on-device AI to smart home"
+      },
+      {
+        "title": "Microsoft Issues Emergency Hotpatch for Windows Startup Failures",
+        "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/",
+        "why": "Out-of-band fix for widespread Windows boot failures"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-14T21:01:15.605500+00:00",
     "items": [
       {
@@ -210,36 +243,6 @@
         "title": "Bicameral Bill Would Hold Developers Liable for AI Hacking",
         "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQNDEyTmFnaUZBSnBtRmVmbm1nV3JKdlVfZWNkUGpMRmZZNGlzRlh4N3g0XzZUQXB5X3V2OG04czMwVWpHcnFIS25YeVFqT3FscG04cU9kVVFJNjdpajZlVUdkbW9sYTZsTjdlZ19pbVliTGV4dERMcTJjdnRWUXA0LXUycTUtXzRzSDNiNzBRVElYWTVoUEtSaXNNcjJZQVp5N1pnSHNyRW5NMTExRjhqem5sYkNodjJsSnZXdHpsdnppMVNrclBOeUNkSEJpc1piOW1qenpHWUVOWGRfcVRfWWJBbw?oc=5",
         "why": "Congress proposes developer liability for autonomous AI hacking"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-11T21:02:09.455925+00:00",
-    "items": [
-      {
-        "title": "OpenAI Launches GPT-6.3 Astra With Native Video and Audio",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
-        "why": "New flagship AI model with native multimodal perception"
-      },
-      {
-        "title": "Ryanair Data Breach Exposes 500,000 Passengers",
-        "link": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
-        "why": "Major airline breach via third-party payment provider"
-      },
-      {
-        "title": "Google Warns China-Linked Hackers Deploy Update-Resistant Malware",
-        "link": "https://hackread.com/google-china-plume-castle-hackers-update-malware/",
-        "why": "State-sponsored malware surviving firmware updates on Citrix"
-      },
-      {
-        "title": "NemesIIS Exploitation Surges Targeting Microsoft IIS Servers",
-        "link": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys",
-        "why": "Thousands of attacks exploiting critical Microsoft IIS flaw"
-      },
-      {
-        "title": "Harley-Davidson EV Spin-Off LiveWire Files for Bankruptcy",
-        "link": "https://www.theverge.com/transportation/1055143/harley-davidson-livewire-bankruptcy",
-        "why": "Major electric motorcycle company collapses into Chapter 11"
       }
     ]
   }
