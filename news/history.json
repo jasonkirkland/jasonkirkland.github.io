@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-16T11:01:42.487647+00:00",
+    "items": [
+      {
+        "title": "Google Gemini Computer Use Goes Free on Mac",
+        "link": "https://www.engadget.com/2347493/google-gemini-computer-use-mac-app-free-users/",
+        "why": "Google opens AI desktop automation to all users"
+      },
+      {
+        "title": "Trump Ties US AI Guardrails to China at G20",
+        "link": "https://www.theguardian.com/world/2026/dec/16/trump-xi-g20-miami-ai-safety-guardrails-china",
+        "why": "Geopolitical shift in AI regulation approach"
+      },
+      {
+        "title": "Critical VMware vCenter Flaw Exploited via AI-Assisted Attack",
+        "link": "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/",
+        "why": "Actively exploited critical flaw with AI assistance"
+      },
+      {
+        "title": "24-Year-Old Oracle Database Flaw Enables Remote Commands",
+        "link": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
+        "why": "Decades-old unauthenticated command execution vulnerability"
+      },
+      {
+        "title": "MetLife Discloses Breach of Benefits Portals",
+        "link": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
+        "why": "Major insurer breach with systems taken offline"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-15T21:01:16.274651+00:00",
     "items": [
       {
@@ -209,36 +239,6 @@
         "title": "SSA Cuts State Connections Amid Cyberattacks",
         "link": "https://www.pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks",
         "why": "Cyberattacks force SSA to sever state systems, disrupting benefits"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-12T21:01:59.903004+00:00",
-    "items": [
-      {
-        "title": "Chinese Hackers Used AI to Breach 81 US Government Servers",
-        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQa3pSSE1rRWZkWnhZNUUwQjVFSU5tZHFmMENYSHBxS0dYbmdvVGZqazBEOHlyUjJSejFmeUJIQ2R6Y1oxLVRReDVEaUR0Ty14ZnRFQWU3NGFQQXFPNDhnTlZaZlBiVkdTbjNpMGxEbnZIMEJCb0lIUzBBOElMU0hsaWFoMDV4TzhZRF9aczRn?oc=5",
-        "why": "Major AI-enabled breach of US government infrastructure"
-      },
-      {
-        "title": "HashiCorp Confirms HCP Terraform Breach Hit Customers",
-        "link": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
-        "why": "Critical DevOps infrastructure tool compromised, service offline"
-      },
-      {
-        "title": "Ledger Signing Flaw Risks Private Keys Across 8 Crypto Apps",
-        "link": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
-        "why": "Hardware wallet flaw could expose crypto private keys"
-      },
-      {
-        "title": "Google Gemini Live Redesign Enables Real-Time Talk and Type",
-        "link": "https://9to5google.com/2026/12/12/gemini-live-redesign-type-talk/",
-        "why": "Google ships major Gemini app update with new model"
-      },
-      {
-        "title": "Nvidia Faces Growing Congressional Scrutiny Over China Ties",
-        "link": "https://www.theguardian.com/technology/2026/dec/12/jensen-huang-affair-china-inquiry",
-        "why": "Nvidia CEO under Senate scrutiny amid China questions"
       }
     ]
   }
