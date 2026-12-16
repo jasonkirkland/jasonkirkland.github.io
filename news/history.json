@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-16T21:01:32.535375+00:00",
+    "items": [
+      {
+        "title": "Google Pays $1B FTC Settlement, Will Offer AI-Free Search",
+        "link": "https://www.howtogeek.com/google-agrees-to-pay-1-billion-to-settle-ftc-case-offer-ai-free-search/",
+        "why": "Landmark antitrust fine forces AI-free search option"
+      },
+      {
+        "title": "Google Unveils Gemini Live 1 and Duplex 1 Conversational AI",
+        "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "why": "Google next-gen real-time conversational AI models launch"
+      },
+      {
+        "title": "New York Attorney General Launches Investigation Into Nvidia",
+        "link": "https://www.pbs.org/newshour/politics/ap-report-new-york-attorney-general-is-investigating-nvidia",
+        "why": "Major legal escalation amid chip export scrutiny"
+      },
+      {
+        "title": "Cisco Warns of CVSS 10.0 Firewall Flaw Actively Exploited",
+        "link": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
+        "why": "Critical zero-day in enterprise firewalls under active attack"
+      },
+      {
+        "title": "Meta Planned to Scan and Destroy 20M Books for AI Training",
+        "link": "https://www.theguardian.com/technology/2026/dec/16/meta-planned-to-scan-and-destroy-books-to-train-ai-systems-documents-show",
+        "why": "Damning internal docs reveal destructive book scanning scheme"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-16T11:01:42.487647+00:00",
     "items": [
       {
@@ -209,36 +239,6 @@
         "title": "Lockheed Martin Demonstrates Voice-Controlled 30-Drone Swarm",
         "link": "https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/",
         "why": "Single operator controlling massive drone swarm via voice"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-13T11:01:47.075735+00:00",
-    "items": [
-      {
-        "title": "US State Declares Emergency Over AI Cyber Attacks",
-        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaFl1UnBmSGlEOEJGSzJLd3R4UWJoSEdIZXFaeFJ0dWl0MVBDU180SXFRYzdmNHF0NkI4akVOSFVwNWZqMzBYYXI0R25uVGtpMkxmTTN6MExNTHAybmN2S0FnNFJGNngwVnkzTVdpazZlVWZCaXBXbExtY29LMEFWdXNHTGZtaTR6T2pqUS1lUHBCeFQzTzV2dVRXY182RW5fb0NCQ1R5Uld1aEk?oc=5",
-        "why": "Unprecedented government emergency declaration over AI-driven cyberattacks"
-      },
-      {
-        "title": "OpenAI Claims Proofs of Major Math Conjectures",
-        "link": "https://www.johndcook.com/blog/2026/12/12/erh-and-abc/",
-        "why": "OpenAI claims ERH and abc conjecture proofs, major AI milestone"
-      },
-      {
-        "title": "Meta Launches Muse Charm Pocket AI Assistant",
-        "link": "https://www.cnx-software.com/2026/12/13/meta-muse-charm-a-snapdragon-wear-elite-powered-pocket-ai-assistant-with-5g-redcap-cellular-connectivity/",
-        "why": "Meta enters portable AI hardware with 5G-connected keychain device"
-      },
-      {
-        "title": "Google Rolls Out Gemini Live Redesign",
-        "link": "https://9to5google.com/2026/12/12/gemini-live-redesign-type-talk/",
-        "why": "Google ships new Gemini model with real-time multimodal chat"
-      },
-      {
-        "title": "SSA Cuts State Connections Amid Cyberattacks",
-        "link": "https://www.pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks",
-        "why": "Cyberattacks force SSA to sever state systems, disrupting benefits"
       }
     ]
   }
