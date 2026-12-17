@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-17T11:00:57.284221+00:00",
+    "items": [
+      {
+        "title": "Hackers Breach U.S. Justice Dept Emergency Alert System via AI-Assisted Attack",
+        "link": "https://www.engadget.com/2348824/justice-department-targeted-ai-powered-cyberattack/",
+        "why": "Government breach using AI attack tools \u2014 alarming precedent"
+      },
+      {
+        "title": "Abbott Data Breach Impacts 14.5 Million People",
+        "link": "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/",
+        "why": "Massive healthcare data breach affecting 14.5M individuals"
+      },
+      {
+        "title": "Critical Cisco Firewall Zero-Day Actively Exploited for Root Access",
+        "link": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/",
+        "why": "Actively exploited root-level flaw in widely deployed firewalls"
+      },
+      {
+        "title": "U.S. Senate Approves Ban on Cars From Chinese Automakers",
+        "link": "https://www.engadget.com/2348861/senate-approves-ban-on-cars-made-by-chinese-automakers/",
+        "why": "Major regulatory move reshaping connected vehicle market"
+      },
+      {
+        "title": "Meta Planned to Buy Bookstores and Libraries for AI Training Data",
+        "link": "https://flowingdata.com/2026/12/17/meta-planned-to-buy-up-bookstores-and-libraries-for-training-data/",
+        "why": "Reveals Meta's aggressive AI data acquisition strategy"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-16T21:01:32.535375+00:00",
     "items": [
       {
@@ -209,36 +239,6 @@
         "title": "Etherscan servers breached via ASP.NET and IIS flaws",
         "link": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
         "why": "Critical blockchain infrastructure compromised by software flaws"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-13T21:01:52.576665+00:00",
-    "items": [
-      {
-        "title": "Hackers Breach 81 US Government Servers Using AI",
-        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMUJYU21CYkI3Vk5wcUkwbjZGNU94cGNuU1U2Y3hYeWtoZVNBUkJSeEFHYVZFSmp2dEwxNkxKUjc2cjJxZnp2MGNvNWRYMlhVbnREQXZsSFpXV0g4TVBVWWpsSlJkTThqRUtia3hzN1A1RFdId2lGSERQR1R6NENKUzZNdzc0bE1BU1FWQVBxYTFUZw?oc=5",
-        "why": "AI-powered cyberattack on US government infrastructure"
-      },
-      {
-        "title": "SpaceX and Blue Origin Tap Supercooled LNG for Rocket Fuel",
-        "link": "https://gcaptain.com/spacex-blue-origin-are-tapping-supercooled-lng-for-rocket-fuel/",
-        "why": "Major shift in aerospace fuel supply chain"
-      },
-      {
-        "title": "Cloudflare Withdraws 1.1.1.1 DNS From Belgium Over Court Order",
-        "link": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
-        "why": "Regulatory pressure forces DNS infrastructure withdrawal"
-      },
-      {
-        "title": "Meta Launches Muse Charm Pocket AI Assistant With 5G",
-        "link": "https://www.cnx-software.com/2026/12/13/meta-muse-charm-a-snapdragon-wear-elite-powered-pocket-ai-assistant-with-5g-redcap-cellular-connectivity/",
-        "why": "New Meta hardware entering wearable AI market"
-      },
-      {
-        "title": "Lockheed Martin Demonstrates Voice-Controlled 30-Drone Swarm",
-        "link": "https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/",
-        "why": "Single operator controlling massive drone swarm via voice"
       }
     ]
   }
