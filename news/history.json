@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-18T11:01:04.647556+00:00",
+    "items": [
+      {
+        "title": "1Password Breached via Fake Job Interview, Customer Data Stolen",
+        "link": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+        "why": "Password manager breached \u2014 trust crisis for security tools"
+      },
+      {
+        "title": "Block Fined Nearly $1 Billion Over Cash App Money Laundering",
+        "link": "https://www.engadget.com/2350156/block-fined-1-billion-cash-app-fast-lane-for-dirty-money/",
+        "why": "Major DOJ regulatory action against leading fintech company"
+      },
+      {
+        "title": "Deloitte Breach Exposes Payroll Data of 390,000 Employees",
+        "link": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
+        "why": "Big Four accounting firm hit by major data breach"
+      },
+      {
+        "title": "OpenAI GPT-6.3 Astra Turned Into Surveillance Machine",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+        "why": "Latest OpenAI model weaponized for PINs, lip-reading surveillance"
+      },
+      {
+        "title": "SpaceX Starship Flight 16 Targets Historic Orbital Refueling",
+        "link": "https://newatlas.com/space-systems/spacex-space-launch-firsts/",
+        "summary": "SpaceX Starship Flight 16 scheduled for Dec 20, pending FAA approval, could mark first orbital refueling attempt",
+        "why": "Potential first-ever orbital refueling attempt on Dec 20"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-17T21:01:44.895634+00:00",
     "items": [
       {
