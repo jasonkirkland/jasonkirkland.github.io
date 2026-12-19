@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-19T11:01:09.972053+00:00",
+    "items": [
+      {
+        "title": "OpenAI Launches GPT-Live-1.2 With Full-Duplex Video",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5HMGFwSXJlaGdjcTh2Q01aVkR4QnhUMnRpejMwajNTdnhVeENZTUlSbEstb1pKZ2M2Vl9NX1VFNXljZHFnQ3ExWTRURmJOeXhBWkoxTXRhMmtobllzbENV?oc=5",
+        "why": "Major OpenAI product launch with real-time video AI"
+      },
+      {
+        "title": "Anthropic Expands Safeguards on AI Research",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc?oc=5",
+        "why": "Major AI safety policy shift from leading lab"
+      },
+      {
+        "title": "Quest Diagnostics Breach Exposes 2.45 Million Patients",
+        "link": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+        "why": "Massive healthcare data breach affecting millions"
+      },
+      {
+        "title": "Meta Will Use Muse AI Chats to Personalize Ads",
+        "link": "https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/",
+        "why": "Meta monetizes AI conversations for ad targeting"
+      },
+      {
+        "title": "FTC and DOJ Target Reverse Acquihires for Antitrust Review",
+        "link": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+        "why": "New antitrust scrutiny on tech talent acquisitions"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-18T21:01:49.523286+00:00",
     "items": [
       {
