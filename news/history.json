@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-19T21:01:48.179450+00:00",
+    "items": [
+      {
+        "title": "Konami Breach Exposes 2.24 Million Accounts Back to 2003",
+        "link": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+        "why": "Massive gaming data breach spanning two decades"
+      },
+      {
+        "title": "Malware Pushed via Fake Fixes in AI Coding Tool GitHub Issues",
+        "link": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+        "why": "Attackers exploit OpenAI Codex and Claude Code users"
+      },
+      {
+        "title": "AI-Enabled Hacks Overwhelm Cybersecurity Firms Worldwide",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcV80T3Y5NXZfTWczZF9vZXFjYzRUc29JLWZtZEZsUEZoS2hMUHVoR3c5alg5WnNaWDE3eE05d2Jfd2p0MGo0WkdfVDB0SkwtaVdjMXN2akQ0ajFxaXNnUG9CNWxieG1wcF9XYU1Scml5ZWlQSXMteGM3ek9CM1dCUnJDVktpRzlHdXlSSkFpeWNHblV0blYtcHBjZmhDUQ?oc=5",
+        "why": "AI-driven attacks reshape the cybersecurity threat landscape"
+      },
+      {
+        "title": "Rogue Chinese Hacking Tool Hits 81 US Government Services",
+        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORVRzTUY3NjEyeUJJR0pkdjExbWFsWURINHp5dllDVHFLUTJET3JWNkVYeFdZVWtsMVc3UmJZdnBmQUZtaFFJaGM1UTdyQ3h5V01vdktmNDNXVVZqZzI5ellxZmhlcXVwQnliZWhraThFb3F3dUxQNFI5emVkdnRUNER4SXg4UHdkT2VuWXM2eU4ydWxKSWZNbGxabGlabzNRYXh6REdVLTNHX0pKN1ppY3lCY9IBuwFBVV95cUxQUDROT2s5b1R2NjhoazRCcVBRdjJ1ZkFHV09zSjJqSmpfX1g5Q25fY3Fqd010cnM0TDA0ZW50QWNyZEY5WTVabFJIQmd2bnVKZUl1azRpM2VibEJIdGd1SWdkVWZUaWVHUTVCQW5mNGVFemh3WXBuV2lnOTFqUWNXaVk5RFJlZWxEbV9vTGlkTTJpWmFCWEdqYllUeDcxcGFFQmVkT25FX09aYUVITlpFS3FzUTE0MnhBLW1N?oc=5",
+        "why": "Major cyberattack on US government infrastructure"
+      },
+      {
+        "title": "SF Hunger Strike Over AI Safety Standards Ends",
+        "link": "https://www.theguardian.com/us-news/2026/dec/19/san-francisco-hunger-striker-anthropic",
+        "why": "Four-week protest targeting Anthropic AI safety practices"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-19T11:01:09.972053+00:00",
     "items": [
       {
@@ -147,66 +177,6 @@
         "title": "Meta Planned to Buy Bookstores and Libraries for AI Training Data",
         "link": "https://flowingdata.com/2026/12/17/meta-planned-to-buy-up-bookstores-and-libraries-for-training-data/",
         "why": "Reveals Meta's aggressive AI data acquisition strategy"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-16T21:01:32.535375+00:00",
-    "items": [
-      {
-        "title": "Google Pays $1B FTC Settlement, Will Offer AI-Free Search",
-        "link": "https://www.howtogeek.com/google-agrees-to-pay-1-billion-to-settle-ftc-case-offer-ai-free-search/",
-        "why": "Landmark antitrust fine forces AI-free search option"
-      },
-      {
-        "title": "Google Unveils Gemini Live 1 and Duplex 1 Conversational AI",
-        "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-        "why": "Google next-gen real-time conversational AI models launch"
-      },
-      {
-        "title": "New York Attorney General Launches Investigation Into Nvidia",
-        "link": "https://www.pbs.org/newshour/politics/ap-report-new-york-attorney-general-is-investigating-nvidia",
-        "why": "Major legal escalation amid chip export scrutiny"
-      },
-      {
-        "title": "Cisco Warns of CVSS 10.0 Firewall Flaw Actively Exploited",
-        "link": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
-        "why": "Critical zero-day in enterprise firewalls under active attack"
-      },
-      {
-        "title": "Meta Planned to Scan and Destroy 20M Books for AI Training",
-        "link": "https://www.theguardian.com/technology/2026/dec/16/meta-planned-to-scan-and-destroy-books-to-train-ai-systems-documents-show",
-        "why": "Damning internal docs reveal destructive book scanning scheme"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-16T11:01:42.487647+00:00",
-    "items": [
-      {
-        "title": "Google Gemini Computer Use Goes Free on Mac",
-        "link": "https://www.engadget.com/2347493/google-gemini-computer-use-mac-app-free-users/",
-        "why": "Google opens AI desktop automation to all users"
-      },
-      {
-        "title": "Trump Ties US AI Guardrails to China at G20",
-        "link": "https://www.theguardian.com/world/2026/dec/16/trump-xi-g20-miami-ai-safety-guardrails-china",
-        "why": "Geopolitical shift in AI regulation approach"
-      },
-      {
-        "title": "Critical VMware vCenter Flaw Exploited via AI-Assisted Attack",
-        "link": "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/",
-        "why": "Actively exploited critical flaw with AI assistance"
-      },
-      {
-        "title": "24-Year-Old Oracle Database Flaw Enables Remote Commands",
-        "link": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
-        "why": "Decades-old unauthenticated command execution vulnerability"
-      },
-      {
-        "title": "MetLife Discloses Breach of Benefits Portals",
-        "link": "https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/",
-        "why": "Major insurer breach with systems taken offline"
       }
     ]
   }
