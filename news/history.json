@@ -1,5 +1,20 @@
 [
   {
+    "timestamp": "2026-12-20T11:01:06.076883+00:00",
+    "items": [
+      {
+        "title": "Mitel MiCollab: Eight Actively Exploited Flaws Flagged by CISA",
+        "link": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
+        "why": "Active exploitation of enterprise comms, urgent CISA patch mandate"
+      },
+      {
+        "title": "AI-Driven Hacking Surges 91-Fold, JPMorgan Accelerates Quantum Crypto",
+        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBjaTdtcng3OWk0TFQ1V3BKZWpCMUljclhIYUpzd3hTZXpyNHp6U3Jwd2RNQmF1LXFLUEdkbDFTZjBHeE5iNm11aTh5X0hXeVpqRjdGUlNBOTItakYyOUlEbkpmT3ljVVgxMFA0akpETDJ3UjNPZFE?oc=5",
+        "why": "Massive AI hacking surge reshapes enterprise cybersecurity priorities"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-19T21:01:48.179450+00:00",
     "items": [
       {
@@ -147,36 +162,6 @@
         "title": "Commerce Secretary Lutnick Grilled on NVIDIA Chip Exports",
         "link": "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia/",
         "why": "Senate hearing exposes China chip export enforcement gaps"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-17T11:00:57.284221+00:00",
-    "items": [
-      {
-        "title": "Hackers Breach U.S. Justice Dept Emergency Alert System via AI-Assisted Attack",
-        "link": "https://www.engadget.com/2348824/justice-department-targeted-ai-powered-cyberattack/",
-        "why": "Government breach using AI attack tools \u2014 alarming precedent"
-      },
-      {
-        "title": "Abbott Data Breach Impacts 14.5 Million People",
-        "link": "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/",
-        "why": "Massive healthcare data breach affecting 14.5M individuals"
-      },
-      {
-        "title": "Critical Cisco Firewall Zero-Day Actively Exploited for Root Access",
-        "link": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/",
-        "why": "Actively exploited root-level flaw in widely deployed firewalls"
-      },
-      {
-        "title": "U.S. Senate Approves Ban on Cars From Chinese Automakers",
-        "link": "https://www.engadget.com/2348861/senate-approves-ban-on-cars-made-by-chinese-automakers/",
-        "why": "Major regulatory move reshaping connected vehicle market"
-      },
-      {
-        "title": "Meta Planned to Buy Bookstores and Libraries for AI Training Data",
-        "link": "https://flowingdata.com/2026/12/17/meta-planned-to-buy-up-bookstores-and-libraries-for-training-data/",
-        "why": "Reveals Meta's aggressive AI data acquisition strategy"
       }
     ]
   }
