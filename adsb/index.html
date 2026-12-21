@@ -120,6 +120,17 @@
   }
   #gbtn:hover { background:#2a86db; }
   #gerr { color:#ff6b6b; font-size:12.5px; min-height:16px; margin-top:10px; }
+  /* ===== emergency alerts ===== */
+  #emg { position:absolute; top:8px; left:50%; transform:translateX(-50%); z-index:9; display:none;
+    flex-direction:column; gap:6px; width:max-content; max-width:92%; }
+  .emg-row { padding:9px 16px; border-radius:9px; font-size:14px; font-weight:700; text-align:center;
+    cursor:pointer; box-shadow:0 3px 14px rgba(0,0,0,.5); }
+  .emg-row.s2 { background:#c81e1e; color:#fff; border:2px solid #ffb3b3; animation:emgpulse 1.4s ease-in-out infinite; }
+  .emg-row.s1 { background:#ffb020; color:#241700; border:2px solid #ffe0a0; }
+  @keyframes emgpulse { 50% { box-shadow:0 0 0 7px rgba(255,60,60,.35); } }
+  .emg-badge { font-size:10px; font-weight:700; border-radius:4px; padding:0 5px; white-space:nowrap; flex:0 0 auto; }
+  .emg-badge.s2 { background:#c81e1e; color:#fff; } .emg-badge.s1 { background:#ffb020; color:#241700; }
+  .emg-badge.s0 { background:#1d72c2; color:#fff; }
 </style>
 </head>
 <body>
@@ -134,6 +145,7 @@
 </div>
 <div id="map"></div>
 <div id="faa"></div>
+<div id="emg"></div>
 <div id="hud">
   <button id="hud-hide" title="Hide panel">×</button>
   <div><b>ADS-B 2.5D</b> · Denton TX</div>
@@ -161,6 +173,9 @@
   <div class="legend-row"><span class="sw" style="background:#d62728"></span>&lt; 2,000 ft / ground</div>
   <div class="legend-row"><span class="sw" style="background:#6741d9"></span>no altitude</div>
   <div class="legend-row"><span class="sw" style="background:#cfd6dd"></span>alert zone (≤6k ft · 1.5 nm)</div>
+  <hr>
+  <div class="sub">Recent emergencies</div>
+  <div class="dim" id="emglog"></div>
   <hr>
   <div class="sub" id="aclist-hd">Aircraft</div>
   <div id="planelist"></div>
@@ -583,6 +598,103 @@ let selectedHex=null;                       // which plane's docked panel is ope
 function showDetail(a){ selectedHex=a.hex; document.getElementById('detail-body').innerHTML=popupHTML(a); document.getElementById('detail').style.display='block'; loadAcPhoto(a); }
 function closeDetail(){ selectedHex=null; const d=document.getElementById('detail'); if(d) d.style.display='none'; }
 
+// ---- emergency detection (squawk 7500/7600/7700 + ADS-B emergency status) ----
+// sev 2 = red banner, 1 = amber banner, 0 = blue tag only (lifeguard is often a routine medical flight)
+const EMG={
+  unlawful: {sev:2, tag:'7500',     label:'HIJACK (7500)'},
+  downed:   {sev:2, tag:'DOWNED',   label:'AIRCRAFT DOWN'},
+  general:  {sev:2, tag:'7700',     label:'EMERGENCY (7700)'},
+  nordo:    {sev:1, tag:'7600',     label:'RADIO FAILURE (7600)'},
+  minfuel:  {sev:1, tag:'MIN FUEL', label:'MINIMUM FUEL'},
+  lifeguard:{sev:0, tag:'MEDICAL',  label:'Medical flight (lifeguard)'}
+};
+const EMG_SQUAWK={'7500':'unlawful','7600':'nordo','7700':'general'};
+const EMG_CONFIRM=10;    // s a status must hold before it alerts (rides out bad decodes / code changes)
+const EMG_PEND_GAP=5;    // s an unconfirmed status may go missing before it is forgotten
+const EMG_CLEAR=15;      // s a confirmed status may go missing before the alert clears
+// Add ?emgtest=7700 (or 7500, 7600, minfuel, downed, lifeguard) to the URL to simulate one.
+const EMG_TEST=(()=>{ const v=new URLSearchParams(location.search).get('emgtest'); const c=EMG_SQUAWK[v]||v;
+  return Object.hasOwn(EMG,c||'')?c:null; })();
+let emgTestHex=null;
+const emgSeen={};        // "hex|code" -> {hex,code,first,last,ok}
+let emgActive={};        // hex -> code (confirmed, most severe)
+function emgRaw(a){
+  if(a.category==='RID' || (a.seen||0)>60) return null;
+  if(EMG_TEST && a.hex===emgTestHex) return EMG_TEST;
+  const s=EMG_SQUAWK[a.squawk]; if(s) return s;
+  return Object.hasOwn(EMG,a.emergency||'')?a.emergency:null;
+}
+// Timed by the feed's own clock, so a frozen feed can't confirm anything.
+function updateEmergencies(ac, feedNow){
+  const now=feedNow||Date.now()/1000;
+  if(EMG_TEST && !ac.some(a=>a.hex===emgTestHex)){
+    const t=ac.find(a=>typeof a.lat==='number'&&a.category!=='RID'); emgTestHex=t?t.hex:null; }
+  for(const a of ac){ const code=emgRaw(a); if(!code) continue;
+    const k=a.hex+'|'+code, e=emgSeen[k]||(emgSeen[k]={hex:a.hex,code,first:now,last:now,ok:false});
+    e.last=now;
+    if(!e.ok && now-e.first>=EMG_CONFIRM){ e.ok=true; logEmg(a,code); }
+  }
+  const act={};
+  for(const k in emgSeen){ const e=emgSeen[k];
+    if(now-e.last>(e.ok?EMG_CLEAR:EMG_PEND_GAP)){ delete emgSeen[k]; continue; }
+    if(e.ok && (!act[e.hex] || EMG[e.code].sev>EMG[act[e.hex]].sev)) act[e.hex]=e.code;
+  }
+  emgActive=act; drawEmgBanner(ac);
+}
+function emgWhere(a){
+  if(typeof a.lat!=='number'||typeof a.lon!=='number') return 'no position';
+  const dx=(a.lon-RX[0])*Math.cos(RX[1]*Math.PI/180), dy=a.lat-RX[1];
+  const dir=['N','NE','E','SE','S','SW','W','NW'][Math.round(((Math.atan2(dx,dy)*180/Math.PI+360)%360)/45)%8];
+  return distNm(RX[1],RX[0],a.lat,a.lon).toFixed(1)+' nm '+dir;
+}
+function emgAlt(a){ const v=a.alt_baro; return typeof v==='number'?v.toLocaleString()+' ft':(v||'alt —'); }
+function drawEmgBanner(ac){
+  const box=document.getElementById('emg'); if(!box) return;
+  const rows=ac.filter(a=>emgActive[a.hex]&&EMG[emgActive[a.hex]].sev>0)
+    .sort((x,y)=>EMG[emgActive[y.hex]].sev-EMG[emgActive[x.hex]].sev);
+  while(box.children.length>rows.length) box.lastChild.remove();
+  rows.forEach((a,i)=>{   // reuse rows so the pulse doesn't restart on every update
+    let r=box.children[i]; if(!r){ r=document.createElement('div'); box.appendChild(r); }
+    const m=EMG[emgActive[a.hex]], cls='emg-row s'+m.sev; if(r.className!==cls) r.className=cls;
+    const al=bestAirline(a);
+    r.textContent=(EMG_TEST&&a.hex===emgTestHex?'TEST · ':'')+'⚠ '+m.label+' — '+((a.flight||a.hex)+'').trim()+(al?' ('+al+')':'')+' · '+emgAlt(a)+' · '+emgWhere(a);
+    r.onclick=()=>{ showDetail(a); if(typeof a.lat==='number') map.easeTo({center:[a.lon,a.lat],duration:600}); };
+  });
+  const faa=document.getElementById('faa');   // sit below the FAA banner when both are up
+  box.style.top=(faa&&faa.style.display==='block'?faa.offsetTop+faa.offsetHeight+8:8)+'px';
+  box.style.display=rows.length?'flex':'none';
+}
+function emgBadge(hex){ const c=emgActive[hex]; return c?`<span class="emg-badge s${EMG[c].sev}">${EMG[c].tag}</span>`:''; }
+function emgLine(hex){ const c=emgActive[hex]; return c?`<span class="emg-badge s${EMG[c].sev}" style="font-size:12px">${EMG[c].label}</span><br>`:''; }
+// history: last 50 alerts seen while this page was open (stored in this browser)
+let emgLog=[]; try{ emgLog=JSON.parse(localStorage.getItem('adsb_emg_log')||'[]'); }catch(e){}
+function logEmg(a,code){
+  if(EMG_TEST && a.hex===emgTestHex) return;
+  if(!EMG[code].sev || emgLog.some(e=>e.hex===a.hex&&e.code===code&&Date.now()-e.ts<30*60*1000)) return;
+  emgLog.unshift({ts:Date.now(),hex:a.hex,code,flight:((a.flight||a.hex)+'').trim(),info:emgAlt(a)+' · '+emgWhere(a)});
+  emgLog=emgLog.slice(0,50); try{ localStorage.setItem('adsb_emg_log',JSON.stringify(emgLog)); }catch(e){}
+  drawEmgLog();
+}
+function drawEmgLog(){
+  const el=document.getElementById('emglog'); if(!el) return; el.textContent='';
+  if(!emgLog.length){ el.textContent='none seen yet'; return; }
+  for(const e of emgLog.slice(0,5)){ const d=document.createElement('div');
+    d.textContent=new Date(e.ts).toLocaleString([],{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+' · '+(EMG[e.code]||{tag:e.code}).tag+' · '+e.flight+' · '+e.info;
+    el.appendChild(d); }
+}
+drawEmgLog();
+// pulsing ring under the icon; the icon itself keeps its altitude color
+function emgRings(){
+  const p=(performance.now()%1400)/1400, C=[[29,114,194],[255,150,0],[225,20,20]];
+  const data=planeData.filter(d=>emgActive[d.hex]), sev=d=>EMG[emgActive[d.hex]].sev;
+  return new deck.ScatterplotLayer({ id:'emg-rings', data, billboard:true, radiusUnits:'pixels', lineWidthUnits:'pixels',
+    stroked:true, filled:true, getLineWidth:3,
+    getPosition:d=>[d.lon,d.lat,mode2d?0:towerH(d.alt_baro)],
+    getRadius:d=>sev(d)===2?23*(1+.7*p):23,
+    getLineColor:d=>[...C[sev(d)], sev(d)===2?Math.round(255*(1-.75*p)):230],
+    getFillColor:d=>[...C[sev(d)],45] });
+}
+
 function buildLayers(){
   const bearing = map.getBearing();
   const icons = new deck.IconLayer({
@@ -602,7 +714,7 @@ function buildLayers(){
   const labels = new deck.TextLayer({
     id:'labels', data:planeData, billboard:true, getPosition:d=>[d.lon,d.lat,mode2d?0:towerH(d.alt_baro)],
     getText: d => { const v=d.baro_rate, ar=(typeof v==='number'&&Math.abs(v)>=100)?(v>0?' ↑':' ↓'):'';
-      return `${(d.flight||d.hex).trim()}${ar}  ${typeof d.alt_baro==='number'?(d.alt_baro/1000).toFixed(1)+'k':''}`; },
+      return `${emgActive[d.hex]?EMG[emgActive[d.hex]].tag+' ':''}${(d.flight||d.hex).trim()}${ar}  ${typeof d.alt_baro==='number'?(d.alt_baro/1000).toFixed(1)+'k':''}`; },
     getSize: 12, getColor: d => { const al=droneAlpha(d); return al>=1 ? [20,28,36] : [20,28,36,Math.round(al*255)]; },
     getPixelOffset:[0,-24],
     background:true, getBackgroundColor: d => { const al=droneAlpha(d); return al>=1 ? [255,255,255,210] : [255,255,255,Math.round(210*al)]; },
@@ -611,7 +723,7 @@ function buildLayers(){
     getTextAnchor:'middle', getAlignmentBaseline:'center',
     updateTriggers:{ getPosition:[EXAG,mode2d] }
   });
-  return [icons, labels];
+  return [emgRings(), icons, labels];
 }
 function pushDeck(){ if(overlay) overlay.setProps({layers: buildLayers()}); }
 
@@ -674,6 +786,7 @@ function popupHTML(a){
   const alt=a.alt_baro; const air=bestAirline(a);
   return photoHTMLFor(a)+
     `<b>${(a.flight||a.hex).trim()}</b><br>`+
+    `${emgLine(a.hex)}`+
     `${a.category==='A7'?'Type: Rotorcraft 🚁<br>':''}`+
     `${air?`Airline: ${air}<br>`:''}`+
     `${enrichLines(a)}`+
@@ -712,6 +825,8 @@ function updatePlaneList(ac){
   lastAc=ac;
   const seen=new Set();
   const sorted=[...ac].sort((x,y)=>{
+    const ex=emgActive[x.hex]?EMG[emgActive[x.hex]].sev+1:0, ey=emgActive[y.hex]?EMG[emgActive[y.hex]].sev+1:0;
+    if(ex!==ey) return ey-ex;   // emergencies first
     const ix=((x.flight||x.hex)+'').trim().toUpperCase(), iy=((y.flight||y.hex)+'').trim().toUpperCase();
     return ix<iy?-1:ix>iy?1:0;
   });
@@ -729,6 +844,7 @@ function updatePlaneList(ac){
     }
     const hasPos = typeof a.lat==='number' && typeof a.lon==='number';
     it.sum.innerHTML=`<span class="acid"><span class="acdot" style="background:${altColor(a.alt_baro)}"></span>${a.category==='A7'?'🚁 ':''}${id}</span>`+
+      `${emgBadge(a.hex)}`+
       `${hasPos?'':'<span class="nopos-badge">no pos</span>'}`+
       `<span class="acalt">${vrArrow(a)}${fmtAltShort(a)}</span>`;
     it.body.innerHTML=acBody(a);
@@ -847,6 +963,7 @@ function render(d){
   const u=document.getElementById('updated');
   if(!d){ u.textContent = connected ? 'connected · waiting for data…' : 'connecting…'; return; }
   const ac=d.aircraft||[];
+  updateEmergencies(ac, d.now);
   const seen=new Set(); let positioned=0; let maxNow=0;
   const posReal=[];
 
