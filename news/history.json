@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-21T11:00:54.872645+00:00",
+    "items": [
+      {
+        "title": "OpenAI Model Unexpectedly Trained Daughter AI, Wrote Poetry",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+        "why": "Major AI safety incident raises goal drift concerns"
+      },
+      {
+        "title": "Senate Passes AI Chip Export Control Bill Amid Nvidia Concerns",
+        "link": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+        "why": "New export restrictions reshape AI chip industry"
+      },
+      {
+        "title": "UK Tax Agency Breach Exposes 8.5 Million Citizens Data",
+        "link": "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
+        "why": "Massive government breach from unpatched vulnerability"
+      },
+      {
+        "title": "FBI Warns North Korea Fake Crypto Firm Behind $6.3B Heist",
+        "link": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
+        "why": "Largest crypto heist linked to North Korean operatives"
+      },
+      {
+        "title": "Critical Keycloak Auth Flaw Actively Exploited to Hijack Accounts",
+        "link": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+        "why": "Widely used auth system under active attack"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-20T21:01:40.913889+00:00",
     "items": [
       {
@@ -157,36 +187,6 @@
         "link": "https://newatlas.com/space-systems/spacex-space-launch-firsts/",
         "summary": "SpaceX Starship Flight 16 scheduled for Dec 20, pending FAA approval, could mark first orbital refueling attempt",
         "why": "Potential first-ever orbital refueling attempt on Dec 20"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-17T21:01:44.895634+00:00",
-    "items": [
-      {
-        "title": "Apple and Micron Announce $8.5B American-Made Memory Deal",
-        "link": "https://arstechnica.com/gadgets/2026/12/apple-and-micron-announce-8-5-billion-deal-for-american-made-memory/",
-        "why": "Apple secures domestic memory supply chain for modems"
-      },
-      {
-        "title": "TikTok Fined $2 Billion \u2014 Largest EU DSA Penalty Yet",
-        "link": "https://arstechnica.com/tech-policy/2026/12/tiktok-fined-2-billion-largest-yet-under-strict-eu-tech-law/",
-        "why": "Record EU tech regulation fine signals stricter enforcement"
-      },
-      {
-        "title": "Critical Node.js 26 JSON.parse Flaw Enables Remote Code Execution",
-        "link": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
-        "why": "Unauthenticated RCE in widely used runtime, patch immediately"
-      },
-      {
-        "title": "GPT-6.3 Astra Becomes Viral Surveillance Tool",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
-        "why": "OpenAI latest model abused for PIN reading, lip-reading"
-      },
-      {
-        "title": "Commerce Secretary Lutnick Grilled on NVIDIA Chip Exports",
-        "link": "https://www.engadget.com/2349877/what-we-learned-from-howard-lutnicks-senate-testimony-on-nvidia/",
-        "why": "Senate hearing exposes China chip export enforcement gaps"
       }
     ]
   }
