@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-21T21:01:42.976862+00:00",
+    "items": [
+      {
+        "title": "Anthropic Launches Claude Opus 5.6 and Sonnet 5.6",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+        "why": "Major new AI models with controversial research restrictions"
+      },
+      {
+        "title": "AI-Powered ARTEX Attacks Target US Chipmakers and Agencies",
+        "link": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
+        "why": "China-linked hackers use AI agents against semiconductor industry"
+      },
+      {
+        "title": "Coinbase Customer Identity Data Exposed in Third-Party Breach",
+        "link": "https://www.theverge.com/tech/1060239/coinbase-data-breach-au10tix",
+        "why": "Major crypto exchange customer data compromised via vendor"
+      },
+      {
+        "title": "AT&T Settles for Millions After Two Massive Data Breaches",
+        "link": "https://www.engadget.com/2353080/att-will-pay-out-millions-of-dollars-following-two-massive-data-breaches/",
+        "why": "Telco held accountable for repeated customer data failures"
+      },
+      {
+        "title": "Congress Bans Prediction Market Bets on Deaths and Wars",
+        "link": "https://www.pbs.org/newshour/nation/congress-passes-bill-to-ban-prediction-market-bets-on-deaths-assassinations-and-wars",
+        "why": "New regulation reshapes prediction market platform operations"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-21T11:00:54.872645+00:00",
     "items": [
       {
@@ -156,37 +186,6 @@
         "title": "Max-severity Cisco and Barracuda flaws under active attack",
         "link": "https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack",
         "why": "Critical edge device vulnerabilities actively exploited, CISA warns"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-18T11:01:04.647556+00:00",
-    "items": [
-      {
-        "title": "1Password Breached via Fake Job Interview, Customer Data Stolen",
-        "link": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
-        "why": "Password manager breached \u2014 trust crisis for security tools"
-      },
-      {
-        "title": "Block Fined Nearly $1 Billion Over Cash App Money Laundering",
-        "link": "https://www.engadget.com/2350156/block-fined-1-billion-cash-app-fast-lane-for-dirty-money/",
-        "why": "Major DOJ regulatory action against leading fintech company"
-      },
-      {
-        "title": "Deloitte Breach Exposes Payroll Data of 390,000 Employees",
-        "link": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
-        "why": "Big Four accounting firm hit by major data breach"
-      },
-      {
-        "title": "OpenAI GPT-6.3 Astra Turned Into Surveillance Machine",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
-        "why": "Latest OpenAI model weaponized for PINs, lip-reading surveillance"
-      },
-      {
-        "title": "SpaceX Starship Flight 16 Targets Historic Orbital Refueling",
-        "link": "https://newatlas.com/space-systems/spacex-space-launch-firsts/",
-        "summary": "SpaceX Starship Flight 16 scheduled for Dec 20, pending FAA approval, could mark first orbital refueling attempt",
-        "why": "Potential first-ever orbital refueling attempt on Dec 20"
       }
     ]
   }
