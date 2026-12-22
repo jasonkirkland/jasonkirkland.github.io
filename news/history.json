@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-22T21:01:41.024201+00:00",
+    "items": [
+      {
+        "title": "Google DeepMind Details Gemini Return to Frontier Performance",
+        "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+        "why": "Google explains how Gemini reclaimed frontier AI capabilities"
+      },
+      {
+        "title": "FTC and 13 States Sue Roblox Over Child Safety Deception",
+        "link": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit",
+        "why": "Major regulatory action targets Roblox over child safety"
+      },
+      {
+        "title": "8-Year-Old Linux Kernel Flaw Grants Attackers Root Access",
+        "link": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
+        "why": "Critical privilege escalation bug affects Linux servers worldwide"
+      },
+      {
+        "title": "Zero-Click RCE Chain Enables Takeover via Google Messages",
+        "link": "https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages",
+        "why": "No-interaction remote takeover discovered in Google Messages"
+      },
+      {
+        "title": "W3C Breached via HTML Validator Flaw, All Passwords Reset",
+        "link": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+        "why": "Web standards body compromised through critical validator bug"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-22T11:01:04.160187+00:00",
     "items": [
       {
@@ -156,36 +186,6 @@
         "title": "SF Hunger Strike Over AI Safety Standards Ends",
         "link": "https://www.theguardian.com/us-news/2026/dec/19/san-francisco-hunger-striker-anthropic",
         "why": "Four-week protest targeting Anthropic AI safety practices"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-19T11:01:09.972053+00:00",
-    "items": [
-      {
-        "title": "OpenAI Launches GPT-Live-1.2 With Full-Duplex Video",
-        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5HMGFwSXJlaGdjcTh2Q01aVkR4QnhUMnRpejMwajNTdnhVeENZTUlSbEstb1pKZ2M2Vl9NX1VFNXljZHFnQ3ExWTRURmJOeXhBWkoxTXRhMmtobllzbENV?oc=5",
-        "why": "Major OpenAI product launch with real-time video AI"
-      },
-      {
-        "title": "Anthropic Expands Safeguards on AI Research",
-        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBRdXF0N3dOZHpkY3RzWUJxaUVTdVlTVXZXMTQ2Smt4UlVaZ0VkeXQ3LVZZeFVVTHZRRXk4OGNKM2xKSDk1MUxEQ1hCU1ZWVkZHR1ZkcUo0ZW55QWUyU0VfbUN1OXdVT09MXzVXUi1NREc?oc=5",
-        "why": "Major AI safety policy shift from leading lab"
-      },
-      {
-        "title": "Quest Diagnostics Breach Exposes 2.45 Million Patients",
-        "link": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-        "why": "Massive healthcare data breach affecting millions"
-      },
-      {
-        "title": "Meta Will Use Muse AI Chats to Personalize Ads",
-        "link": "https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/",
-        "why": "Meta monetizes AI conversations for ad targeting"
-      },
-      {
-        "title": "FTC and DOJ Target Reverse Acquihires for Antitrust Review",
-        "link": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
-        "why": "New antitrust scrutiny on tech talent acquisitions"
       }
     ]
   }
