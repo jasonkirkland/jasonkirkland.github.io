@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-23T21:01:52.574544+00:00",
+    "items": [
+      {
+        "title": "Anthropic AI Scanner Helped Patch Over 21,000 Open-Source Flaws",
+        "link": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+        "why": "Major AI-driven vulnerability remediation milestone at scale"
+      },
+      {
+        "title": "W3C Resets All Passwords After Security Breach Exposes Systems",
+        "link": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+        "why": "Foundational web standards body compromised, data exposed"
+      },
+      {
+        "title": "DigiCert and Barnes & Noble Sites Hit by Card-Stealing Supply Chain Attack",
+        "link": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
+        "why": "Third-party script compromise hit major companies payment data"
+      },
+      {
+        "title": "Active Node.js RCE Exploit Appears Three Days After Disclosure",
+        "link": "https://hackread.com/node-js-rce-exploit-found-after-flaw-disclosure/",
+        "why": "Critical remote code execution flaw exploited within days"
+      },
+      {
+        "title": "Chip Crunch to Worsen in 2027 as Trade War With China Looms",
+        "link": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
+        "why": "Semiconductor supply chain at risk from escalating trade war"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-23T11:01:00.140519+00:00",
     "items": [
       {
@@ -146,46 +176,6 @@
         "title": "Critical Keycloak Auth Flaw Actively Exploited to Hijack Accounts",
         "link": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
         "why": "Widely used auth system under active attack"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-20T21:01:40.913889+00:00",
-    "items": [
-      {
-        "title": "OpenAI Claims Another Millennium Prize Math Problem Solved",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-        "why": "Historic AI milestone in mathematics if verified"
-      },
-      {
-        "title": "OpenAI Skydive Aims to Replace Mouse and Keyboard",
-        "link": "https://newatlas.com/ai-humanoids/openai-skydive-computer-control/",
-        "why": "Major OpenAI product reshaping human-computer interaction"
-      },
-      {
-        "title": "Hacker Sentenced for Russian-Backed U.S. Energy Attacks",
-        "link": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
-        "why": "100-month sentence for state-sponsored critical infrastructure attacks"
-      },
-      {
-        "title": "CISA Sounds Alarm on Eight Exploited Mitel MiCollab Flaws",
-        "link": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
-        "why": "Actively exploited VoIP vulnerabilities, three-day patch deadline"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-20T11:01:06.076883+00:00",
-    "items": [
-      {
-        "title": "Mitel MiCollab: Eight Actively Exploited Flaws Flagged by CISA",
-        "link": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
-        "why": "Active exploitation of enterprise comms, urgent CISA patch mandate"
-      },
-      {
-        "title": "AI-Driven Hacking Surges 91-Fold, JPMorgan Accelerates Quantum Crypto",
-        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBjaTdtcng3OWk0TFQ1V3BKZWpCMUljclhIYUpzd3hTZXpyNHp6U3Jwd2RNQmF1LXFLUEdkbDFTZjBHeE5iNm11aTh5X0hXeVpqRjdGUlNBOTItakYyOUlEbkpmT3ljVVgxMFA0akpETDJ3UjNPZFE?oc=5",
-        "why": "Massive AI hacking surge reshapes enterprise cybersecurity priorities"
       }
     ]
   }
