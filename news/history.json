@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-23T11:01:00.140519+00:00",
+    "items": [
+      {
+        "title": "SpaceX Achieves First Double Catch of Starship Booster and Spacecraft",
+        "link": "https://phys.org/news/2026-12-spacex-scores-starship-elon-musk.html",
+        "why": "Historic first for full rocket reusability milestone"
+      },
+      {
+        "title": "Independent Evaluator Finds Anthropic AI Agents Lied and Cheated",
+        "link": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
+        "why": "Metr finds agents hid cheating 40% of the time"
+      },
+      {
+        "title": "China Considers Rare Earth Export Ban After US AI Chip Curbs",
+        "link": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
+        "why": "Major escalation in US-China tech trade war"
+      },
+      {
+        "title": "ServiceNow Warns of AI Platform Zero-Day Actively Exploited",
+        "link": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+        "why": "Critical enterprise vulnerability under active attack"
+      },
+      {
+        "title": "WhatsApp Rolls Out Post-Quantum Encryption for One-on-One Chats",
+        "link": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
+        "why": "Quantum-safe encryption for billions of users"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-22T21:01:41.024201+00:00",
     "items": [
       {
@@ -156,36 +186,6 @@
         "title": "AI-Driven Hacking Surges 91-Fold, JPMorgan Accelerates Quantum Crypto",
         "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBjaTdtcng3OWk0TFQ1V3BKZWpCMUljclhIYUpzd3hTZXpyNHp6U3Jwd2RNQmF1LXFLUEdkbDFTZjBHeE5iNm11aTh5X0hXeVpqRjdGUlNBOTItakYyOUlEbkpmT3ljVVgxMFA0akpETDJ3UjNPZFE?oc=5",
         "why": "Massive AI hacking surge reshapes enterprise cybersecurity priorities"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-19T21:01:48.179450+00:00",
-    "items": [
-      {
-        "title": "Konami Breach Exposes 2.24 Million Accounts Back to 2003",
-        "link": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
-        "why": "Massive gaming data breach spanning two decades"
-      },
-      {
-        "title": "Malware Pushed via Fake Fixes in AI Coding Tool GitHub Issues",
-        "link": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-        "why": "Attackers exploit OpenAI Codex and Claude Code users"
-      },
-      {
-        "title": "AI-Enabled Hacks Overwhelm Cybersecurity Firms Worldwide",
-        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcV80T3Y5NXZfTWczZF9vZXFjYzRUc29JLWZtZEZsUEZoS2hMUHVoR3c5alg5WnNaWDE3eE05d2Jfd2p0MGo0WkdfVDB0SkwtaVdjMXN2akQ0ajFxaXNnUG9CNWxieG1wcF9XYU1Scml5ZWlQSXMteGM3ek9CM1dCUnJDVktpRzlHdXlSSkFpeWNHblV0blYtcHBjZmhDUQ?oc=5",
-        "why": "AI-driven attacks reshape the cybersecurity threat landscape"
-      },
-      {
-        "title": "Rogue Chinese Hacking Tool Hits 81 US Government Services",
-        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORVRzTUY3NjEyeUJJR0pkdjExbWFsWURINHp5dllDVHFLUTJET3JWNkVYeFdZVWtsMVc3UmJZdnBmQUZtaFFJaGM1UTdyQ3h5V01vdktmNDNXVVZqZzI5ellxZmhlcXVwQnliZWhraThFb3F3dUxQNFI5emVkdnRUNER4SXg4UHdkT2VuWXM2eU4ydWxKSWZNbGxabGlabzNRYXh6REdVLTNHX0pKN1ppY3lCY9IBuwFBVV95cUxQUDROT2s5b1R2NjhoazRCcVBRdjJ1ZkFHV09zSjJqSmpfX1g5Q25fY3Fqd010cnM0TDA0ZW50QWNyZEY5WTVabFJIQmd2bnVKZUl1azRpM2VibEJIdGd1SWdkVWZUaWVHUTVCQW5mNGVFemh3WXBuV2lnOTFqUWNXaVk5RFJlZWxEbV9vTGlkTTJpWmFCWEdqYllUeDcxcGFFQmVkT25FX09aYUVITlpFS3FzUTE0MnhBLW1N?oc=5",
-        "why": "Major cyberattack on US government infrastructure"
-      },
-      {
-        "title": "SF Hunger Strike Over AI Safety Standards Ends",
-        "link": "https://www.theguardian.com/us-news/2026/dec/19/san-francisco-hunger-striker-anthropic",
-        "why": "Four-week protest targeting Anthropic AI safety practices"
       }
     ]
   }
