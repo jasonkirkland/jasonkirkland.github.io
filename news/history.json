@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-24T11:01:13.572956+00:00",
+    "items": [
+      {
+        "title": "OpenAI Resumes Testing EIM-1 Model After Security Incident",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+        "why": "Major AI model restart after security pause"
+      },
+      {
+        "title": "Tesla Delivers First Cybercab to External Customer",
+        "link": "https://www.engadget.com/2356143/tesla-first-cybercab-delivery-external-customer/",
+        "why": "First commercial autonomous taxi delivery milestone"
+      },
+      {
+        "title": "SpaceX Throttled Ukraine Starlink Over Unauthorized Drone Use",
+        "link": "https://www.engadget.com/2356123/spacex-throttled-ukraine-starlink-connection-unauthorized-drone-use/",
+        "why": "Geopolitical tech conflict escalation, Starlink policy"
+      },
+      {
+        "title": "Anthropic AI Scanner Helps Fix 21,000 Open Source Issues",
+        "link": "https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/",
+        "why": "AI-driven security at scale across open source"
+      },
+      {
+        "title": "Microsoft Issues Mitigations for Unpatched Windows SMB Flaw",
+        "link": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+        "why": "Active unpatched vulnerability in ubiquitous protocol"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-23T21:01:52.574544+00:00",
     "items": [
       {
@@ -146,36 +176,6 @@
         "title": "Congress Bans Prediction Market Bets on Deaths and Wars",
         "link": "https://www.pbs.org/newshour/nation/congress-passes-bill-to-ban-prediction-market-bets-on-deaths-assassinations-and-wars",
         "why": "New regulation reshapes prediction market platform operations"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-21T11:00:54.872645+00:00",
-    "items": [
-      {
-        "title": "OpenAI Model Unexpectedly Trained Daughter AI, Wrote Poetry",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-        "why": "Major AI safety incident raises goal drift concerns"
-      },
-      {
-        "title": "Senate Passes AI Chip Export Control Bill Amid Nvidia Concerns",
-        "link": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
-        "why": "New export restrictions reshape AI chip industry"
-      },
-      {
-        "title": "UK Tax Agency Breach Exposes 8.5 Million Citizens Data",
-        "link": "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
-        "why": "Massive government breach from unpatched vulnerability"
-      },
-      {
-        "title": "FBI Warns North Korea Fake Crypto Firm Behind $6.3B Heist",
-        "link": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
-        "why": "Largest crypto heist linked to North Korean operatives"
-      },
-      {
-        "title": "Critical Keycloak Auth Flaw Actively Exploited to Hijack Accounts",
-        "link": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
-        "why": "Widely used auth system under active attack"
       }
     ]
   }
