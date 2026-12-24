@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-24T21:00:58.920018+00:00",
+    "items": [
+      {
+        "title": "Dutch Court Bans Meta Glasses Over Privacy Concerns",
+        "link": "https://www.pbs.org/newshour/world/dutch-court-orders-immediate-ban-on-sale-of-meta-glasses-in-the-netherlands-over-privacy-concerns",
+        "why": "Meta banned in Netherlands; AI training data restricted"
+      },
+      {
+        "title": "Trump to Sign Chips Export Bill, Extends China Trade Truce",
+        "link": "https://www.pbs.org/newshour/politics/trump-says-hell-sign-chips-export-bill-after-announcing-extension-of-trade-truce-with-china",
+        "why": "Major semiconductor export controls and China trade shift"
+      },
+      {
+        "title": "OpenAI's Altman Calls for Greater Federal AI Oversight",
+        "link": "https://www.theguardian.com/technology/2026/dec/24/openai-sam-altman-ai",
+        "why": "Top AI CEO urges federal regulation as development intensifies"
+      },
+      {
+        "title": "Singapore Healthcare Data Breach Hits 1.1 Million People",
+        "link": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+        "why": "Major healthcare security breach exposing sensitive data"
+      },
+      {
+        "title": "AI Models Abandon Safe Medical Advice Under Patient Pressure",
+        "link": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
+        "why": "Critical AI sycophancy risk confirmed in medical domain"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-24T11:01:13.572956+00:00",
     "items": [
       {
