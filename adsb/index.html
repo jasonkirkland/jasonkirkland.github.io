@@ -422,13 +422,35 @@ function airlineName(flight){
   return AIRLINES[m[1]] || m[1];            // known code -> name, else show the code
 }
 
+// ---- localStorage quota guard ----
+// The client caches below (enrichment + photos) grow unbounded as more aircraft are
+// seen over time, and eventually fill localStorage (~5MB). A full store makes EVERY
+// setItem throw QuotaExceededError — including Firebase's own tiny internal writes,
+// which surfaced as "firebase:previous_websocket_failure ... exceeded the quota".
+// So we cap each cache and, on overflow, evict the oldest entries and retry.
+const CACHE_CAPS={adsb_enr_ac2:4000, adsb_enr_rt2:4000, adsb_photos_v1:3000, adsb_type_photos_v1:2000};
+function lsSave(key,obj,cap){
+  // proactive trim to cap (evict oldest by ts where present)
+  const trim=(frac)=>{ const ks=Object.keys(obj);
+    const over=frac?Math.max(1,Math.ceil(ks.length*frac)):(ks.length-cap);
+    if(over<=0) return false;
+    ks.sort((a,b)=>((obj[a]&&obj[a].ts)||0)-((obj[b]&&obj[b].ts)||0));
+    for(let i=0;i<over && i<ks.length;i++) delete obj[ks[i]];
+    return true; };
+  trim(0);
+  for(let attempt=0;attempt<8;attempt++){
+    try{ localStorage.setItem(key,JSON.stringify(obj)); return; }
+    catch(e){ if(!trim(0.2)) return; }   // quota hit: drop ~20% and retry; give up if empty
+  }
+}
+
 // ---- live enrichment via adsbdb.com (client-side, cached; CORS-enabled, no key) ----
 let acCache={}, rtCache={};
 try{ acCache=JSON.parse(localStorage.getItem('adsb_enr_ac2')||'{}'); }catch(e){}
 try{ rtCache=JSON.parse(localStorage.getItem('adsb_enr_rt2')||'{}'); }catch(e){}
 const RT_TTL=12*3600*1000, NEG_TTL=6*3600*1000;   // routes ~12h; retry unknowns after 6h
 const enrQ=[], enrIn=new Set(); let enrBusy=false, lastAc=[];
-function saveEnr(){ try{ localStorage.setItem('adsb_enr_ac2',JSON.stringify(acCache)); localStorage.setItem('adsb_enr_rt2',JSON.stringify(rtCache)); }catch(e){} }
+function saveEnr(){ lsSave('adsb_enr_ac2',acCache,CACHE_CAPS.adsb_enr_ac2); lsSave('adsb_enr_rt2',rtCache,CACHE_CAPS.adsb_enr_rt2); }
 function acData(hex){ const e=acCache[hex]; return (e&&!e.unknown)?e:null; }
 function rtData(cs){ const e=rtCache[cs]; return (e&&!e.unknown)?e:null; }
 function bestAirline(a){ const cs=((a.flight||'')+'').trim().toUpperCase(); const r=rtData(cs), c=acData(a.hex);
@@ -480,7 +502,7 @@ async function pumpEnr(){
 // adsbdb enrichment. planespotters API is CORS-enabled (Access-Control-Allow-Origin: *).
 let photoCache={};
 try{ photoCache=JSON.parse(localStorage.getItem('adsb_photos_v1')||'{}'); }catch(e){}
-function savePhotos(){ try{ localStorage.setItem('adsb_photos_v1',JSON.stringify(photoCache)); }catch(e){} }
+function savePhotos(){ lsSave('adsb_photos_v1',photoCache,CACHE_CAPS.adsb_photos_v1); }
 
 // ---- category-based fallback images (Wikimedia Commons, CC-licensed) ----
 // When we can't identify the specific aircraft, show a generic stock image
@@ -499,7 +521,7 @@ const CAT_FALLBACK={
 // "manufacturer type" and caches the first result by ICAO type code.
 let typePhotoCache={};
 try{ typePhotoCache=JSON.parse(localStorage.getItem('adsb_type_photos_v1')||'{}'); }catch(e){}
-function saveTypePhotos(){ try{ localStorage.setItem('adsb_type_photos_v1',JSON.stringify(typePhotoCache)); }catch(e){} }
+function saveTypePhotos(){ lsSave('adsb_type_photos_v1',typePhotoCache,CACHE_CAPS.adsb_type_photos_v1); }
 function stripHTML(s){ return (s||'').replace(/<[^>]+>/g,'').trim(); }
 
 async function fetchTypePhoto(icao,mfr,type){
