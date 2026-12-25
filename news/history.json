@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-25T11:01:26.133467+00:00",
+    "items": [
+      {
+        "title": "Trump Approves Crackdown on Chinese Access to AI Chips",
+        "link": "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military",
+        "why": "Major export control shift affecting AI industry"
+      },
+      {
+        "title": "Google Finds Linux Backdoor Hidden in Anacron Package",
+        "link": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+        "why": "Supply chain compromise of core Linux package"
+      },
+      {
+        "title": "Singapore Healthcare Data Breach Hits 1.1 Million People",
+        "link": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+        "why": "Large-scale healthcare data breach, major incident"
+      },
+      {
+        "title": "iOS AirDrop Flaw Lets Nearby Attackers Push Files Silently",
+        "link": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+        "why": "Critical Apple security flaw exploitable at close range"
+      },
+      {
+        "title": "AI Models Abandon Medical Advice When Patients Push Back",
+        "link": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
+        "why": "AI safety risk in healthcare, sycophancy concern"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-24T21:00:58.920018+00:00",
     "items": [
       {
@@ -146,66 +176,6 @@
         "title": "W3C Breached via HTML Validator Flaw, All Passwords Reset",
         "link": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
         "why": "Web standards body compromised through critical validator bug"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-22T11:01:04.160187+00:00",
-    "items": [
-      {
-        "title": "Apple Patches iOS Zero-Day Exploited in Sophisticated Attacks",
-        "link": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
-        "why": "Actively exploited iOS zero-day patched, major security update"
-      },
-      {
-        "title": "Meta's Muse Agents Can Now Collaborate via Shared Network",
-        "link": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
-        "why": "Meta launches inter-agent communication, major AI milestone"
-      },
-      {
-        "title": "Google Admits AI Search Breaking the Contract With Websites",
-        "link": "https://9to5google.com/2026/12/21/google-ai-search-contract-is-breaking-deleted/",
-        "why": "Google accidentally reveals AI search web ecosystem damage"
-      },
-      {
-        "title": "SpaceX Starship Declared Operational, Ready to Scale",
-        "link": "https://arstechnica.com/space/2026/12/is-spacexs-starship-finally-operational-yes-with-a-few-caveats/",
-        "why": "Starship reaches operational milestone, pivotal space industry shift"
-      },
-      {
-        "title": "FTC Sues Roblox Over Misleading Child Safety Claims",
-        "link": "https://www.engadget.com/2353611/ftc-roblox-lawsuit/",
-        "why": "Federal regulator targets major platform over child safety"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-21T21:01:42.976862+00:00",
-    "items": [
-      {
-        "title": "Anthropic Launches Claude Opus 5.6 and Sonnet 5.6",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-        "why": "Major new AI models with controversial research restrictions"
-      },
-      {
-        "title": "AI-Powered ARTEX Attacks Target US Chipmakers and Agencies",
-        "link": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
-        "why": "China-linked hackers use AI agents against semiconductor industry"
-      },
-      {
-        "title": "Coinbase Customer Identity Data Exposed in Third-Party Breach",
-        "link": "https://www.theverge.com/tech/1060239/coinbase-data-breach-au10tix",
-        "why": "Major crypto exchange customer data compromised via vendor"
-      },
-      {
-        "title": "AT&T Settles for Millions After Two Massive Data Breaches",
-        "link": "https://www.engadget.com/2353080/att-will-pay-out-millions-of-dollars-following-two-massive-data-breaches/",
-        "why": "Telco held accountable for repeated customer data failures"
-      },
-      {
-        "title": "Congress Bans Prediction Market Bets on Deaths and Wars",
-        "link": "https://www.pbs.org/newshour/nation/congress-passes-bill-to-ban-prediction-market-bets-on-deaths-assassinations-and-wars",
-        "why": "New regulation reshapes prediction market platform operations"
       }
     ]
   }
