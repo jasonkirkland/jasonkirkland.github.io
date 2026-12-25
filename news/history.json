@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-25T21:01:22.823915+00:00",
+    "items": [
+      {
+        "title": "Google Discovers Year-Old Anacron Backdoor in Debian, Ubuntu, Kali Linux",
+        "link": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+        "why": "Supply chain backdoor in major Linux distributions, undetected for a year"
+      },
+      {
+        "title": "Hackers Exploit Coinbase Deposit Bug to Steal Corporate Funds",
+        "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+        "why": "Major crypto exchange exploited via deposit processing flaw"
+      },
+      {
+        "title": "Lazarus Deploys Rewritten BLINDINGCAN to Decrypt Browser Passwords",
+        "link": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+        "why": "North Korean hackers now stealing Chrome and Edge credentials"
+      },
+      {
+        "title": "Apple iOS 27 Brings AI-Powered Accessibility Features",
+        "link": "https://www.engadget.com/2356414/apple-accessibility-features-updated-with-ios-27/",
+        "why": "Apple leverages AI to supercharge accessibility in latest iOS"
+      },
+      {
+        "title": "South Korea Customs Agency Hit by AI-Driven Hack Exposing 860,000",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONERSQzhLRjlvWTNkUzVTdl96UzZTb18tX0hDWGN0V0QtXy1leU85eHZYU1VOODhEekJERzNPQm44SWRTSEpDLU9na3c5b3Btb2JBeWdRUXZhcGl4bzhGSWZueHZUcWRBN21Vbm81bWFsTkRUZUs0THVuRFk2VTZkc0g1UGhzMmtydVNlS3lwSGs5emI0MXlyU25qRjAwRC1ma0NVNA?oc=5",
+        "why": "AI-driven breach exposes 860k records at government agency"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-25T11:01:26.133467+00:00",
     "items": [
       {
