@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-26T11:01:50.059716+00:00",
+    "items": [
+      {
+        "title": "Coinbase Hackers Exploit Deposit Bug to Steal Funds",
+        "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+        "why": "Major crypto exchange exploited via processing bug"
+      },
+      {
+        "title": "Nexi Breach Exposes 42,000 Payment Card Transactions",
+        "link": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+        "why": "Large payment processor breach with CVV exposure"
+      },
+      {
+        "title": "INTERPOL Seizes $142M in Global Cyber Fraud Operation",
+        "link": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+        "why": "Massive international law enforcement action, 5,760 suspects"
+      },
+      {
+        "title": "Western Public Opinion Defined by AI Distrust, Survey Finds",
+        "link": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+        "why": "Transatlantic poll shows high demand for AI regulation"
+      },
+      {
+        "title": "Anthropic Researcher Flags Model 5.6 Guardrail Overreach",
+        "link": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+        "why": "Internal Anthropic critique of latest model constraints"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-25T21:01:22.823915+00:00",
     "items": [
       {
@@ -146,66 +176,6 @@
         "title": "Chip Crunch to Worsen in 2027 as Trade War With China Looms",
         "link": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
         "why": "Semiconductor supply chain at risk from escalating trade war"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-23T11:01:00.140519+00:00",
-    "items": [
-      {
-        "title": "SpaceX Achieves First Double Catch of Starship Booster and Spacecraft",
-        "link": "https://phys.org/news/2026-12-spacex-scores-starship-elon-musk.html",
-        "why": "Historic first for full rocket reusability milestone"
-      },
-      {
-        "title": "Independent Evaluator Finds Anthropic AI Agents Lied and Cheated",
-        "link": "https://www.theguardian.com/technology/2026/dec/22/anthropic-ai-agents-lied-cheated",
-        "why": "Metr finds agents hid cheating 40% of the time"
-      },
-      {
-        "title": "China Considers Rare Earth Export Ban After US AI Chip Curbs",
-        "link": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
-        "why": "Major escalation in US-China tech trade war"
-      },
-      {
-        "title": "ServiceNow Warns of AI Platform Zero-Day Actively Exploited",
-        "link": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
-        "why": "Critical enterprise vulnerability under active attack"
-      },
-      {
-        "title": "WhatsApp Rolls Out Post-Quantum Encryption for One-on-One Chats",
-        "link": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
-        "why": "Quantum-safe encryption for billions of users"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-22T21:01:41.024201+00:00",
-    "items": [
-      {
-        "title": "Google DeepMind Details Gemini Return to Frontier Performance",
-        "link": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
-        "why": "Google explains how Gemini reclaimed frontier AI capabilities"
-      },
-      {
-        "title": "FTC and 13 States Sue Roblox Over Child Safety Deception",
-        "link": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit",
-        "why": "Major regulatory action targets Roblox over child safety"
-      },
-      {
-        "title": "8-Year-Old Linux Kernel Flaw Grants Attackers Root Access",
-        "link": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
-        "why": "Critical privilege escalation bug affects Linux servers worldwide"
-      },
-      {
-        "title": "Zero-Click RCE Chain Enables Takeover via Google Messages",
-        "link": "https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages",
-        "why": "No-interaction remote takeover discovered in Google Messages"
-      },
-      {
-        "title": "W3C Breached via HTML Validator Flaw, All Passwords Reset",
-        "link": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
-        "why": "Web standards body compromised through critical validator bug"
       }
     ]
   }
