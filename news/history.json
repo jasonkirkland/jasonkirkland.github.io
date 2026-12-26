@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-26T21:01:24.624453+00:00",
+    "items": [
+      {
+        "title": "Coinbase Confirms Christmas Day Exploit, $80M Stolen",
+        "link": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+        "why": "Major exchange breached, $80M stolen on Christmas"
+      },
+      {
+        "title": "Orlando Health Hit by AI-Powered ARTEX Cyberattack",
+        "link": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+        "why": "Healthcare disrupted by novel AI-powered attack vector"
+      },
+      {
+        "title": "North Korean Hackers Used American AI for Crypto Theft",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQVnNKNk5Lc3EyUEhsaXhsZTFsSGhjaFNsRnY0R3hFMFgwdzdKV3R4VHU1a2NKSm5IRHlqbkNiZm9jN0pLWVM1c1hMYkFYdFZEd1hYWHZ6NzM3Z1c1V0g1RVFBLVdiUzk2V0tLVnhCZThieWJLd3Ewdk5KS19HQ0Vyb0RR?oc=5",
+        "why": "Nation-state actors weaponizing AI for cybercrime"
+      },
+      {
+        "title": "Nexi Breach Exposes 42,000 Card Transactions With CVVs",
+        "link": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+        "why": "Major European payments firm leaks sensitive card data"
+      },
+      {
+        "title": "MOTT.ADB Botnet Infects Android Devices Across 83 Countries",
+        "link": "https://hackread.com/mott-adb-botnet-android-phones-tv-boxes/",
+        "why": "Massive Android botnet spans 2,720 IPs globally"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-26T11:01:50.059716+00:00",
     "items": [
       {
