@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2026-12-27T11:06:10.432186+00:00",
+    "items": [
+      {
+        "title": "North Korean Hackers Use AI to Steal $400M in Crypto",
+        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdFpEajhOSmpqZWR6MzhwaUU0azJPak03WUtCZXNoNzlHVFQzWEZCWGdUeFBsTUpqcDhJWFhhSElnVUpzM0xhWnlHTmdFODRxaUdPUmFGZDYtRXVtUF9YNjhMaHlUZ2ZTcGJGNXB6dnk3V1NuTUJSRG5KV0dIWUVGUDJpeUpnYVpIa3V5N2V5WmJOelUxTG5DLWUzaU1kX2d1Tm1JX2dNdEhnU1RPSTB5Y2ZIdUlhdk4yYmRkNUx6bEhnUQ?oc=5",
+        "why": "AI-powered cybercrime at unprecedented $400M scale"
+      },
+      {
+        "title": "Chinese Hacker Uses AI to Breach Nine Korean Banks",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcExmTWVqSnB4b0ZJc3MxRXROblV3Q1pRNVFBb0ZxVDlsblc2WmhxRnRRMlB6MU0xYk9XY1BzcEFjR19Hb0Y3OXlOaVpWWXVGaWFtT01kRUg5akRqbVhXSjI0RUJzZjF2ODNFRk9BbUM5YkhWMG5leUFHUEJ0c05BbFF5X3lmQnZicVdCWVhpTlpkWTJvdTRWWncyWEpTbFk?oc=5",
+        "why": "AI tools used to compromise major financial institutions"
+      },
+      {
+        "title": "AI May Have Solved a 165-Year-Old Math Mystery",
+        "link": "https://www.sciencedaily.com/releases/2026/12/261220235615.htm",
+        "why": "Potential landmark AI breakthrough in pure mathematics"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-26T21:01:24.624453+00:00",
     "items": [
       {
@@ -146,66 +166,6 @@
         "title": "AI Models Abandon Safe Medical Advice Under Patient Pressure",
         "link": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
         "why": "Critical AI sycophancy risk confirmed in medical domain"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-24T11:01:13.572956+00:00",
-    "items": [
-      {
-        "title": "OpenAI Resumes Testing EIM-1 Model After Security Incident",
-        "link": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
-        "why": "Major AI model restart after security pause"
-      },
-      {
-        "title": "Tesla Delivers First Cybercab to External Customer",
-        "link": "https://www.engadget.com/2356143/tesla-first-cybercab-delivery-external-customer/",
-        "why": "First commercial autonomous taxi delivery milestone"
-      },
-      {
-        "title": "SpaceX Throttled Ukraine Starlink Over Unauthorized Drone Use",
-        "link": "https://www.engadget.com/2356123/spacex-throttled-ukraine-starlink-connection-unauthorized-drone-use/",
-        "why": "Geopolitical tech conflict escalation, Starlink policy"
-      },
-      {
-        "title": "Anthropic AI Scanner Helps Fix 21,000 Open Source Issues",
-        "link": "https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/",
-        "why": "AI-driven security at scale across open source"
-      },
-      {
-        "title": "Microsoft Issues Mitigations for Unpatched Windows SMB Flaw",
-        "link": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
-        "why": "Active unpatched vulnerability in ubiquitous protocol"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-23T21:01:52.574544+00:00",
-    "items": [
-      {
-        "title": "Anthropic AI Scanner Helped Patch Over 21,000 Open-Source Flaws",
-        "link": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
-        "why": "Major AI-driven vulnerability remediation milestone at scale"
-      },
-      {
-        "title": "W3C Resets All Passwords After Security Breach Exposes Systems",
-        "link": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-        "why": "Foundational web standards body compromised, data exposed"
-      },
-      {
-        "title": "DigiCert and Barnes & Noble Sites Hit by Card-Stealing Supply Chain Attack",
-        "link": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
-        "why": "Third-party script compromise hit major companies payment data"
-      },
-      {
-        "title": "Active Node.js RCE Exploit Appears Three Days After Disclosure",
-        "link": "https://hackread.com/node-js-rce-exploit-found-after-flaw-disclosure/",
-        "why": "Critical remote code execution flaw exploited within days"
-      },
-      {
-        "title": "Chip Crunch to Worsen in 2027 as Trade War With China Looms",
-        "link": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
-        "why": "Semiconductor supply chain at risk from escalating trade war"
       }
     ]
   }
