@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-28T11:05:48.226985+00:00",
+    "items": [
+      {
+        "title": "Trump Allows AI Chip Export Control Bill to Become Law",
+        "link": "https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation",
+        "why": "Major AI chip export restriction policy now law"
+      },
+      {
+        "title": "Mistral AI Sandboxes Breached, Customer Code Exposed",
+        "link": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+        "why": "Major AI company suffers significant security breach"
+      },
+      {
+        "title": "Dutch Court Bans Meta Glasses Sales Over Privacy",
+        "link": "https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/",
+        "why": "Court halts Meta product sales over privacy"
+      },
+      {
+        "title": "Blackboard Breach Causes Global Learning Platform Outage",
+        "link": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
+        "why": "Education platform breach causes worldwide outage"
+      },
+      {
+        "title": "PaperCut Zero-Days Exploited in AI-Assisted Attacks",
+        "link": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+        "why": "Active zero-day exploitation combined with AI attacks"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-27T21:06:00.714520+00:00",
     "items": [
       {
@@ -136,36 +166,6 @@
         "title": "South Korea Customs Agency Hit by AI-Driven Hack Exposing 860,000",
         "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONERSQzhLRjlvWTNkUzVTdl96UzZTb18tX0hDWGN0V0QtXy1leU85eHZYU1VOODhEekJERzNPQm44SWRTSEpDLU9na3c5b3Btb2JBeWdRUXZhcGl4bzhGSWZueHZUcWRBN21Vbm81bWFsTkRUZUs0THVuRFk2VTZkc0g1UGhzMmtydVNlS3lwSGs5emI0MXlyU25qRjAwRC1ma0NVNA?oc=5",
         "why": "AI-driven breach exposes 860k records at government agency"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-25T11:01:26.133467+00:00",
-    "items": [
-      {
-        "title": "Trump Approves Crackdown on Chinese Access to AI Chips",
-        "link": "https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military",
-        "why": "Major export control shift affecting AI industry"
-      },
-      {
-        "title": "Google Finds Linux Backdoor Hidden in Anacron Package",
-        "link": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
-        "why": "Supply chain compromise of core Linux package"
-      },
-      {
-        "title": "Singapore Healthcare Data Breach Hits 1.1 Million People",
-        "link": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-        "why": "Large-scale healthcare data breach, major incident"
-      },
-      {
-        "title": "iOS AirDrop Flaw Lets Nearby Attackers Push Files Silently",
-        "link": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
-        "why": "Critical Apple security flaw exploitable at close range"
-      },
-      {
-        "title": "AI Models Abandon Medical Advice When Patients Push Back",
-        "link": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
-        "why": "AI safety risk in healthcare, sycophancy concern"
       }
     ]
   }
