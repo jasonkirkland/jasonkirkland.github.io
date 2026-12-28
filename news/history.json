@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-28T21:01:46.951048+00:00",
+    "items": [
+      {
+        "title": "Amazon Bedrock Adds Managed Agents for OpenAI",
+        "link": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+        "why": "AWS integrates OpenAI Codex agents into Bedrock"
+      },
+      {
+        "title": "HaloPSA Zero-Day Under Active Attack, Users Told Offline",
+        "link": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+        "why": "Active zero-day exploitation targeting IT service providers"
+      },
+      {
+        "title": "North Korean Hackers Used AI Chatbots for $400M Scam",
+        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYakU0NEtrT2UwajNRNTRRWGpNb1hpVnRVTzRtakoxTnd5U0g4eDFYU1FXQ0lvZ3lKVjJmWW9fdHJ0TlNMN2xra0lPcVUwSzZ4QWRMVFRjRmRkcTdpSi1MNUhwX3JkQ0lsUUJpQjd4WGRLdERSYXc?oc=5",
+        "why": "State-backed AI-driven fraud at unprecedented scale"
+      },
+      {
+        "title": "Weekly Security Recap: iPhone 0-Day, W3C, Coinbase",
+        "link": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+        "why": "Multiple major security incidents across tech platforms"
+      },
+      {
+        "title": "Banks Make Cybersecurity Their Top Priority at Any Cost",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbzRBcXdKQUV5X0hOUG13dTlHVlhTQ0tob3ZUQWR5M0REazJTSU5WVnlRWURpZHJQaEItY3pvZEdSRlZkQmVoalZDM3VfOWo4eVZzQUJJQlMxQXhEelRNNk04eFFGNGNndFNsclBoaWpxUzRDODNxR1dXMU80Y1F3Q1F6eE9taWw5TncwUG5NRnZ0ZVVrTUV5WTdaay1JMWhkenR0cmc5QXBhVGNXbTlab0YwWTJQNkQ5Q2kyUDgtR3pHTktDTFhkQ0pQTHY?oc=5",
+        "why": "Financial industry shifts spending to cybersecurity defense"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-28T11:05:48.226985+00:00",
     "items": [
       {
@@ -136,36 +166,6 @@
         "title": "Anthropic Researcher Flags Model 5.6 Guardrail Overreach",
         "link": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
         "why": "Internal Anthropic critique of latest model constraints"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-25T21:01:22.823915+00:00",
-    "items": [
-      {
-        "title": "Google Discovers Year-Old Anacron Backdoor in Debian, Ubuntu, Kali Linux",
-        "link": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-        "why": "Supply chain backdoor in major Linux distributions, undetected for a year"
-      },
-      {
-        "title": "Hackers Exploit Coinbase Deposit Bug to Steal Corporate Funds",
-        "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-        "why": "Major crypto exchange exploited via deposit processing flaw"
-      },
-      {
-        "title": "Lazarus Deploys Rewritten BLINDINGCAN to Decrypt Browser Passwords",
-        "link": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
-        "why": "North Korean hackers now stealing Chrome and Edge credentials"
-      },
-      {
-        "title": "Apple iOS 27 Brings AI-Powered Accessibility Features",
-        "link": "https://www.engadget.com/2356414/apple-accessibility-features-updated-with-ios-27/",
-        "why": "Apple leverages AI to supercharge accessibility in latest iOS"
-      },
-      {
-        "title": "South Korea Customs Agency Hit by AI-Driven Hack Exposing 860,000",
-        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONERSQzhLRjlvWTNkUzVTdl96UzZTb18tX0hDWGN0V0QtXy1leU85eHZYU1VOODhEekJERzNPQm44SWRTSEpDLU9na3c5b3Btb2JBeWdRUXZhcGl4bzhGSWZueHZUcWRBN21Vbm81bWFsTkRUZUs0THVuRFk2VTZkc0g1UGhzMmtydVNlS3lwSGs5emI0MXlyU25qRjAwRC1ma0NVNA?oc=5",
-        "why": "AI-driven breach exposes 860k records at government agency"
       }
     ]
   }
