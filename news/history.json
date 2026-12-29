@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-29T11:01:08.204341+00:00",
+    "items": [
+      {
+        "title": "Citrix Cloud Breach: Customer Data Stolen, Credentials Rotated",
+        "link": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+        "why": "Major enterprise breach exposing sensitive customer credentials"
+      },
+      {
+        "title": "Google Pledges to Stop Gemini Breaking Widely Used Cryptography",
+        "link": "https://www.engadget.com/2358596/google-finally-pledges-to-stop-gemini-breaking-widely-used-cryptography/",
+        "why": "Google bows to government pressure on AI security"
+      },
+      {
+        "title": "Pentagon Removes Chinese RAM Maker CXMT From Blacklist",
+        "link": "https://www.engadget.com/2358525/pentagon-removes-cxmt-blacklist/",
+        "why": "Shifts US-China tech supply chain; Apple reportedly interested"
+      },
+      {
+        "title": "UK Jobs Devoured by AI, Recruitment Firm Reed Warns",
+        "link": "https://www.theguardian.com/technology/2026/dec/29/uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-reed",
+        "why": "80% drop in graduate jobs signals major AI labor impact"
+      },
+      {
+        "title": "Ansible Galaxy Breached: Hackers Targeted GitHub OAuth Tokens",
+        "link": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+        "why": "Supply chain attack on major automation registry compromises developers"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-28T21:01:46.951048+00:00",
     "items": [
       {
