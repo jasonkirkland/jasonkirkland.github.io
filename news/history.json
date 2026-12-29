@@ -1,5 +1,39 @@
 [
   {
+    "timestamp": "2026-12-29T21:02:02.336708+00:00",
+    "items": [
+      {
+        "title": "Hacker Stole Source Code From Two Google Gemini AI Models",
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9UZ1ZrQWpfcWFRMnNldmpoLVpETjhqbENrTzVhNnRhbnVLR3dhNVpUWGpfS1hNcTdOU0ZnMEVOVC1wazRBR2RtcEV5Ujl2dXRkOFo4bTNGa2JkYjA4bFZtdDJQSktfbFluR0h2MWg1UWl5eUhFOEY3Ulh6RlVpWHM?oc=5",
+        "why": "First known AI model theft from a frontier lab"
+      },
+      {
+        "title": "Musk, Zuckerberg, Altman, Amodei to Testify in Congress on AI Safety",
+        "link": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
+        "why": "Top tech CEOs face congressional AI safety scrutiny"
+      },
+      {
+        "title": "PaperCut Patches Seven Flaws Exploited in Zero-Day Attacks",
+        "link": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+        "why": "Actively exploited zero-days in widely used print software",
+        "sources": [
+          "BleepingComputer",
+          "SecurityWeek"
+        ]
+      },
+      {
+        "title": "Samsung Adds FDA-Approved Hearing Aid Features to Galaxy Buds",
+        "link": "https://www.engadget.com/2359069/samsung-adds-hearing-aid-features-to-some-galaxy-buds-models-in-the-us/",
+        "why": "Consumer earbuds becoming FDA-approved medical devices"
+      },
+      {
+        "title": "New AI Tool Spots Heart Inflammation Years Before Heart Attack",
+        "link": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack",
+        "why": "AI healthcare breakthrough with early cardiac risk detection"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-29T11:01:08.204341+00:00",
     "items": [
       {
@@ -136,66 +170,6 @@
         "title": "AI May Have Solved a 165-Year-Old Math Mystery",
         "link": "https://www.sciencedaily.com/releases/2026/12/261220235615.htm",
         "why": "Potential landmark AI breakthrough in pure mathematics"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-26T21:01:24.624453+00:00",
-    "items": [
-      {
-        "title": "Coinbase Confirms Christmas Day Exploit, $80M Stolen",
-        "link": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-        "why": "Major exchange breached, $80M stolen on Christmas"
-      },
-      {
-        "title": "Orlando Health Hit by AI-Powered ARTEX Cyberattack",
-        "link": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-        "why": "Healthcare disrupted by novel AI-powered attack vector"
-      },
-      {
-        "title": "North Korean Hackers Used American AI for Crypto Theft",
-        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQVnNKNk5Lc3EyUEhsaXhsZTFsSGhjaFNsRnY0R3hFMFgwdzdKV3R4VHU1a2NKSm5IRHlqbkNiZm9jN0pLWVM1c1hMYkFYdFZEd1hYWHZ6NzM3Z1c1V0g1RVFBLVdiUzk2V0tLVnhCZThieWJLd3Ewdk5KS19HQ0Vyb0RR?oc=5",
-        "why": "Nation-state actors weaponizing AI for cybercrime"
-      },
-      {
-        "title": "Nexi Breach Exposes 42,000 Card Transactions With CVVs",
-        "link": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
-        "why": "Major European payments firm leaks sensitive card data"
-      },
-      {
-        "title": "MOTT.ADB Botnet Infects Android Devices Across 83 Countries",
-        "link": "https://hackread.com/mott-adb-botnet-android-phones-tv-boxes/",
-        "why": "Massive Android botnet spans 2,720 IPs globally"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-26T11:01:50.059716+00:00",
-    "items": [
-      {
-        "title": "Coinbase Hackers Exploit Deposit Bug to Steal Funds",
-        "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-        "why": "Major crypto exchange exploited via processing bug"
-      },
-      {
-        "title": "Nexi Breach Exposes 42,000 Payment Card Transactions",
-        "link": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
-        "why": "Large payment processor breach with CVV exposure"
-      },
-      {
-        "title": "INTERPOL Seizes $142M in Global Cyber Fraud Operation",
-        "link": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
-        "why": "Massive international law enforcement action, 5,760 suspects"
-      },
-      {
-        "title": "Western Public Opinion Defined by AI Distrust, Survey Finds",
-        "link": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
-        "why": "Transatlantic poll shows high demand for AI regulation"
-      },
-      {
-        "title": "Anthropic Researcher Flags Model 5.6 Guardrail Overreach",
-        "link": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
-        "why": "Internal Anthropic critique of latest model constraints"
       }
     ]
   }
