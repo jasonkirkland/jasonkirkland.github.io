@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-30T21:01:05.026634+00:00",
+    "items": [
+      {
+        "title": "Google Gemini AI Code Stolen in Christmas Day Hack",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1TUE92VmM3cW1XRTlrVFlIMGh3QTlyVVE4WWJRWnhzbnJncnFjOFRLejZFUmRiLWNXUDdqYlJjSzc5OWVmNjJtTDZLdDNzZ2tHQkRjNTVBaHpOWXBBZFNtODBFclNrd0ZhbWpReExlVDhidw?oc=5",
+        "why": "Major AI IP theft raises national security concerns"
+      },
+      {
+        "title": "Anthropic Also Targeted in AI Security Breach Wave",
+        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNX05MT29RcFNrRTZMVUxnZ1FTaTdaSnJVZFU3UVdwU0xqdUNmUVF6OU5Md3Q4aTBGU2dueVJNNGpkSEpMM3VNOWNZUUk5emltUXZnNzVnSkNNZzdKdUZHY1hna2p1UHA3VTd3MVEteVFIWW1XMUxac01qWnJ2a0ZpbjhLWlFtRTdheXJNcVhHdFdJOThEZlNKOU1jeS0xb2NGNHVMYjBTZ2p3Sm9ESFRzNmxFYmJ2eUs2aDNhQ1hlMG1MNlQwcDRKTlBGdnBZRUFyRGc?oc=5",
+        "why": "AI labs face coordinated hacking threats simultaneously"
+      },
+      {
+        "title": "SpaceX Allegedly Used Anthropic Models to Train Grok",
+        "link": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/",
+        "why": "Potential IP violation in competitive AI training"
+      },
+      {
+        "title": "Snap Pays $350M Settlement, Adds Teen Safety Limits",
+        "link": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement",
+        "why": "Landmark child safety settlement reshapes social media"
+      },
+      {
+        "title": "Meta AI Chief Apologizes for Calling Humans Stupid",
+        "link": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
+        "why": "Meta top AI exec sparks controversy over remarks"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-30T11:01:23.942209+00:00",
     "items": [
       {
@@ -180,26 +210,6 @@
         "title": "Anthropic Revenue Falls Short of Analyst Predictions",
         "link": "https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen",
         "why": "AI giant revenue lags sky-high valuation expectations"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-27T11:06:10.432186+00:00",
-    "items": [
-      {
-        "title": "North Korean Hackers Use AI to Steal $400M in Crypto",
-        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdFpEajhOSmpqZWR6MzhwaUU0azJPak03WUtCZXNoNzlHVFQzWEZCWGdUeFBsTUpqcDhJWFhhSElnVUpzM0xhWnlHTmdFODRxaUdPUmFGZDYtRXVtUF9YNjhMaHlUZ2ZTcGJGNXB6dnk3V1NuTUJSRG5KV0dIWUVGUDJpeUpnYVpIa3V5N2V5WmJOelUxTG5DLWUzaU1kX2d1Tm1JX2dNdEhnU1RPSTB5Y2ZIdUlhdk4yYmRkNUx6bEhnUQ?oc=5",
-        "why": "AI-powered cybercrime at unprecedented $400M scale"
-      },
-      {
-        "title": "Chinese Hacker Uses AI to Breach Nine Korean Banks",
-        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcExmTWVqSnB4b0ZJc3MxRXROblV3Q1pRNVFBb0ZxVDlsblc2WmhxRnRRMlB6MU0xYk9XY1BzcEFjR19Hb0Y3OXlOaVpWWXVGaWFtT01kRUg5akRqbVhXSjI0RUJzZjF2ODNFRk9BbUM5YkhWMG5leUFHUEJ0c05BbFF5X3lmQnZicVdCWVhpTlpkWTJvdTRWWncyWEpTbFk?oc=5",
-        "why": "AI tools used to compromise major financial institutions"
-      },
-      {
-        "title": "AI May Have Solved a 165-Year-Old Math Mystery",
-        "link": "https://www.sciencedaily.com/releases/2026/12/261220235615.htm",
-        "why": "Potential landmark AI breakthrough in pure mathematics"
       }
     ]
   }
