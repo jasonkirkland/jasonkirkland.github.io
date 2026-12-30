@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-30T11:01:23.942209+00:00",
+    "items": [
+      {
+        "title": "Google Gemini AI Code Stolen in Christmas Cyberattack",
+        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQNEVHOS1uMHdZdDJmMlJ6TjhSQjJrRWt1VE8tY1RSRi1za1ZsUXJqcTlmRWFfMVdLWUpNRm43TTJOQUZOekg0c1VyNDNOZEhFU1poY3pJUi1QN3RIOU85WHFMZW5kWmVvdHREZU1nakYtNnBTSlRkYVJBRG1POUNFWDEyc3Y5MWpRSDJFT1dUelR4WTNRN2hpMmlpS3ZxOG40eWhMYUd1alUxSTJCWUthaWhmZ3RXUjJ3QUFzbC1pOUNiUURxR2xpRnlQVjZ3eF84bUE?oc=5",
+        "why": "Major AI security breach at Google, code stolen"
+      },
+      {
+        "title": "Critical ByteDance AI Agent Flaw Actively Exploited",
+        "link": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+        "why": "Max-severity AI agent bug under active attack"
+      },
+      {
+        "title": "Oscar Health Data Breach Exposes 8.1 Million People",
+        "link": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+        "why": "Massive healthcare breach, SSNs and health data stolen"
+      },
+      {
+        "title": "Thousands of iPhones Hit by Logo-Steganography Malware",
+        "link": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+        "why": "Active iOS malware campaign using brand logos"
+      },
+      {
+        "title": "Apache Software Foundation Breached via Public Demo",
+        "link": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+        "why": "Major open-source infrastructure compromised"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-29T21:02:02.336708+00:00",
     "items": [
       {
