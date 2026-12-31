@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2026-12-31T21:01:07.588774+00:00",
+    "items": [
+      {
+        "title": "Google Gemini Code Stolen; Anthropic Also Targeted in Cyberattacks",
+        "link": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+        "why": "Major AI companies breached, industry-wide security crisis"
+      },
+      {
+        "title": "Trump Signs Law Banning Chinese Autos From U.S. for 15 Years",
+        "link": "https://www.pbs.org/newshour/politics/trump-signs-bill-banning-chinese-autos-from-u-s-for-at-least-15-years-handing-a-win-to-u-s-automakers",
+        "why": "Sweeping trade restriction reshaping auto industry landscape"
+      },
+      {
+        "title": "Virginia Declares State of Emergency Over AI-Driven Cyberattacks",
+        "link": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+        "why": "First state emergency declaration over AI cyber threats"
+      },
+      {
+        "title": "ZeroTier Discloses Breach Via Suspected Zero-Day Vulnerability",
+        "link": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+        "why": "Zero-day in popular networking tool, users must act"
+      },
+      {
+        "title": "AI-Assisted Cyberattack Disrupts 28 Orlando Health Hospitals",
+        "link": "https://hackread.com/artex-cyberattack-disrupts-orlando-health-network/",
+        "why": "AI-powered attack cripples major healthcare system"
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-31T11:01:26.805778+00:00",
     "items": [
       {
@@ -184,36 +214,6 @@
         "title": "Banks Make Cybersecurity Their Top Priority at Any Cost",
         "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbzRBcXdKQUV5X0hOUG13dTlHVlhTQ0tob3ZUQWR5M0REazJTSU5WVnlRWURpZHJQaEItY3pvZEdSRlZkQmVoalZDM3VfOWo4eVZzQUJJQlMxQXhEelRNNk04eFFGNGNndFNsclBoaWpxUzRDODNxR1dXMU80Y1F3Q1F6eE9taWw5TncwUG5NRnZ0ZVVrTUV5WTdaay1JMWhkenR0cmc5QXBhVGNXbTlab0YwWTJQNkQ5Q2kyUDgtR3pHTktDTFhkQ0pQTHY?oc=5",
         "why": "Financial industry shifts spending to cybersecurity defense"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-28T11:05:48.226985+00:00",
-    "items": [
-      {
-        "title": "Trump Allows AI Chip Export Control Bill to Become Law",
-        "link": "https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation",
-        "why": "Major AI chip export restriction policy now law"
-      },
-      {
-        "title": "Mistral AI Sandboxes Breached, Customer Code Exposed",
-        "link": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
-        "why": "Major AI company suffers significant security breach"
-      },
-      {
-        "title": "Dutch Court Bans Meta Glasses Sales Over Privacy",
-        "link": "https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/",
-        "why": "Court halts Meta product sales over privacy"
-      },
-      {
-        "title": "Blackboard Breach Causes Global Learning Platform Outage",
-        "link": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
-        "why": "Education platform breach causes worldwide outage"
-      },
-      {
-        "title": "PaperCut Zero-Days Exploited in AI-Assisted Attacks",
-        "link": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
-        "why": "Active zero-day exploitation combined with AI attacks"
       }
     ]
   }
