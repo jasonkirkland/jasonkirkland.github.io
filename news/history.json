@@ -1,5 +1,39 @@
 [
   {
+    "timestamp": "2026-12-31T11:01:26.805778+00:00",
+    "items": [
+      {
+        "title": "Google Gemini 4 AI Code Stolen; Anthropic Foils Similar Attack",
+        "link": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+        "why": "AI crown jewels targeted by hackers \u2014 industry-wide risk"
+      },
+      {
+        "title": "NSA, CISA Deprecate P-256 and Ed25519 After AI Discoveries",
+        "link": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+        "why": "AI breaks widely used crypto \u2014 forcing industry migration"
+      },
+      {
+        "title": "Google Rolls Out Post-Quantum TLS for Android Devices",
+        "link": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+        "why": "Quantum-safe networking reaches billions of Android devices"
+      },
+      {
+        "title": "Zoho Confirms Customer Data Stolen via Employee Account Hack",
+        "link": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+        "why": "Major SaaS provider breached through social engineering"
+      },
+      {
+        "title": "Trump Signs Death Bets Act Banning Prediction Market Wagers",
+        "link": "https://www.engadget.com/2360764/trump-signs-death-bets-act/",
+        "why": "New law reshapes prediction market industry regulation",
+        "sources": [
+          "Engadget - Technology News & Expert Reviews",
+          "The Verge"
+        ]
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-30T21:01:05.026634+00:00",
     "items": [
       {
@@ -180,36 +214,6 @@
         "title": "PaperCut Zero-Days Exploited in AI-Assisted Attacks",
         "link": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
         "why": "Active zero-day exploitation combined with AI attacks"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-27T21:06:00.714520+00:00",
-    "items": [
-      {
-        "title": "Google Adds Post-Quantum Crypto Safeguards to Gemini",
-        "link": "https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/",
-        "why": "Google hardens Gemini against future quantum decryption"
-      },
-      {
-        "title": "North Korean Hackers Weaponize US AI for Cyberattacks",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNU3hOdmxSVHF6T053clNvbVRVT3VNTmNaRlBLWkx1ZkIxOWN1WkphVUtzSVF1WGhrMVMydEFwckhmb0NLMlRJTktQZUdvTmhRejBzendRcnRQWGh2amM5RTR1VTd1c2MtYTZ2NlhQLTBSeGdYRjAyRW40TVZPOUpWQmNDVU83aXdqMjlFVGJnZVdxMEJ1ZXpLN0VTVFMteWZIWldkOU9DbktUNWFTWFIyU24xREFoVlZT?oc=5",
-        "why": "State hackers exploit US AI chatbots for social engineering"
-      },
-      {
-        "title": "Vodafone Data Breach Exposes UK Customer Banking Details",
-        "link": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-        "why": "Major telecom breach exposes personal and banking data"
-      },
-      {
-        "title": "Rogers Warns of Data Breach Hitting Canadian Customers",
-        "link": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-        "why": "Canada largest telecom suffers customer data breach"
-      },
-      {
-        "title": "Anthropic Revenue Falls Short of Analyst Predictions",
-        "link": "https://garymarcus.substack.com/p/breaking-anthropic-has-already-fallen",
-        "why": "AI giant revenue lags sky-high valuation expectations"
       }
     ]
   }
