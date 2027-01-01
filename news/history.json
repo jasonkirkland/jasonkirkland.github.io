@@ -1,5 +1,39 @@
 [
   {
+    "timestamp": "2027-01-01T21:01:09.601742+00:00",
+    "items": [
+      {
+        "title": "Google Confirms Hacker Stole Gemini AI Model Code",
+        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMUZZR0t1b3dCVlRJYnZCLWZ0bUxGODRYSlEwV1JkODVDTmdRaEFXd3J1aHVfb3NBRkhfVTZmbURNMXdHTjhtY2pIRUFLU1N4R251QVBGMVdIZnY1LTdNTjRPRGtyZEZlTUgzVjd6S0VRX0d6bkdlM3ptZTRkMTE0UTluMmxqZjFxRHZ0X0ZxaUQ4cUhkWkVjbw?oc=5",
+        "why": "Major AI security breach at Google, model code stolen"
+      },
+      {
+        "title": "Anthropic Unintentionally Shared Claude Chat Data With Sift",
+        "link": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+        "why": "Privacy incident: Claude user data leaked to third party"
+      },
+      {
+        "title": "New iOS Exploit Kit d0wnp0ur Targets iPhones For Cookie Theft",
+        "link": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+        "why": "Active exploit kit targeting iOS 27 via hacked websites"
+      },
+      {
+        "title": "Google Raises Pixel 11 Prices By Up To $350",
+        "link": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike",
+        "why": "Significant price hike across Google flagship phone lineup",
+        "sources": [
+          "9to5Google",
+          "The Verge"
+        ]
+      },
+      {
+        "title": "NSA And CISA Urge Replacement Of Outdated Crypto Algorithms",
+        "link": "https://hackread.com/nsa-cisa-cryptographic-algorithm-priority-replacement/",
+        "why": "Federal push for post-quantum crypto migration begins"
+      }
+    ]
+  },
+  {
     "timestamp": "2027-01-01T11:01:30.267139+00:00",
     "items": [
       {
