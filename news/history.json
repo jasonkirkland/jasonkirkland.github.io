@@ -1,5 +1,38 @@
 [
   {
+    "timestamp": "2027-01-01T11:01:30.267139+00:00",
+    "items": [
+      {
+        "title": "Anthropic Shared Claude Chat Titles With Fraud Firm for 2.5 Years",
+        "link": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+        "why": "Major AI privacy violation affecting millions of users"
+      },
+      {
+        "title": "Virginia Declares State of Emergency Over AI Cyberattacks",
+        "link": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+        "why": "First US state emergency declared over AI-driven cyberattacks"
+      },
+      {
+        "title": "Zapier Breach Exposes Customer Records, API Keys at Risk",
+        "link": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+        "why": "Major automation platform breach risks API key compromise"
+      },
+      {
+        "title": "FCC Approves Second Orbital AI Data Center With 88,000 Satellites",
+        "link": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/",
+        "why": "Regulator greenlights space-based AI infrastructure at scale"
+      },
+      {
+        "title": "Grok 5 and River-1-Base Released on New Year Eve",
+        "link": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+        "why": "SpaceX SI and separate lab rush out new AI models",
+        "sources": [
+          "Simon Willison's Weblog"
+        ]
+      }
+    ]
+  },
+  {
     "timestamp": "2026-12-31T21:01:07.588774+00:00",
     "items": [
       {
@@ -154,66 +187,6 @@
         "title": "New AI Tool Spots Heart Inflammation Years Before Heart Attack",
         "link": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack",
         "why": "AI healthcare breakthrough with early cardiac risk detection"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-29T11:01:08.204341+00:00",
-    "items": [
-      {
-        "title": "Citrix Cloud Breach: Customer Data Stolen, Credentials Rotated",
-        "link": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
-        "why": "Major enterprise breach exposing sensitive customer credentials"
-      },
-      {
-        "title": "Google Pledges to Stop Gemini Breaking Widely Used Cryptography",
-        "link": "https://www.engadget.com/2358596/google-finally-pledges-to-stop-gemini-breaking-widely-used-cryptography/",
-        "why": "Google bows to government pressure on AI security"
-      },
-      {
-        "title": "Pentagon Removes Chinese RAM Maker CXMT From Blacklist",
-        "link": "https://www.engadget.com/2358525/pentagon-removes-cxmt-blacklist/",
-        "why": "Shifts US-China tech supply chain; Apple reportedly interested"
-      },
-      {
-        "title": "UK Jobs Devoured by AI, Recruitment Firm Reed Warns",
-        "link": "https://www.theguardian.com/technology/2026/dec/29/uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-reed",
-        "why": "80% drop in graduate jobs signals major AI labor impact"
-      },
-      {
-        "title": "Ansible Galaxy Breached: Hackers Targeted GitHub OAuth Tokens",
-        "link": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
-        "why": "Supply chain attack on major automation registry compromises developers"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-28T21:01:46.951048+00:00",
-    "items": [
-      {
-        "title": "Amazon Bedrock Adds Managed Agents for OpenAI",
-        "link": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
-        "why": "AWS integrates OpenAI Codex agents into Bedrock"
-      },
-      {
-        "title": "HaloPSA Zero-Day Under Active Attack, Users Told Offline",
-        "link": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
-        "why": "Active zero-day exploitation targeting IT service providers"
-      },
-      {
-        "title": "North Korean Hackers Used AI Chatbots for $400M Scam",
-        "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYakU0NEtrT2UwajNRNTRRWGpNb1hpVnRVTzRtakoxTnd5U0g4eDFYU1FXQ0lvZ3lKVjJmWW9fdHJ0TlNMN2xra0lPcVUwSzZ4QWRMVFRjRmRkcTdpSi1MNUhwX3JkQ0lsUUJpQjd4WGRLdERSYXc?oc=5",
-        "why": "State-backed AI-driven fraud at unprecedented scale"
-      },
-      {
-        "title": "Weekly Security Recap: iPhone 0-Day, W3C, Coinbase",
-        "link": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
-        "why": "Multiple major security incidents across tech platforms"
-      },
-      {
-        "title": "Banks Make Cybersecurity Their Top Priority at Any Cost",
-        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbzRBcXdKQUV5X0hOUG13dTlHVlhTQ0tob3ZUQWR5M0REazJTSU5WVnlRWURpZHJQaEItY3pvZEdSRlZkQmVoalZDM3VfOWo4eVZzQUJJQlMxQXhEelRNNk04eFFGNGNndFNsclBoaWpxUzRDODNxR1dXMU80Y1F3Q1F6eE9taWw5TncwUG5NRnZ0ZVVrTUV5WTdaay1JMWhkenR0cmc5QXBhVGNXbTlab0YwWTJQNkQ5Q2kyUDgtR3pHTktDTFhkQ0pQTHY?oc=5",
-        "why": "Financial industry shifts spending to cybersecurity defense"
       }
     ]
   }
