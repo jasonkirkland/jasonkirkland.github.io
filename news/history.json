@@ -1,5 +1,35 @@
 [
   {
+    "timestamp": "2027-01-02T11:01:24.864613+00:00",
+    "items": [
+      {
+        "title": "d0wnp0ur Exploit Kit Targets iOS 27 via Safari",
+        "link": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+        "why": "First known iOS 27 exploit chain actively exploited"
+      },
+      {
+        "title": "Anthropic Unintentionally Shared Claude User Data with Vendor",
+        "link": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/",
+        "why": "Major AI company leaked user data to third party"
+      },
+      {
+        "title": "Snap Pays $350M Settlement, Adds Teen Predator Protections",
+        "link": "https://www.engadget.com/2361769/snaps-350-million-settlement-includes-increased-protections-from-online-predators/",
+        "why": "Major regulatory settlement with platform safety changes"
+      },
+      {
+        "title": "NSA and CISA Urge Replacement of Four Legacy Crypto Algorithms",
+        "link": "https://hackread.com/nsa-cisa-cryptographic-algorithm-priority-replacement/",
+        "why": "Government directive on post-quantum crypto migration"
+      },
+      {
+        "title": "Plaud AI Recorder Breach Exposes Private Conversations",
+        "link": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+        "why": "AI device breach exposes sensitive personal recordings"
+      }
+    ]
+  },
+  {
     "timestamp": "2027-01-01T21:01:09.601742+00:00",
     "items": [
       {
@@ -157,70 +187,6 @@
         "title": "Meta AI Chief Apologizes for Calling Humans Stupid",
         "link": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
         "why": "Meta top AI exec sparks controversy over remarks"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-30T11:01:23.942209+00:00",
-    "items": [
-      {
-        "title": "Google Gemini AI Code Stolen in Christmas Cyberattack",
-        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQNEVHOS1uMHdZdDJmMlJ6TjhSQjJrRWt1VE8tY1RSRi1za1ZsUXJqcTlmRWFfMVdLWUpNRm43TTJOQUZOekg0c1VyNDNOZEhFU1poY3pJUi1QN3RIOU85WHFMZW5kWmVvdHREZU1nakYtNnBTSlRkYVJBRG1POUNFWDEyc3Y5MWpRSDJFT1dUelR4WTNRN2hpMmlpS3ZxOG40eWhMYUd1alUxSTJCWUthaWhmZ3RXUjJ3QUFzbC1pOUNiUURxR2xpRnlQVjZ3eF84bUE?oc=5",
-        "why": "Major AI security breach at Google, code stolen"
-      },
-      {
-        "title": "Critical ByteDance AI Agent Flaw Actively Exploited",
-        "link": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
-        "why": "Max-severity AI agent bug under active attack"
-      },
-      {
-        "title": "Oscar Health Data Breach Exposes 8.1 Million People",
-        "link": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
-        "why": "Massive healthcare breach, SSNs and health data stolen"
-      },
-      {
-        "title": "Thousands of iPhones Hit by Logo-Steganography Malware",
-        "link": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
-        "why": "Active iOS malware campaign using brand logos"
-      },
-      {
-        "title": "Apache Software Foundation Breached via Public Demo",
-        "link": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
-        "why": "Major open-source infrastructure compromised"
-      }
-    ]
-  },
-  {
-    "timestamp": "2026-12-29T21:02:02.336708+00:00",
-    "items": [
-      {
-        "title": "Hacker Stole Source Code From Two Google Gemini AI Models",
-        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9UZ1ZrQWpfcWFRMnNldmpoLVpETjhqbENrTzVhNnRhbnVLR3dhNVpUWGpfS1hNcTdOU0ZnMEVOVC1wazRBR2RtcEV5Ujl2dXRkOFo4bTNGa2JkYjA4bFZtdDJQSktfbFluR0h2MWg1UWl5eUhFOEY3Ulh6RlVpWHM?oc=5",
-        "why": "First known AI model theft from a frontier lab"
-      },
-      {
-        "title": "Musk, Zuckerberg, Altman, Amodei to Testify in Congress on AI Safety",
-        "link": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
-        "why": "Top tech CEOs face congressional AI safety scrutiny"
-      },
-      {
-        "title": "PaperCut Patches Seven Flaws Exploited in Zero-Day Attacks",
-        "link": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-        "why": "Actively exploited zero-days in widely used print software",
-        "sources": [
-          "BleepingComputer",
-          "SecurityWeek"
-        ]
-      },
-      {
-        "title": "Samsung Adds FDA-Approved Hearing Aid Features to Galaxy Buds",
-        "link": "https://www.engadget.com/2359069/samsung-adds-hearing-aid-features-to-some-galaxy-buds-models-in-the-us/",
-        "why": "Consumer earbuds becoming FDA-approved medical devices"
-      },
-      {
-        "title": "New AI Tool Spots Heart Inflammation Years Before Heart Attack",
-        "link": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack",
-        "why": "AI healthcare breakthrough with early cardiac risk detection"
       }
     ]
   }
